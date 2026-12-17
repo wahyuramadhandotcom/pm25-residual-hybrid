@@ -1,0 +1,21 @@
+dataset,city,site,o1_val_miss_pct,o1_tes_miss_pct,o2_val_miss_pct,o2_tes_miss_pct,o3_val_miss_pct,o3_tes_miss_pct,o4_val_miss_pct,o4_tes_miss_pct,worst_block_miss_pct,train_months_observed_first_origin,included
+bj12,Beijing,Aotizhongxin,1.05,3.49,3.49,2.26,2.26,1.6,1.6,0.79,3.49,32.1,True
+bj12,Beijing,Changping,1.19,1.72,1.72,1.31,1.31,1.33,1.33,0.83,1.72,32.2,True
+bj12,Beijing,Dingling,2.56,2.67,2.67,1.04,1.04,8.42,8.42,0.79,8.42,32.4,True
+bj12,Beijing,Dongsi,0.5,3.44,3.44,8.74,8.74,3.53,3.53,1.53,8.74,32.5,True
+bj12,Beijing,Guanyuan,0.55,1.49,1.49,2.76,2.76,1.74,1.74,2.69,2.76,32.5,True
+bj12,Beijing,Gucheng,0.92,2.08,2.08,0.72,0.72,2.88,2.88,1.39,2.88,32.4,True
+bj12,Beijing,Huairou,2.2,2.22,2.22,1.13,1.13,2.15,2.15,0.79,2.22,32.0,True
+bj12,Beijing,Nongzhanguan,0.64,2.17,2.17,0.45,0.45,1.47,1.47,2.41,2.41,32.4,True
+bj12,Beijing,Shunyi,1.24,6.43,6.43,2.26,2.26,5.36,5.36,0.79,6.43,32.3,True
+bj12,Beijing,Tiantan,0.78,2.31,2.31,1.22,1.22,1.69,1.69,1.06,2.31,32.3,True
+bj12,Beijing,Wanliu,0.78,1.68,1.68,0.82,0.82,1.42,1.42,1.16,1.68,32.7,True
+bj12,Beijing,Wanshouxigong,2.11,2.54,2.54,3.99,3.99,1.6,1.6,1.53,3.99,32.4,True
+five,Chengdu,Caotangsi,3.66,3.56,3.56,0.95,0.95,6.66,6.66,1.65,6.66,18.2,True
+five,Chengdu,Shahepu,1.37,3.06,3.06,0.86,0.86,0.45,0.45,0.14,3.06,17.9,True
+five,Chengdu,US Post,3.8,0.6,0.6,0.54,0.54,2.99,2.99,0.55,3.8,17.8,True
+five,Guangzhou,5th Middle School,0.6,2.41,2.41,1.81,1.81,4.03,4.03,1.74,4.03,13.2,True
+five,Guangzhou,US Post,4.99,2.64,2.64,0.72,0.72,0.77,0.77,5.54,5.54,18.7,True
+five,Shanghai,Jingan,4.53,3.89,3.89,3.22,3.22,1.95,1.95,2.29,4.53,18.3,True
+five,Shanghai,US Post,3.62,0.56,0.56,7.7,7.7,3.26,3.26,6.78,7.7,19.6,True
+five,Shanghai,Xuhui,4.26,1.99,1.99,0.72,0.72,1.18,1.18,0.41,4.26,18.8,True

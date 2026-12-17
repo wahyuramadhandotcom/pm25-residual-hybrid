@@ -1,0 +1,8 @@
+# Python 3.10. Stage 1 (data) dependencies; model libraries are added in Stage 2.
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==17.0.0
+pyyaml==6.0.2
+pytest==8.3.3
+# RAR extraction: Windows uses the built-in tar.exe (bsdtar). On Linux/macOS install
+# libarchive and add: libarchive-c==5.1

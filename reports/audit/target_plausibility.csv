@@ -1,0 +1,21 @@
+dataset,city,site,hours_in_runs_ge_12h,longest_identical_run_h,min,max,pct_pm25_gt_pm10
+bj12,Beijing,Aotizhongxin,12,12,3.0,898.0,3.47
+bj12,Beijing,Changping,0,9,2.0,882.0,4.91
+bj12,Beijing,Dingling,12,12,3.0,881.0,8.61
+bj12,Beijing,Dongsi,146,41,3.0,737.0,6.29
+bj12,Beijing,Guanyuan,0,10,2.0,680.0,3.98
+bj12,Beijing,Gucheng,13,13,2.0,770.0,4.62
+bj12,Beijing,Huairou,39,21,2.0,762.0,4.36
+bj12,Beijing,Nongzhanguan,27,15,2.0,844.0,5.37
+bj12,Beijing,Shunyi,0,10,2.0,941.0,5.52
+bj12,Beijing,Tiantan,0,7,3.0,821.0,4.71
+bj12,Beijing,Wanliu,0,8,2.0,957.0,5.49
+bj12,Beijing,Wanshouxigong,45,23,3.0,999.0,4.77
+five,Chengdu,Caotangsi,26,13,3.0,662.0,
+five,Chengdu,Shahepu,101,57,1.0,573.0,
+five,Chengdu,US Post,0,4,1.0,688.0,
+five,Guangzhou,5th Middle School,0,8,2.0,940.0,
+five,Guangzhou,US Post,0,4,1.0,526.0,
+five,Shanghai,Jingan,0,5,1.0,635.0,
+five,Shanghai,US Post,0,4,1.0,651.0,
+five,Shanghai,Xuhui,0,6,1.0,636.0,

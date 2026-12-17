@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Data are rebuilt from the verified UCI archives (hashes in configs/data.yaml).
+data/raw/
+data/interim/
+data/processed/*.parquet

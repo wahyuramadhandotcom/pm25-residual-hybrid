@@ -1,0 +1,21 @@
+dataset,city,a,b,peak_k,k-3,k-2,k-1,k0,k1,k2,k3
+five,Beijing,PM_Dongsi,PM_Dongsihuan,0,-0.008,0.082,0.253,0.472,0.283,0.094,0.04
+five,Beijing,PM_Dongsi,PM_Nongzhanguan,0,-0.018,0.066,0.285,0.582,0.335,0.095,0.012
+five,Beijing,PM_Dongsi,PM_US Post,0,0.009,0.132,0.427,0.524,0.199,0.039,0.01
+five,Beijing,PM_Dongsihuan,PM_Nongzhanguan,0,-0.006,0.066,0.262,0.555,0.288,0.076,0.002
+five,Beijing,PM_Dongsihuan,PM_US Post,0,0.028,0.118,0.363,0.548,0.198,0.015,-0.025
+five,Beijing,PM_Nongzhanguan,PM_US Post,0,0.029,0.137,0.44,0.562,0.168,0.023,-0.018
+five,Chengdu,PM_Caotangsi,PM_Shahepu,0,0.006,0.072,0.175,0.341,0.232,0.105,0.054
+five,Chengdu,PM_Caotangsi,PM_US Post,0,0.014,0.078,0.224,0.388,0.22,0.04,-0.026
+five,Chengdu,PM_Shahepu,PM_US Post,0,0.021,0.091,0.288,0.38,0.184,-0.001,-0.064
+five,Guangzhou,PM_5th Middle School,PM_US Post,-1,0.021,0.102,0.196,0.131,0.039,-0.005,-0.016
+five,Shanghai,PM_Jingan,PM_US Post,0,0.006,0.136,0.519,0.532,0.155,0.013,-0.032
+five,Shanghai,PM_Jingan,PM_Xuhui,0,-0.017,0.092,0.375,0.64,0.398,0.104,-0.01
+five,Shanghai,PM_US Post,PM_Xuhui,0,-0.022,-0.004,0.149,0.477,0.445,0.149,0.009
+five,Shenyang,PM_Taiyuanjie,PM_US Post,0,-0.031,0.091,0.344,0.415,0.189,-0.013,-0.027
+five,Shenyang,PM_Taiyuanjie,PM_Xiaoheyan,0,-0.051,0.054,0.281,0.493,0.227,0.074,0.03
+five,Shenyang,PM_US Post,PM_Xiaoheyan,0,-0.02,0.023,0.217,0.414,0.267,0.069,0.026
+bj12,Beijing,Dongsi,Tiantan,0,-0.016,0.056,0.277,0.559,0.369,0.146,0.017
+bj12,Beijing,Dongsi,Nongzhanguan,0,-0.01,0.08,0.294,0.589,0.34,0.102,0.014
+bj12,Beijing,Guanyuan,Wanliu,0,0.003,0.073,0.276,0.533,0.307,0.08,0.017
+bj12,Beijing,Changping,Dingling,0,0.001,0.036,0.173,0.36,0.221,0.067,0.006

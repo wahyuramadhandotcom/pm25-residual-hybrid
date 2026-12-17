@@ -1,0 +1,21 @@
+dataset,city,site,usable_origins_h1,usable_pct_h1,usable_origins_h6,usable_pct_h6,usable_origins_h24,usable_pct_h24
+bj12,Beijing,Aotizhongxin,33929,96.77,33773,96.33,33605,95.9
+bj12,Beijing,Changping,34071,97.17,33897,96.69,33763,96.36
+bj12,Beijing,Dingling,34068,97.16,33846,96.54,33646,96.02
+bj12,Beijing,Dongsi,34099,97.25,33906,96.71,33678,96.11
+bj12,Beijing,Guanyuan,34258,97.7,34075,97.2,33930,96.83
+bj12,Beijing,Gucheng,34199,97.54,33987,96.95,33816,96.51
+bj12,Beijing,Huairou,33846,96.53,33653,95.99,33424,95.39
+bj12,Beijing,Nongzhanguan,34182,97.49,33977,96.92,33854,96.62
+bj12,Beijing,Shunyi,33871,96.6,33680,96.07,33521,95.66
+bj12,Beijing,Tiantan,34031,97.06,33950,96.84,33832,96.55
+bj12,Beijing,Wanliu,34501,98.4,34374,98.05,34292,97.87
+bj12,Beijing,Wanshouxigong,34125,97.32,33924,96.77,33700,96.18
+five,Chengdu,Caotangsi,23769,90.45,23508,89.47,23263,88.6
+five,Chengdu,Shahepu,24007,91.35,23731,90.32,23520,89.58
+five,Chengdu,US Post,24340,92.62,24178,92.02,23981,91.34
+five,Guangzhou,5th Middle School,20627,78.49,20358,77.48,20047,76.35
+five,Guangzhou,US Post,24777,94.28,24552,93.45,24310,92.59
+five,Shanghai,Jingan,23967,91.2,23689,90.16,23487,89.45
+five,Shanghai,US Post,25316,96.34,25138,95.68,24919,94.91
+five,Shanghai,Xuhui,24499,93.23,24261,92.34,24159,92.01

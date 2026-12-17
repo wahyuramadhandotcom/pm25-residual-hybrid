@@ -1,0 +1,249 @@
+{
+  "pandas": "2.2.3",
+  "numpy": "1.26.4",
+  "panels": {
+    "bj12_panel": {
+      "rows": 420768,
+      "columns": [
+        "dataset",
+        "city",
+        "site",
+        "site_type",
+        "role",
+        "ts",
+        "pm25",
+        "PM10",
+        "SO2",
+        "NO2",
+        "CO",
+        "O3",
+        "TEMP",
+        "PRES",
+        "DEWP",
+        "RAIN",
+        "WSPM",
+        "wd",
+        "season",
+        "season_year",
+        "season_label",
+        "heating_season",
+        "pm25_run_len"
+      ],
+      "sites": 12,
+      "ts_min": "2013-03-01 00:00:00",
+      "ts_max": "2017-02-28 23:00:00",
+      "content_sha256": "6ebff00a437663b39cd9baace6e9de5de81e0179320d544f4e1bd52a3284316a",
+      "build_log": {
+        "out_of_bounds": {
+          "Aotizhongxin": {
+            "O3": 0,
+            "PM10": 0,
+            "SO2": 0,
+            "NO2": 0,
+            "CO": 0,
+            "TEMP": 0,
+            "DEWP": 0,
+            "PRES": 0,
+            "RAIN": 0,
+            "WSPM": 0
+          },
+          "Changping": {
+            "O3": 0,
+            "PM10": 0,
+            "SO2": 0,
+            "NO2": 0,
+            "CO": 0,
+            "TEMP": 0,
+            "DEWP": 0,
+            "PRES": 0,
+            "RAIN": 0,
+            "WSPM": 0
+          },
+          "Dingling": {
+            "O3": 0,
+            "PM10": 0,
+            "SO2": 0,
+            "NO2": 0,
+            "CO": 0,
+            "TEMP": 0,
+            "DEWP": 0,
+            "PRES": 0,
+            "RAIN": 0,
+            "WSPM": 0
+          },
+          "Dongsi": {
+            "O3": 16,
+            "PM10": 0,
+            "SO2": 0,
+            "NO2": 0,
+            "CO": 0,
+            "TEMP": 0,
+            "DEWP": 0,
+            "PRES": 0,
+            "RAIN": 0,
+            "WSPM": 0
+          },
+          "Guanyuan": {
+            "O3": 0,
+            "PM10": 0,
+            "SO2": 0,
+            "NO2": 0,
+            "CO": 0,
+            "TEMP": 0,
+            "DEWP": 0,
+            "PRES": 0,
+            "RAIN": 0,
+            "WSPM": 0
+          },
+          "Gucheng": {
+            "O3": 0,
+            "PM10": 0,
+            "SO2": 0,
+            "NO2": 0,
+            "CO": 0,
+            "TEMP": 0,
+            "DEWP": 0,
+            "PRES": 0,
+            "RAIN": 0,
+            "WSPM": 0
+          },
+          "Huairou": {
+            "O3": 0,
+            "PM10": 0,
+            "SO2": 0,
+            "NO2": 0,
+            "CO": 0,
+            "TEMP": 0,
+            "DEWP": 0,
+            "PRES": 0,
+            "RAIN": 0,
+            "WSPM": 0
+          },
+          "Nongzhanguan": {
+            "O3": 0,
+            "PM10": 0,
+            "SO2": 0,
+            "NO2": 0,
+            "CO": 0,
+            "TEMP": 0,
+            "DEWP": 0,
+            "PRES": 0,
+            "RAIN": 0,
+            "WSPM": 0
+          },
+          "Shunyi": {
+            "O3": 0,
+            "PM10": 0,
+            "SO2": 0,
+            "NO2": 0,
+            "CO": 0,
+            "TEMP": 0,
+            "DEWP": 0,
+            "PRES": 0,
+            "RAIN": 0,
+            "WSPM": 0
+          },
+          "Tiantan": {
+            "O3": 0,
+            "PM10": 0,
+            "SO2": 0,
+            "NO2": 0,
+            "CO": 0,
+            "TEMP": 0,
+            "DEWP": 0,
+            "PRES": 0,
+            "RAIN": 0,
+            "WSPM": 0
+          },
+          "Wanliu": {
+            "O3": 0,
+            "PM10": 0,
+            "SO2": 0,
+            "NO2": 0,
+            "CO": 0,
+            "TEMP": 0,
+            "DEWP": 0,
+            "PRES": 0,
+            "RAIN": 0,
+            "WSPM": 0
+          },
+          "Wanshouxigong": {
+            "O3": 0,
+            "PM10": 0,
+            "SO2": 0,
+            "NO2": 0,
+            "CO": 0,
+            "TEMP": 0,
+            "DEWP": 0,
+            "PRES": 0,
+            "RAIN": 0,
+            "WSPM": 0
+          }
+        },
+        "rows_outside_window": 0
+      }
+    },
+    "five_panel": {
+      "rows": 210240,
+      "columns": [
+        "dataset",
+        "city",
+        "site",
+        "site_type",
+        "role",
+        "ts",
+        "pm25",
+        "DEWP",
+        "HUMI",
+        "PRES",
+        "TEMP",
+        "Iws",
+        "precipitation",
+        "Iprec",
+        "cbwd",
+        "season",
+        "season_year",
+        "season_label",
+        "pm25_run_len"
+      ],
+      "sites": 8,
+      "ts_min": "2013-01-01 00:00:00",
+      "ts_max": "2015-12-31 23:00:00",
+      "content_sha256": "30c5ff827835b6d520b499b03e67e7a6e237672cb4ac12901db4be8fb289cb6f",
+      "build_log": {
+        "out_of_bounds": {
+          "Shanghai": {
+            "DEWP": 0,
+            "HUMI": 0,
+            "PRES": 0,
+            "TEMP": 0,
+            "Iws": 0,
+            "precipitation": 0,
+            "Iprec": 0
+          },
+          "Guangzhou": {
+            "DEWP": 4,
+            "HUMI": 4,
+            "PRES": 0,
+            "TEMP": 0,
+            "Iws": 0,
+            "precipitation": 0,
+            "Iprec": 0
+          },
+          "Chengdu": {
+            "DEWP": 0,
+            "HUMI": 0,
+            "PRES": 0,
+            "TEMP": 0,
+            "Iws": 0,
+            "precipitation": 0,
+            "Iprec": 0
+          }
+        },
+        "duplicate_check": {
+          "Guangzhou:PM_City Station==PM_US Post": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2263 @@
+{
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "pandas": "2.2.3",
+    "numpy": "1.26.4"
+  },
+  "integrity": {
+    "bj12": {
+      "file": "beijing+multi+site+air+quality+data.zip",
+      "bytes": 8192212,
+      "sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+      "sha256_matches_config": true,
+      "licence": "CC BY 4.0",
+      "doi": "10.24432/C5RK5G",
+      "n_member_files_verified": 12
+    },
+    "five": {
+      "file": "pm2+5+data+of+five+chinese+cities.zip",
+      "bytes": 3390122,
+      "sha256": "3d1e830a3950fe8c92bd8d034644f91b6185280fe315ee4bc8814b88ef7c303b",
+      "sha256_matches_config": true,
+      "licence": "CC BY 4.0",
+      "doi": "10.24432/C52K58",
+      "n_member_files_verified": 5
+    }
+  },
+  "structure": {
+    "bj12_rows_total": 420768,
+    "all_regular": true,
+    "duplicated_ts_total": 0
+  },
+  "duplication": [
+    {
+      "city": "Guangzhou",
+      "a": "PM_City Station",
+      "b": "PM_US Post",
+      "n_both": 32352,
+      "identical_share": 1.0,
+      "same_missing_pattern": 1.0
+    }
+  ],
+  "bj12_met_groups": {
+    "2013-03-01..2014-02-28": [
+      [
+        "Dongsi",
+        "Nongzhanguan",
+        "Tiantan"
+      ],
+      [
+        "Aotizhongxin",
+        "Guanyuan"
+      ],
+      [
+        "Changping",
+        "Dingling"
+      ],
+      [
+        "Gucheng"
+      ],
+      [
+        "Huairou"
+      ],
+      [
+        "Shunyi"
+      ],
+      [
+        "Wanliu"
+      ],
+      [
+        "Wanshouxigong"
+      ]
+    ],
+    "2014-03-01..2015-02-28": [
+      [
+        "Dongsi",
+        "Nongzhanguan",
+        "Tiantan"
+      ],
+      [
+        "Aotizhongxin",
+        "Guanyuan"
+      ],
+      [
+        "Changping",
+        "Dingling"
+      ],
+      [
+        "Gucheng"
+      ],
+      [
+        "Huairou"
+      ],
+      [
+        "Shunyi"
+      ],
+      [
+        "Wanliu"
+      ],
+      [
+        "Wanshouxigong"
+      ]
+    ],
+    "2015-03-01..2016-02-29": [
+      [
+        "Aotizhongxin",
+        "Dongsi",
+        "Guanyuan",
+        "Nongzhanguan",
+        "Tiantan",
+        "Wanshouxigong"
+      ],
+      [
+        "Changping",
+        "Dingling"
+      ],
+      [
+        "Gucheng"
+      ],
+      [
+        "Huairou"
+      ],
+      [
+        "Shunyi"
+      ],
+      [
+        "Wanliu"
+      ]
+    ],
+    "2016-03-01..2017-02-28": [
+      [
+        "Aotizhongxin",
+        "Dongsi",
+        "Guanyuan",
+        "Nongzhanguan",
+        "Tiantan",
+        "Wanshouxigong"
+      ],
+      [
+        "Changping",
+        "Dingling"
+      ],
+      [
+        "Gucheng"
+      ],
+      [
+        "Huairou"
+      ],
+      [
+        "Shunyi"
+      ],
+      [
+        "Wanliu"
+      ]
+    ]
+  },
+  "time_alignment": {
+    "cross_dataset": {
+      "Dongsi": {
+        "identical_share_by_shift_k (u501[t] vs u394[t-k])": {
+          "-1": 0.0474,
+          "0": 0.0815,
+          "1": 0.972
+        }
+      },
+      "Nongzhanguan": {
+        "identical_share_by_shift_k (u501[t] vs u394[t-k])": {
+          "-1": 0.0381,
+          "0": 0.0712,
+          "1": 0.9704
+        }
+      }
+    },
+    "within_city": [
+      {
+        "dataset": "five",
+        "city": "Beijing",
+        "a": "PM_Dongsi",
+        "b": "PM_Dongsihuan",
+        "peak_k": 0,
+        "k-3": -0.008,
+        "k-2": 0.082,
+        "k-1": 0.253,
+        "k0": 0.472,
+        "k1": 0.283,
+        "k2": 0.094,
+        "k3": 0.04
+      },
+      {
+        "dataset": "five",
+        "city": "Beijing",
+        "a": "PM_Dongsi",
+        "b": "PM_Nongzhanguan",
+        "peak_k": 0,
+        "k-3": -0.018,
+        "k-2": 0.066,
+        "k-1": 0.285,
+        "k0": 0.582,
+        "k1": 0.335,
+        "k2": 0.095,
+        "k3": 0.012
+      },
+      {
+        "dataset": "five",
+        "city": "Beijing",
+        "a": "PM_Dongsi",
+        "b": "PM_US Post",
+        "peak_k": 0,
+        "k-3": 0.009,
+        "k-2": 0.132,
+        "k-1": 0.427,
+        "k0": 0.524,
+        "k1": 0.199,
+        "k2": 0.039,
+        "k3": 0.01
+      },
+      {
+        "dataset": "five",
+        "city": "Beijing",
+        "a": "PM_Dongsihuan",
+        "b": "PM_Nongzhanguan",
+        "peak_k": 0,
+        "k-3": -0.006,
+        "k-2": 0.066,
+        "k-1": 0.262,
+        "k0": 0.555,
+        "k1": 0.288,
+        "k2": 0.076,
+        "k3": 0.002
+      },
+      {
+        "dataset": "five",
+        "city": "Beijing",
+        "a": "PM_Dongsihuan",
+        "b": "PM_US Post",
+        "peak_k": 0,
+        "k-3": 0.028,
+        "k-2": 0.118,
+        "k-1": 0.363,
+        "k0": 0.548,
+        "k1": 0.198,
+        "k2": 0.015,
+        "k3": -0.025
+      },
+      {
+        "dataset": "five",
+        "city": "Beijing",
+        "a": "PM_Nongzhanguan",
+        "b": "PM_US Post",
+        "peak_k": 0,
+        "k-3": 0.029,
+        "k-2": 0.137,
+        "k-1": 0.44,
+        "k0": 0.562,
+        "k1": 0.168,
+        "k2": 0.023,
+        "k3": -0.018
+      },
+      {
+        "dataset": "five",
+        "city": "Chengdu",
+        "a": "PM_Caotangsi",
+        "b": "PM_Shahepu",
+        "peak_k": 0,
+        "k-3": 0.006,
+        "k-2": 0.072,
+        "k-1": 0.175,
+        "k0": 0.341,
+        "k1": 0.232,
+        "k2": 0.105,
+        "k3": 0.054
+      },
+      {
+        "dataset": "five",
+        "city": "Chengdu",
+        "a": "PM_Caotangsi",
+        "b": "PM_US Post",
+        "peak_k": 0,
+        "k-3": 0.014,
+        "k-2": 0.078,
+        "k-1": 0.224,
+        "k0": 0.388,
+        "k1": 0.22,
+        "k2": 0.04,
+        "k3": -0.026
+      },
+      {
+        "dataset": "five",
+        "city": "Chengdu",
+        "a": "PM_Shahepu",
+        "b": "PM_US Post",
+        "peak_k": 0,
+        "k-3": 0.021,
+        "k-2": 0.091,
+        "k-1": 0.288,
+        "k0": 0.38,
+        "k1": 0.184,
+        "k2": -0.001,
+        "k3": -0.064
+      },
+      {
+        "dataset": "five",
+        "city": "Guangzhou",
+        "a": "PM_5th Middle School",
+        "b": "PM_US Post",
+        "peak_k": -1,
+        "k-3": 0.021,
+        "k-2": 0.102,
+        "k-1": 0.196,
+        "k0": 0.131,
+        "k1": 0.039,
+        "k2": -0.005,
+        "k3": -0.016
+      },
+      {
+        "dataset": "five",
+        "city": "Shanghai",
+        "a": "PM_Jingan",
+        "b": "PM_US Post",
+        "peak_k": 0,
+        "k-3": 0.006,
+        "k-2": 0.136,
+        "k-1": 0.519,
+        "k0": 0.532,
+        "k1": 0.155,
+        "k2": 0.013,
+        "k3": -0.032
+      },
+      {
+        "dataset": "five",
+        "city": "Shanghai",
+        "a": "PM_Jingan",
+        "b": "PM_Xuhui",
+        "peak_k": 0,
+        "k-3": -0.017,
+        "k-2": 0.092,
+        "k-1": 0.375,
+        "k0": 0.64,
+        "k1": 0.398,
+        "k2": 0.104,
+        "k3": -0.01
+      },
+      {
+        "dataset": "five",
+        "city": "Shanghai",
+        "a": "PM_US Post",
+        "b": "PM_Xuhui",
+        "peak_k": 0,
+        "k-3": -0.022,
+        "k-2": -0.004,
+        "k-1": 0.149,
+        "k0": 0.477,
+        "k1": 0.445,
+        "k2": 0.149,
+        "k3": 0.009
+      },
+      {
+        "dataset": "five",
+        "city": "Shenyang",
+        "a": "PM_Taiyuanjie",
+        "b": "PM_US Post",
+        "peak_k": 0,
+        "k-3": -0.031,
+        "k-2": 0.091,
+        "k-1": 0.344,
+        "k0": 0.415,
+        "k1": 0.189,
+        "k2": -0.013,
+        "k3": -0.027
+      },
+      {
+        "dataset": "five",
+        "city": "Shenyang",
+        "a": "PM_Taiyuanjie",
+        "b": "PM_Xiaoheyan",
+        "peak_k": 0,
+        "k-3": -0.051,
+        "k-2": 0.054,
+        "k-1": 0.281,
+        "k0": 0.493,
+        "k1": 0.227,
+        "k2": 0.074,
+        "k3": 0.03
+      },
+      {
+        "dataset": "five",
+        "city": "Shenyang",
+        "a": "PM_US Post",
+        "b": "PM_Xiaoheyan",
+        "peak_k": 0,
+        "k-3": -0.02,
+        "k-2": 0.023,
+        "k-1": 0.217,
+        "k0": 0.414,
+        "k1": 0.267,
+        "k2": 0.069,
+        "k3": 0.026
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "a": "Dongsi",
+        "b": "Tiantan",
+        "peak_k": 0,
+        "k-3": -0.016,
+        "k-2": 0.056,
+        "k-1": 0.277,
+        "k0": 0.559,
+        "k1": 0.369,
+        "k2": 0.146,
+        "k3": 0.017
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "a": "Dongsi",
+        "b": "Nongzhanguan",
+        "peak_k": 0,
+        "k-3": -0.01,
+        "k-2": 0.08,
+        "k-1": 0.294,
+        "k0": 0.589,
+        "k1": 0.34,
+        "k2": 0.102,
+        "k3": 0.014
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "a": "Guanyuan",
+        "b": "Wanliu",
+        "peak_k": 0,
+        "k-3": 0.003,
+        "k-2": 0.073,
+        "k-1": 0.276,
+        "k0": 0.533,
+        "k1": 0.307,
+        "k2": 0.08,
+        "k3": 0.017
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "a": "Changping",
+        "b": "Dingling",
+        "peak_k": 0,
+        "k-3": 0.001,
+        "k-2": 0.036,
+        "k-1": 0.173,
+        "k0": 0.36,
+        "k1": 0.221,
+        "k2": 0.067,
+        "k3": 0.006
+      }
+    ]
+  },
+  "panel_hashes_match_manifest": {
+    "bj12_panel": true,
+    "five_panel": true
+  },
+  "covariate_out_of_bounds": {
+    "bj12_panel": {
+      "Aotizhongxin": {
+        "O3": 0,
+        "PM10": 0,
+        "SO2": 0,
+        "NO2": 0,
+        "CO": 0,
+        "TEMP": 0,
+        "DEWP": 0,
+        "PRES": 0,
+        "RAIN": 0,
+        "WSPM": 0
+      },
+      "Changping": {
+        "O3": 0,
+        "PM10": 0,
+        "SO2": 0,
+        "NO2": 0,
+        "CO": 0,
+        "TEMP": 0,
+        "DEWP": 0,
+        "PRES": 0,
+        "RAIN": 0,
+        "WSPM": 0
+      },
+      "Dingling": {
+        "O3": 0,
+        "PM10": 0,
+        "SO2": 0,
+        "NO2": 0,
+        "CO": 0,
+        "TEMP": 0,
+        "DEWP": 0,
+        "PRES": 0,
+        "RAIN": 0,
+        "WSPM": 0
+      },
+      "Dongsi": {
+        "O3": 16,
+        "PM10": 0,
+        "SO2": 0,
+        "NO2": 0,
+        "CO": 0,
+        "TEMP": 0,
+        "DEWP": 0,
+        "PRES": 0,
+        "RAIN": 0,
+        "WSPM": 0
+      },
+      "Guanyuan": {
+        "O3": 0,
+        "PM10": 0,
+        "SO2": 0,
+        "NO2": 0,
+        "CO": 0,
+        "TEMP": 0,
+        "DEWP": 0,
+        "PRES": 0,
+        "RAIN": 0,
+        "WSPM": 0
+      },
+      "Gucheng": {
+        "O3": 0,
+        "PM10": 0,
+        "SO2": 0,
+        "NO2": 0,
+        "CO": 0,
+        "TEMP": 0,
+        "DEWP": 0,
+        "PRES": 0,
+        "RAIN": 0,
+        "WSPM": 0
+      },
+      "Huairou": {
+        "O3": 0,
+        "PM10": 0,
+        "SO2": 0,
+        "NO2": 0,
+        "CO": 0,
+        "TEMP": 0,
+        "DEWP": 0,
+        "PRES": 0,
+        "RAIN": 0,
+        "WSPM": 0
+      },
+      "Nongzhanguan": {
+        "O3": 0,
+        "PM10": 0,
+        "SO2": 0,
+        "NO2": 0,
+        "CO": 0,
+        "TEMP": 0,
+        "DEWP": 0,
+        "PRES": 0,
+        "RAIN": 0,
+        "WSPM": 0
+      },
+      "Shunyi": {
+        "O3": 0,
+        "PM10": 0,
+        "SO2": 0,
+        "NO2": 0,
+        "CO": 0,
+        "TEMP": 0,
+        "DEWP": 0,
+        "PRES": 0,
+        "RAIN": 0,
+        "WSPM": 0
+      },
+      "Tiantan": {
+        "O3": 0,
+        "PM10": 0,
+        "SO2": 0,
+        "NO2": 0,
+        "CO": 0,
+        "TEMP": 0,
+        "DEWP": 0,
+        "PRES": 0,
+        "RAIN": 0,
+        "WSPM": 0
+      },
+      "Wanliu": {
+        "O3": 0,
+        "PM10": 0,
+        "SO2": 0,
+        "NO2": 0,
+        "CO": 0,
+        "TEMP": 0,
+        "DEWP": 0,
+        "PRES": 0,
+        "RAIN": 0,
+        "WSPM": 0
+      },
+      "Wanshouxigong": {
+        "O3": 0,
+        "PM10": 0,
+        "SO2": 0,
+        "NO2": 0,
+        "CO": 0,
+        "TEMP": 0,
+        "DEWP": 0,
+        "PRES": 0,
+        "RAIN": 0,
+        "WSPM": 0
+      }
+    },
+    "five_panel": {
+      "Shanghai": {
+        "DEWP": 0,
+        "HUMI": 0,
+        "PRES": 0,
+        "TEMP": 0,
+        "Iws": 0,
+        "precipitation": 0,
+        "Iprec": 0
+      },
+      "Guangzhou": {
+        "DEWP": 4,
+        "HUMI": 4,
+        "PRES": 0,
+        "TEMP": 0,
+        "Iws": 0,
+        "precipitation": 0,
+        "Iprec": 0
+      },
+      "Chengdu": {
+        "DEWP": 0,
+        "HUMI": 0,
+        "PRES": 0,
+        "TEMP": 0,
+        "Iws": 0,
+        "precipitation": 0,
+        "Iprec": 0
+      }
+    }
+  },
+  "missingness": [
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Aotizhongxin",
+      "role": "primary",
+      "hours": 35064,
+      "n_missing": 925,
+      "pct_missing": 2.64,
+      "n_gaps": 209,
+      "longest_gap_h": 343,
+      "longest_gap_start": "2014-12-17 10:00:00",
+      "hours_in_gaps_1_1": 115,
+      "hours_in_gaps_2_3": 154,
+      "hours_in_gaps_4_6": 46,
+      "hours_in_gaps_7_24": 150,
+      "hours_in_gaps_25_72": 117,
+      "hours_in_gaps_73_168": 0,
+      "hours_in_gaps_169_inf": 343,
+      "miss_PM10_pct": 2.05,
+      "miss_SO2_pct": 2.67,
+      "miss_NO2_pct": 2.92,
+      "miss_CO_pct": 5.07,
+      "miss_O3_pct": 4.9,
+      "miss_TEMP_pct": 0.06,
+      "miss_PRES_pct": 0.06,
+      "miss_DEWP_pct": 0.06,
+      "miss_RAIN_pct": 0.06,
+      "miss_WSPM_pct": 0.04,
+      "miss_wd_pct": 0.23,
+      "miss_HUMI_pct": NaN,
+      "miss_Iws_pct": NaN,
+      "miss_precipitation_pct": NaN,
+      "miss_Iprec_pct": NaN,
+      "miss_cbwd_pct": NaN
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Changping",
+      "role": "primary",
+      "hours": 35064,
+      "n_missing": 774,
+      "pct_missing": 2.21,
+      "n_gaps": 218,
+      "longest_gap_h": 167,
+      "longest_gap_start": "2015-10-03 10:00:00",
+      "hours_in_gaps_1_1": 130,
+      "hours_in_gaps_2_3": 131,
+      "hours_in_gaps_4_6": 77,
+      "hours_in_gaps_7_24": 83,
+      "hours_in_gaps_25_72": 93,
+      "hours_in_gaps_73_168": 260,
+      "hours_in_gaps_169_inf": 0,
+      "miss_PM10_pct": 1.66,
+      "miss_SO2_pct": 1.79,
+      "miss_NO2_pct": 1.9,
+      "miss_CO_pct": 4.34,
+      "miss_O3_pct": 1.72,
+      "miss_TEMP_pct": 0.15,
+      "miss_PRES_pct": 0.14,
+      "miss_DEWP_pct": 0.15,
+      "miss_RAIN_pct": 0.15,
+      "miss_WSPM_pct": 0.12,
+      "miss_wd_pct": 0.4,
+      "miss_HUMI_pct": NaN,
+      "miss_Iws_pct": NaN,
+      "miss_precipitation_pct": NaN,
+      "miss_Iprec_pct": NaN,
+      "miss_cbwd_pct": NaN
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Dingling",
+      "role": "primary",
+      "hours": 35064,
+      "n_missing": 779,
+      "pct_missing": 2.22,
+      "n_gaps": 216,
+      "longest_gap_h": 72,
+      "longest_gap_start": "2016-10-10 18:00:00",
+      "hours_in_gaps_1_1": 119,
+      "hours_in_gaps_2_3": 132,
+      "hours_in_gaps_4_6": 81,
+      "hours_in_gaps_7_24": 247,
+      "hours_in_gaps_25_72": 200,
+      "hours_in_gaps_73_168": 0,
+      "hours_in_gaps_169_inf": 0,
+      "miss_PM10_pct": 1.87,
+      "miss_SO2_pct": 2.08,
+      "miss_NO2_pct": 3.52,
+      "miss_CO_pct": 5.74,
+      "miss_O3_pct": 3.46,
+      "miss_TEMP_pct": 0.15,
+      "miss_PRES_pct": 0.14,
+      "miss_DEWP_pct": 0.15,
+      "miss_RAIN_pct": 0.15,
+      "miss_WSPM_pct": 0.12,
+      "miss_wd_pct": 0.4,
+      "miss_HUMI_pct": NaN,
+      "miss_Iws_pct": NaN,
+      "miss_precipitation_pct": NaN,
+      "miss_Iprec_pct": NaN,
+      "miss_cbwd_pct": NaN
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Dongsi",
+      "role": "primary",
+      "hours": 35064,
+      "n_missing": 750,
+      "pct_missing": 2.14,
+      "n_gaps": 214,
+      "longest_gap_h": 58,
+      "longest_gap_start": "2016-06-04 09:00:00",
+      "hours_in_gaps_1_1": 113,
+      "hours_in_gaps_2_3": 159,
+      "hours_in_gaps_4_6": 46,
+      "hours_in_gaps_7_24": 169,
+      "hours_in_gaps_25_72": 263,
+      "hours_in_gaps_73_168": 0,
+      "hours_in_gaps_169_inf": 0,
+      "miss_PM10_pct": 1.58,
+      "miss_SO2_pct": 1.89,
+      "miss_NO2_pct": 4.57,
+      "miss_CO_pct": 9.12,
+      "miss_O3_pct": 1.94,
+      "miss_TEMP_pct": 0.06,
+      "miss_PRES_pct": 0.06,
+      "miss_DEWP_pct": 0.06,
+      "miss_RAIN_pct": 0.06,
+      "miss_WSPM_pct": 0.04,
+      "miss_wd_pct": 0.22,
+      "miss_HUMI_pct": NaN,
+      "miss_Iws_pct": NaN,
+      "miss_precipitation_pct": NaN,
+      "miss_Iprec_pct": NaN,
+      "miss_cbwd_pct": NaN
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Guanyuan",
+      "role": "primary",
+      "hours": 35064,
+      "n_missing": 616,
+      "pct_missing": 1.76,
+      "n_gaps": 189,
+      "longest_gap_h": 71,
+      "longest_gap_start": "2014-08-12 12:00:00",
+      "hours_in_gaps_1_1": 97,
+      "hours_in_gaps_2_3": 153,
+      "hours_in_gaps_4_6": 69,
+      "hours_in_gaps_7_24": 96,
+      "hours_in_gaps_25_72": 201,
+      "hours_in_gaps_73_168": 0,
+      "hours_in_gaps_169_inf": 0,
+      "miss_PM10_pct": 1.22,
+      "miss_SO2_pct": 1.35,
+      "miss_NO2_pct": 1.88,
+      "miss_CO_pct": 5.0,
+      "miss_O3_pct": 3.35,
+      "miss_TEMP_pct": 0.06,
+      "miss_PRES_pct": 0.06,
+      "miss_DEWP_pct": 0.06,
+      "miss_RAIN_pct": 0.06,
+      "miss_WSPM_pct": 0.04,
+      "miss_wd_pct": 0.23,
+      "miss_HUMI_pct": NaN,
+      "miss_Iws_pct": NaN,
+      "miss_precipitation_pct": NaN,
+      "miss_Iprec_pct": NaN,
+      "miss_cbwd_pct": NaN
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Gucheng",
+      "role": "primary",
+      "hours": 35064,
+      "n_missing": 646,
+      "pct_missing": 1.84,
+      "n_gaps": 218,
+      "longest_gap_h": 54,
+      "longest_gap_start": "2013-06-07 12:00:00",
+      "hours_in_gaps_1_1": 116,
+      "hours_in_gaps_2_3": 138,
+      "hours_in_gaps_4_6": 90,
+      "hours_in_gaps_7_24": 223,
+      "hours_in_gaps_25_72": 79,
+      "hours_in_gaps_73_168": 0,
+      "hours_in_gaps_169_inf": 0,
+      "miss_PM10_pct": 1.09,
+      "miss_SO2_pct": 1.45,
+      "miss_NO2_pct": 1.91,
+      "miss_CO_pct": 4.0,
+      "miss_O3_pct": 2.08,
+      "miss_TEMP_pct": 0.15,
+      "miss_PRES_pct": 0.14,
+      "miss_DEWP_pct": 0.15,
+      "miss_RAIN_pct": 0.12,
+      "miss_WSPM_pct": 0.12,
+      "miss_wd_pct": 0.45,
+      "miss_HUMI_pct": NaN,
+      "miss_Iws_pct": NaN,
+      "miss_precipitation_pct": NaN,
+      "miss_Iprec_pct": NaN,
+      "miss_cbwd_pct": NaN
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Huairou",
+      "role": "primary",
+      "hours": 35064,
+      "n_missing": 953,
+      "pct_missing": 2.72,
+      "n_gaps": 264,
+      "longest_gap_h": 208,
+      "longest_gap_start": "2013-05-06 20:00:00",
+      "hours_in_gaps_1_1": 168,
+      "hours_in_gaps_2_3": 135,
+      "hours_in_gaps_4_6": 81,
+      "hours_in_gaps_7_24": 185,
+      "hours_in_gaps_25_72": 83,
+      "hours_in_gaps_73_168": 93,
+      "hours_in_gaps_169_inf": 208,
+      "miss_PM10_pct": 2.22,
+      "miss_SO2_pct": 2.79,
+      "miss_NO2_pct": 4.67,
+      "miss_CO_pct": 4.06,
+      "miss_O3_pct": 3.28,
+      "miss_TEMP_pct": 0.15,
+      "miss_PRES_pct": 0.15,
+      "miss_DEWP_pct": 0.15,
+      "miss_RAIN_pct": 0.16,
+      "miss_WSPM_pct": 0.14,
+      "miss_wd_pct": 0.86,
+      "miss_HUMI_pct": NaN,
+      "miss_Iws_pct": NaN,
+      "miss_precipitation_pct": NaN,
+      "miss_Iprec_pct": NaN,
+      "miss_cbwd_pct": NaN
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Nongzhanguan",
+      "role": "primary",
+      "hours": 35064,
+      "n_missing": 628,
+      "pct_missing": 1.79,
+      "n_gaps": 253,
+      "longest_gap_h": 56,
+      "longest_gap_start": "2015-10-08 10:00:00",
+      "hours_in_gaps_1_1": 134,
+      "hours_in_gaps_2_3": 197,
+      "hours_in_gaps_4_6": 66,
+      "hours_in_gaps_7_24": 175,
+      "hours_in_gaps_25_72": 56,
+      "hours_in_gaps_73_168": 0,
+      "hours_in_gaps_169_inf": 0,
+      "miss_PM10_pct": 1.25,
+      "miss_SO2_pct": 1.27,
+      "miss_NO2_pct": 1.97,
+      "miss_CO_pct": 3.44,
+      "miss_O3_pct": 1.44,
+      "miss_TEMP_pct": 0.06,
+      "miss_PRES_pct": 0.06,
+      "miss_DEWP_pct": 0.06,
+      "miss_RAIN_pct": 0.06,
+      "miss_WSPM_pct": 0.04,
+      "miss_wd_pct": 0.22,
+      "miss_HUMI_pct": NaN,
+      "miss_Iws_pct": NaN,
+      "miss_precipitation_pct": NaN,
+      "miss_Iprec_pct": NaN,
+      "miss_cbwd_pct": NaN
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Shunyi",
+      "role": "primary",
+      "hours": 35064,
+      "n_missing": 913,
+      "pct_missing": 2.6,
+      "n_gaps": 279,
+      "longest_gap_h": 197,
+      "longest_gap_start": "2013-07-09 15:00:00",
+      "hours_in_gaps_1_1": 181,
+      "hours_in_gaps_2_3": 143,
+      "hours_in_gaps_4_6": 54,
+      "hours_in_gaps_7_24": 165,
+      "hours_in_gaps_25_72": 173,
+      "hours_in_gaps_73_168": 0,
+      "hours_in_gaps_169_inf": 197,
+      "miss_PM10_pct": 1.56,
+      "miss_SO2_pct": 3.7,
+      "miss_NO2_pct": 3.89,
+      "miss_CO_pct": 6.21,
+      "miss_O3_pct": 4.25,
+      "miss_TEMP_pct": 0.15,
+      "miss_PRES_pct": 0.15,
+      "miss_DEWP_pct": 0.15,
+      "miss_RAIN_pct": 0.15,
+      "miss_WSPM_pct": 0.13,
+      "miss_wd_pct": 1.38,
+      "miss_HUMI_pct": NaN,
+      "miss_Iws_pct": NaN,
+      "miss_precipitation_pct": NaN,
+      "miss_Iprec_pct": NaN,
+      "miss_cbwd_pct": NaN
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Tiantan",
+      "role": "primary",
+      "hours": 35064,
+      "n_missing": 677,
+      "pct_missing": 1.93,
+      "n_gaps": 355,
+      "longest_gap_h": 24,
+      "longest_gap_start": "2014-10-03 11:00:00",
+      "hours_in_gaps_1_1": 235,
+      "hours_in_gaps_2_3": 205,
+      "hours_in_gaps_4_6": 98,
+      "hours_in_gaps_7_24": 139,
+      "hours_in_gaps_25_72": 0,
+      "hours_in_gaps_73_168": 0,
+      "hours_in_gaps_169_inf": 0,
+      "miss_PM10_pct": 1.7,
+      "miss_SO2_pct": 3.19,
+      "miss_NO2_pct": 2.12,
+      "miss_CO_pct": 3.21,
+      "miss_O3_pct": 2.4,
+      "miss_TEMP_pct": 0.06,
+      "miss_PRES_pct": 0.06,
+      "miss_DEWP_pct": 0.06,
+      "miss_RAIN_pct": 0.06,
+      "miss_WSPM_pct": 0.04,
+      "miss_wd_pct": 0.22,
+      "miss_HUMI_pct": NaN,
+      "miss_Iws_pct": NaN,
+      "miss_precipitation_pct": NaN,
+      "miss_Iprec_pct": NaN,
+      "miss_cbwd_pct": NaN
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Wanliu",
+      "role": "primary",
+      "hours": 35064,
+      "n_missing": 382,
+      "pct_missing": 1.09,
+      "n_gaps": 180,
+      "longest_gap_h": 23,
+      "longest_gap_start": "2015-04-20 11:00:00",
+      "hours_in_gaps_1_1": 111,
+      "hours_in_gaps_2_3": 105,
+      "hours_in_gaps_4_6": 52,
+      "hours_in_gaps_7_24": 114,
+      "hours_in_gaps_25_72": 0,
+      "hours_in_gaps_73_168": 0,
+      "hours_in_gaps_169_inf": 0,
+      "miss_PM10_pct": 0.81,
+      "miss_SO2_pct": 1.64,
+      "miss_NO2_pct": 3.05,
+      "miss_CO_pct": 5.17,
+      "miss_O3_pct": 6.01,
+      "miss_TEMP_pct": 0.06,
+      "miss_PRES_pct": 0.06,
+      "miss_DEWP_pct": 0.06,
+      "miss_RAIN_pct": 0.06,
+      "miss_WSPM_pct": 0.04,
+      "miss_wd_pct": 0.35,
+      "miss_HUMI_pct": NaN,
+      "miss_Iws_pct": NaN,
+      "miss_precipitation_pct": NaN,
+      "miss_Iprec_pct": NaN,
+      "miss_cbwd_pct": NaN
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Wanshouxigong",
+      "role": "primary",
+      "hours": 35064,
+      "n_missing": 696,
+      "pct_missing": 1.98,
+      "n_gaps": 242,
+      "longest_gap_h": 43,
+      "longest_gap_start": "2016-06-25 17:00:00",
+      "hours_in_gaps_1_1": 134,
+      "hours_in_gaps_2_3": 149,
+      "hours_in_gaps_4_6": 73,
+      "hours_in_gaps_7_24": 271,
+      "hours_in_gaps_25_72": 69,
+      "hours_in_gaps_73_168": 0,
+      "hours_in_gaps_169_inf": 0,
+      "miss_PM10_pct": 1.38,
+      "miss_SO2_pct": 1.91,
+      "miss_NO2_pct": 2.15,
+      "miss_CO_pct": 3.7,
+      "miss_O3_pct": 3.07,
+      "miss_TEMP_pct": 0.05,
+      "miss_PRES_pct": 0.05,
+      "miss_DEWP_pct": 0.05,
+      "miss_RAIN_pct": 0.05,
+      "miss_WSPM_pct": 0.04,
+      "miss_wd_pct": 0.23,
+      "miss_HUMI_pct": NaN,
+      "miss_Iws_pct": NaN,
+      "miss_precipitation_pct": NaN,
+      "miss_Iprec_pct": NaN,
+      "miss_cbwd_pct": NaN
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "Caotangsi",
+      "role": "supplementary",
+      "hours": 26280,
+      "n_missing": 1860,
+      "pct_missing": 7.08,
+      "n_gaps": 651,
+      "longest_gap_h": 143,
+      "longest_gap_start": "2015-06-25 00:00:00",
+      "hours_in_gaps_1_1": 421,
+      "hours_in_gaps_2_3": 302,
+      "hours_in_gaps_4_6": 256,
+      "hours_in_gaps_7_24": 423,
+      "hours_in_gaps_25_72": 231,
+      "hours_in_gaps_73_168": 227,
+      "hours_in_gaps_169_inf": 0,
+      "miss_PM10_pct": NaN,
+      "miss_SO2_pct": NaN,
+      "miss_NO2_pct": NaN,
+      "miss_CO_pct": NaN,
+      "miss_O3_pct": NaN,
+      "miss_TEMP_pct": 1.85,
+      "miss_PRES_pct": 1.84,
+      "miss_DEWP_pct": 1.85,
+      "miss_RAIN_pct": NaN,
+      "miss_WSPM_pct": NaN,
+      "miss_wd_pct": NaN,
+      "miss_HUMI_pct": 1.86,
+      "miss_Iws_pct": 1.88,
+      "miss_precipitation_pct": 4.16,
+      "miss_Iprec_pct": 4.16,
+      "miss_cbwd_pct": 1.84
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "Shahepu",
+      "role": "supplementary",
+      "hours": 26280,
+      "n_missing": 1686,
+      "pct_missing": 6.42,
+      "n_gaps": 587,
+      "longest_gap_h": 154,
+      "longest_gap_start": "2013-06-07 22:00:00",
+      "hours_in_gaps_1_1": 377,
+      "hours_in_gaps_2_3": 259,
+      "hours_in_gaps_4_6": 236,
+      "hours_in_gaps_7_24": 470,
+      "hours_in_gaps_25_72": 59,
+      "hours_in_gaps_73_168": 285,
+      "hours_in_gaps_169_inf": 0,
+      "miss_PM10_pct": NaN,
+      "miss_SO2_pct": NaN,
+      "miss_NO2_pct": NaN,
+      "miss_CO_pct": NaN,
+      "miss_O3_pct": NaN,
+      "miss_TEMP_pct": 1.85,
+      "miss_PRES_pct": 1.84,
+      "miss_DEWP_pct": 1.85,
+      "miss_RAIN_pct": NaN,
+      "miss_WSPM_pct": NaN,
+      "miss_wd_pct": NaN,
+      "miss_HUMI_pct": 1.86,
+      "miss_Iws_pct": 1.88,
+      "miss_precipitation_pct": 4.16,
+      "miss_Iprec_pct": 4.16,
+      "miss_cbwd_pct": 1.84
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "US Post",
+      "role": "supplementary",
+      "hours": 26280,
+      "n_missing": 1789,
+      "pct_missing": 6.81,
+      "n_gaps": 150,
+      "longest_gap_h": 738,
+      "longest_gap_start": "2013-03-19 16:00:00",
+      "hours_in_gaps_1_1": 68,
+      "hours_in_gaps_2_3": 82,
+      "hours_in_gaps_4_6": 64,
+      "hours_in_gaps_7_24": 253,
+      "hours_in_gaps_25_72": 153,
+      "hours_in_gaps_73_168": 250,
+      "hours_in_gaps_169_inf": 919,
+      "miss_PM10_pct": NaN,
+      "miss_SO2_pct": NaN,
+      "miss_NO2_pct": NaN,
+      "miss_CO_pct": NaN,
+      "miss_O3_pct": NaN,
+      "miss_TEMP_pct": 1.85,
+      "miss_PRES_pct": 1.84,
+      "miss_DEWP_pct": 1.85,
+      "miss_RAIN_pct": NaN,
+      "miss_WSPM_pct": NaN,
+      "miss_wd_pct": NaN,
+      "miss_HUMI_pct": 1.86,
+      "miss_Iws_pct": 1.88,
+      "miss_precipitation_pct": 4.16,
+      "miss_Iprec_pct": 4.16,
+      "miss_cbwd_pct": 1.84
+    },
+    {
+      "dataset": "five",
+      "city": "Guangzhou",
+      "site": "5th Middle School",
+      "role": "confirmation",
+      "hours": 26280,
+      "n_missing": 5185,
+      "pct_missing": 19.73,
+      "n_gaps": 468,
+      "longest_gap_h": 1396,
+      "longest_gap_start": "2013-09-28 17:00:00",
+      "hours_in_gaps_1_1": 288,
+      "hours_in_gaps_2_3": 215,
+      "hours_in_gaps_4_6": 181,
+      "hours_in_gaps_7_24": 492,
+      "hours_in_gaps_25_72": 195,
+      "hours_in_gaps_73_168": 324,
+      "hours_in_gaps_169_inf": 3490,
+      "miss_PM10_pct": NaN,
+      "miss_SO2_pct": NaN,
+      "miss_NO2_pct": NaN,
+      "miss_CO_pct": NaN,
+      "miss_O3_pct": NaN,
+      "miss_TEMP_pct": 0.0,
+      "miss_PRES_pct": 0.0,
+      "miss_DEWP_pct": 0.02,
+      "miss_RAIN_pct": NaN,
+      "miss_WSPM_pct": NaN,
+      "miss_wd_pct": NaN,
+      "miss_HUMI_pct": 0.02,
+      "miss_Iws_pct": 0.0,
+      "miss_precipitation_pct": 0.0,
+      "miss_Iprec_pct": 0.0,
+      "miss_cbwd_pct": 0.0
+    },
+    {
+      "dataset": "five",
+      "city": "Guangzhou",
+      "site": "US Post",
+      "role": "confirmation",
+      "hours": 26280,
+      "n_missing": 1317,
+      "pct_missing": 5.01,
+      "n_gaps": 185,
+      "longest_gap_h": 137,
+      "longest_gap_start": "2014-04-23 18:00:00",
+      "hours_in_gaps_1_1": 89,
+      "hours_in_gaps_2_3": 146,
+      "hours_in_gaps_4_6": 44,
+      "hours_in_gaps_7_24": 221,
+      "hours_in_gaps_25_72": 209,
+      "hours_in_gaps_73_168": 608,
+      "hours_in_gaps_169_inf": 0,
+      "miss_PM10_pct": NaN,
+      "miss_SO2_pct": NaN,
+      "miss_NO2_pct": NaN,
+      "miss_CO_pct": NaN,
+      "miss_O3_pct": NaN,
+      "miss_TEMP_pct": 0.0,
+      "miss_PRES_pct": 0.0,
+      "miss_DEWP_pct": 0.02,
+      "miss_RAIN_pct": NaN,
+      "miss_WSPM_pct": NaN,
+      "miss_wd_pct": NaN,
+      "miss_HUMI_pct": 0.02,
+      "miss_Iws_pct": 0.0,
+      "miss_precipitation_pct": 0.0,
+      "miss_Iprec_pct": 0.0,
+      "miss_cbwd_pct": 0.0
+    },
+    {
+      "dataset": "five",
+      "city": "Shanghai",
+      "site": "Jingan",
+      "role": "confirmation",
+      "hours": 26280,
+      "n_missing": 1580,
+      "pct_missing": 6.01,
+      "n_gaps": 733,
+      "longest_gap_h": 324,
+      "longest_gap_start": "2013-02-07 02:00:00",
+      "hours_in_gaps_1_1": 554,
+      "hours_in_gaps_2_3": 314,
+      "hours_in_gaps_4_6": 53,
+      "hours_in_gaps_7_24": 307,
+      "hours_in_gaps_25_72": 28,
+      "hours_in_gaps_73_168": 0,
+      "hours_in_gaps_169_inf": 324,
+      "miss_PM10_pct": NaN,
+      "miss_SO2_pct": NaN,
+      "miss_NO2_pct": NaN,
+      "miss_CO_pct": NaN,
+      "miss_O3_pct": NaN,
+      "miss_TEMP_pct": 0.02,
+      "miss_PRES_pct": 0.08,
+      "miss_DEWP_pct": 0.02,
+      "miss_RAIN_pct": NaN,
+      "miss_WSPM_pct": NaN,
+      "miss_wd_pct": NaN,
+      "miss_HUMI_pct": 0.02,
+      "miss_Iws_pct": 0.02,
+      "miss_precipitation_pct": 7.94,
+      "miss_Iprec_pct": 7.94,
+      "miss_cbwd_pct": 0.02
+    },
+    {
+      "dataset": "five",
+      "city": "Shanghai",
+      "site": "US Post",
+      "role": "confirmation",
+      "hours": 26280,
+      "n_missing": 770,
+      "pct_missing": 2.93,
+      "n_gaps": 193,
+      "longest_gap_h": 64,
+      "longest_gap_start": "2013-08-31 17:00:00",
+      "hours_in_gaps_1_1": 107,
+      "hours_in_gaps_2_3": 102,
+      "hours_in_gaps_4_6": 69,
+      "hours_in_gaps_7_24": 291,
+      "hours_in_gaps_25_72": 201,
+      "hours_in_gaps_73_168": 0,
+      "hours_in_gaps_169_inf": 0,
+      "miss_PM10_pct": NaN,
+      "miss_SO2_pct": NaN,
+      "miss_NO2_pct": NaN,
+      "miss_CO_pct": NaN,
+      "miss_O3_pct": NaN,
+      "miss_TEMP_pct": 0.02,
+      "miss_PRES_pct": 0.08,
+      "miss_DEWP_pct": 0.02,
+      "miss_RAIN_pct": NaN,
+      "miss_WSPM_pct": NaN,
+      "miss_wd_pct": NaN,
+      "miss_HUMI_pct": 0.02,
+      "miss_Iws_pct": 0.02,
+      "miss_precipitation_pct": 7.94,
+      "miss_Iprec_pct": 7.94,
+      "miss_cbwd_pct": 0.02
+    },
+    {
+      "dataset": "five",
+      "city": "Shanghai",
+      "site": "Xuhui",
+      "role": "confirmation",
+      "hours": 26280,
+      "n_missing": 1091,
+      "pct_missing": 4.15,
+      "n_gaps": 690,
+      "longest_gap_h": 23,
+      "longest_gap_start": "2013-01-14 18:00:00",
+      "hours_in_gaps_1_1": 517,
+      "hours_in_gaps_2_3": 316,
+      "hours_in_gaps_4_6": 80,
+      "hours_in_gaps_7_24": 178,
+      "hours_in_gaps_25_72": 0,
+      "hours_in_gaps_73_168": 0,
+      "hours_in_gaps_169_inf": 0,
+      "miss_PM10_pct": NaN,
+      "miss_SO2_pct": NaN,
+      "miss_NO2_pct": NaN,
+      "miss_CO_pct": NaN,
+      "miss_O3_pct": NaN,
+      "miss_TEMP_pct": 0.02,
+      "miss_PRES_pct": 0.08,
+      "miss_DEWP_pct": 0.02,
+      "miss_RAIN_pct": NaN,
+      "miss_WSPM_pct": NaN,
+      "miss_wd_pct": NaN,
+      "miss_HUMI_pct": 0.02,
+      "miss_Iws_pct": 0.02,
+      "miss_precipitation_pct": 7.94,
+      "miss_Iprec_pct": 7.94,
+      "miss_cbwd_pct": 0.02
+    }
+  ],
+  "site_months_over_20pct_missing": [
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Aotizhongxin",
+      "ym": "2014-12",
+      "pct_missing": 48.0
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Changping",
+      "ym": "2015-10",
+      "pct_missing": 22.4
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Huairou",
+      "ym": "2013-05",
+      "pct_missing": 28.2
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Shunyi",
+      "ym": "2013-07",
+      "pct_missing": 30.8
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "Caotangsi",
+      "ym": "2013-04",
+      "pct_missing": 40.7
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "Caotangsi",
+      "ym": "2013-05",
+      "pct_missing": 32.8
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "Caotangsi",
+      "ym": "2015-12",
+      "pct_missing": 22.4
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "Shahepu",
+      "ym": "2013-04",
+      "pct_missing": 42.4
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "Shahepu",
+      "ym": "2013-05",
+      "pct_missing": 33.9
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "Shahepu",
+      "ym": "2013-06",
+      "pct_missing": 36.7
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "Shahepu",
+      "ym": "2013-09",
+      "pct_missing": 28.9
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "US Post",
+      "ym": "2013-03",
+      "pct_missing": 45.0
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "US Post",
+      "ym": "2013-04",
+      "pct_missing": 64.3
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "US Post",
+      "ym": "2013-10",
+      "pct_missing": 34.4
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "US Post",
+      "ym": "2014-07",
+      "pct_missing": 24.3
+    },
+    {
+      "dataset": "five",
+      "city": "Guangzhou",
+      "site": "5th Middle School",
+      "ym": "2013-01",
+      "pct_missing": 21.8
+    },
+    {
+      "dataset": "five",
+      "city": "Guangzhou",
+      "site": "5th Middle School",
+      "ym": "2013-04",
+      "pct_missing": 49.2
+    },
+    {
+      "dataset": "five",
+      "city": "Guangzhou",
+      "site": "5th Middle School",
+      "ym": "2013-05",
+      "pct_missing": 45.8
+    },
+    {
+      "dataset": "five",
+      "city": "Guangzhou",
+      "site": "5th Middle School",
+      "ym": "2013-06",
+      "pct_missing": 23.9
+    },
+    {
+      "dataset": "five",
+      "city": "Guangzhou",
+      "site": "5th Middle School",
+      "ym": "2013-07",
+      "pct_missing": 92.7
+    },
+    {
+      "dataset": "five",
+      "city": "Guangzhou",
+      "site": "5th Middle School",
+      "ym": "2013-08",
+      "pct_missing": 100.0
+    },
+    {
+      "dataset": "five",
+      "city": "Guangzhou",
+      "site": "5th Middle School",
+      "ym": "2013-09",
+      "pct_missing": 58.5
+    },
+    {
+      "dataset": "five",
+      "city": "Guangzhou",
+      "site": "5th Middle School",
+      "ym": "2013-10",
+      "pct_missing": 100.0
+    },
+    {
+      "dataset": "five",
+      "city": "Guangzhou",
+      "site": "5th Middle School",
+      "ym": "2013-11",
+      "pct_missing": 98.5
+    },
+    {
+      "dataset": "five",
+      "city": "Guangzhou",
+      "site": "5th Middle School",
+      "ym": "2013-12",
+      "pct_missing": 44.6
+    },
+    {
+      "dataset": "five",
+      "city": "Guangzhou",
+      "site": "US Post",
+      "ym": "2014-04",
+      "pct_missing": 50.4
+    },
+    {
+      "dataset": "five",
+      "city": "Shanghai",
+      "site": "Jingan",
+      "ym": "2013-02",
+      "pct_missing": 50.1
+    },
+    {
+      "dataset": "five",
+      "city": "Shanghai",
+      "site": "US Post",
+      "ym": "2015-04",
+      "pct_missing": 20.1
+    }
+  ],
+  "simultaneous_missing": {
+    "bj12:Beijing": {
+      "hours_all_sites_missing": 81,
+      "hours_any_site_missing": 6401,
+      "hours": 35064
+    },
+    "five:Chengdu": {
+      "hours_all_sites_missing": 187,
+      "hours_any_site_missing": 3990,
+      "hours": 26280
+    },
+    "five:Guangzhou": {
+      "hours_all_sites_missing": 296,
+      "hours_any_site_missing": 6206,
+      "hours": 26280
+    },
+    "five:Shanghai": {
+      "hours_all_sites_missing": 14,
+      "hours_any_site_missing": 2989,
+      "hours": 26280
+    }
+  },
+  "target_plausibility": [
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Aotizhongxin",
+      "hours_in_runs_ge_12h": 12,
+      "longest_identical_run_h": 12,
+      "min": 3.0,
+      "max": 898.0,
+      "pct_pm25_gt_pm10": 3.47
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Changping",
+      "hours_in_runs_ge_12h": 0,
+      "longest_identical_run_h": 9,
+      "min": 2.0,
+      "max": 882.0,
+      "pct_pm25_gt_pm10": 4.91
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Dingling",
+      "hours_in_runs_ge_12h": 12,
+      "longest_identical_run_h": 12,
+      "min": 3.0,
+      "max": 881.0,
+      "pct_pm25_gt_pm10": 8.61
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Dongsi",
+      "hours_in_runs_ge_12h": 146,
+      "longest_identical_run_h": 41,
+      "min": 3.0,
+      "max": 737.0,
+      "pct_pm25_gt_pm10": 6.29
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Guanyuan",
+      "hours_in_runs_ge_12h": 0,
+      "longest_identical_run_h": 10,
+      "min": 2.0,
+      "max": 680.0,
+      "pct_pm25_gt_pm10": 3.98
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Gucheng",
+      "hours_in_runs_ge_12h": 13,
+      "longest_identical_run_h": 13,
+      "min": 2.0,
+      "max": 770.0,
+      "pct_pm25_gt_pm10": 4.62
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Huairou",
+      "hours_in_runs_ge_12h": 39,
+      "longest_identical_run_h": 21,
+      "min": 2.0,
+      "max": 762.0,
+      "pct_pm25_gt_pm10": 4.36
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Nongzhanguan",
+      "hours_in_runs_ge_12h": 27,
+      "longest_identical_run_h": 15,
+      "min": 2.0,
+      "max": 844.0,
+      "pct_pm25_gt_pm10": 5.37
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Shunyi",
+      "hours_in_runs_ge_12h": 0,
+      "longest_identical_run_h": 10,
+      "min": 2.0,
+      "max": 941.0,
+      "pct_pm25_gt_pm10": 5.52
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Tiantan",
+      "hours_in_runs_ge_12h": 0,
+      "longest_identical_run_h": 7,
+      "min": 3.0,
+      "max": 821.0,
+      "pct_pm25_gt_pm10": 4.71
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Wanliu",
+      "hours_in_runs_ge_12h": 0,
+      "longest_identical_run_h": 8,
+      "min": 2.0,
+      "max": 957.0,
+      "pct_pm25_gt_pm10": 5.49
+    },
+    {
+      "dataset": "bj12",
+      "city": "Beijing",
+      "site": "Wanshouxigong",
+      "hours_in_runs_ge_12h": 45,
+      "longest_identical_run_h": 23,
+      "min": 3.0,
+      "max": 999.0,
+      "pct_pm25_gt_pm10": 4.77
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "Caotangsi",
+      "hours_in_runs_ge_12h": 26,
+      "longest_identical_run_h": 13,
+      "min": 3.0,
+      "max": 662.0,
+      "pct_pm25_gt_pm10": NaN
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "Shahepu",
+      "hours_in_runs_ge_12h": 101,
+      "longest_identical_run_h": 57,
+      "min": 1.0,
+      "max": 573.0,
+      "pct_pm25_gt_pm10": NaN
+    },
+    {
+      "dataset": "five",
+      "city": "Chengdu",
+      "site": "US Post",
+      "hours_in_runs_ge_12h": 0,
+      "longest_identical_run_h": 4,
+      "min": 1.0,
+      "max": 688.0,
+      "pct_pm25_gt_pm10": NaN
+    },
+    {
+      "dataset": "five",
+      "city": "Guangzhou",
+      "site": "5th Middle School",
+      "hours_in_runs_ge_12h": 0,
+      "longest_identical_run_h": 8,
+      "min": 2.0,
+      "max": 940.0,
+      "pct_pm25_gt_pm10": NaN
+    },
+    {
+      "dataset": "five",
+      "city": "Guangzhou",
+      "site": "US Post",
+      "hours_in_runs_ge_12h": 0,
+      "longest_identical_run_h": 4,
+      "min": 1.0,
+      "max": 526.0,
+      "pct_pm25_gt_pm10": NaN
+    },
+    {
+      "dataset": "five",
+      "city": "Shanghai",
+      "site": "Jingan",
+      "hours_in_runs_ge_12h": 0,
+      "longest_identical_run_h": 5,
+      "min": 1.0,
+      "max": 635.0,
+      "pct_pm25_gt_pm10": NaN
+    },
+    {
+      "dataset": "five",
+      "city": "Shanghai",
+      "site": "US Post",
+      "hours_in_runs_ge_12h": 0,
+      "longest_identical_run_h": 4,
+      "min": 1.0,
+      "max": 651.0,
+      "pct_pm25_gt_pm10": NaN
+    },
+    {
+      "dataset": "five",
+      "city": "Shanghai",
+      "site": "Xuhui",
+      "hours_in_runs_ge_12h": 0,
+      "longest_identical_run_h": 6,
+      "min": 1.0,
+      "max": 636.0,
+      "pct_pm25_gt_pm10": NaN
+    }
+  ],
+  "bj12_extreme_hours_ge500_by_date": {
+    "2015-12-25": 133,
+    "2015-12-01": 105,
+    "2017-01-01": 74,
+    "2015-11-30": 72,
+    "2016-02-08": 55,
+    "2017-01-04": 54,
+    "2017-01-28": 50,
+    "2014-01-16": 44,
+    "2014-02-26": 33,
+    "2014-02-15": 32
+  },
+  "bj12_extreme_hours_ge500_total": 953,
+  "bj12_raw_o3_values_gt_1000": 16,
+  "bj12_raw_o3_gt_1000_sites_months": {
+    "Dongsi:2013-08": 16
+  },
+  "five_sentinel_values": {
+    "Beijing:precipitation": 1,
+    "Beijing:Iprec": 1,
+    "Guangzhou:DEWP": 4,
+    "Guangzhou:HUMI": 4
+  },
+  "bj12_episode_share_pct_overall": 15.21,
+  "feasibility": {
+    "splits": {
+      "bj12": {
+        "n_hours": 35064,
+        "train": [
+          "2013-03-01 00:00:00",
+          "2015-12-18 15:00:00"
+        ],
+        "validation": [
+          "2015-12-18 16:00:00",
+          "2016-07-24 18:00:00"
+        ],
+        "test": [
+          "2016-07-24 19:00:00",
+          "2017-02-28 23:00:00"
+        ],
+        "seasons_covered_by_test_block": [
+          "2016-autumn",
+          "2016-summer",
+          "2017-winter"
+        ]
+      },
+      "five": {
+        "n_hours": 26280,
+        "train": [
+          "2013-01-01 00:00:00",
+          "2015-02-06 11:00:00"
+        ],
+        "validation": [
+          "2015-02-06 12:00:00",
+          "2015-07-20 17:00:00"
+        ],
+        "test": [
+          "2015-07-20 18:00:00",
+          "2015-12-31 23:00:00"
+        ],
+        "seasons_covered_by_test_block": [
+          "2015-autumn",
+          "2015-summer",
+          "2016-winter"
+        ]
+      }
+    },
+    "usable_origins": [
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Aotizhongxin",
+        "usable_origins_h1": 33929,
+        "usable_pct_h1": 96.77,
+        "usable_origins_h6": 33773,
+        "usable_pct_h6": 96.33,
+        "usable_origins_h24": 33605,
+        "usable_pct_h24": 95.9
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Changping",
+        "usable_origins_h1": 34071,
+        "usable_pct_h1": 97.17,
+        "usable_origins_h6": 33897,
+        "usable_pct_h6": 96.69,
+        "usable_origins_h24": 33763,
+        "usable_pct_h24": 96.36
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Dingling",
+        "usable_origins_h1": 34068,
+        "usable_pct_h1": 97.16,
+        "usable_origins_h6": 33846,
+        "usable_pct_h6": 96.54,
+        "usable_origins_h24": 33646,
+        "usable_pct_h24": 96.02
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Dongsi",
+        "usable_origins_h1": 34099,
+        "usable_pct_h1": 97.25,
+        "usable_origins_h6": 33906,
+        "usable_pct_h6": 96.71,
+        "usable_origins_h24": 33678,
+        "usable_pct_h24": 96.11
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Guanyuan",
+        "usable_origins_h1": 34258,
+        "usable_pct_h1": 97.7,
+        "usable_origins_h6": 34075,
+        "usable_pct_h6": 97.2,
+        "usable_origins_h24": 33930,
+        "usable_pct_h24": 96.83
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Gucheng",
+        "usable_origins_h1": 34199,
+        "usable_pct_h1": 97.54,
+        "usable_origins_h6": 33987,
+        "usable_pct_h6": 96.95,
+        "usable_origins_h24": 33816,
+        "usable_pct_h24": 96.51
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Huairou",
+        "usable_origins_h1": 33846,
+        "usable_pct_h1": 96.53,
+        "usable_origins_h6": 33653,
+        "usable_pct_h6": 95.99,
+        "usable_origins_h24": 33424,
+        "usable_pct_h24": 95.39
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Nongzhanguan",
+        "usable_origins_h1": 34182,
+        "usable_pct_h1": 97.49,
+        "usable_origins_h6": 33977,
+        "usable_pct_h6": 96.92,
+        "usable_origins_h24": 33854,
+        "usable_pct_h24": 96.62
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Shunyi",
+        "usable_origins_h1": 33871,
+        "usable_pct_h1": 96.6,
+        "usable_origins_h6": 33680,
+        "usable_pct_h6": 96.07,
+        "usable_origins_h24": 33521,
+        "usable_pct_h24": 95.66
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Tiantan",
+        "usable_origins_h1": 34031,
+        "usable_pct_h1": 97.06,
+        "usable_origins_h6": 33950,
+        "usable_pct_h6": 96.84,
+        "usable_origins_h24": 33832,
+        "usable_pct_h24": 96.55
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Wanliu",
+        "usable_origins_h1": 34501,
+        "usable_pct_h1": 98.4,
+        "usable_origins_h6": 34374,
+        "usable_pct_h6": 98.05,
+        "usable_origins_h24": 34292,
+        "usable_pct_h24": 97.87
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Wanshouxigong",
+        "usable_origins_h1": 34125,
+        "usable_pct_h1": 97.32,
+        "usable_origins_h6": 33924,
+        "usable_pct_h6": 96.77,
+        "usable_origins_h24": 33700,
+        "usable_pct_h24": 96.18
+      },
+      {
+        "dataset": "five",
+        "city": "Chengdu",
+        "site": "Caotangsi",
+        "usable_origins_h1": 23769,
+        "usable_pct_h1": 90.45,
+        "usable_origins_h6": 23508,
+        "usable_pct_h6": 89.47,
+        "usable_origins_h24": 23263,
+        "usable_pct_h24": 88.6
+      },
+      {
+        "dataset": "five",
+        "city": "Chengdu",
+        "site": "Shahepu",
+        "usable_origins_h1": 24007,
+        "usable_pct_h1": 91.35,
+        "usable_origins_h6": 23731,
+        "usable_pct_h6": 90.32,
+        "usable_origins_h24": 23520,
+        "usable_pct_h24": 89.58
+      },
+      {
+        "dataset": "five",
+        "city": "Chengdu",
+        "site": "US Post",
+        "usable_origins_h1": 24340,
+        "usable_pct_h1": 92.62,
+        "usable_origins_h6": 24178,
+        "usable_pct_h6": 92.02,
+        "usable_origins_h24": 23981,
+        "usable_pct_h24": 91.34
+      },
+      {
+        "dataset": "five",
+        "city": "Guangzhou",
+        "site": "5th Middle School",
+        "usable_origins_h1": 20627,
+        "usable_pct_h1": 78.49,
+        "usable_origins_h6": 20358,
+        "usable_pct_h6": 77.48,
+        "usable_origins_h24": 20047,
+        "usable_pct_h24": 76.35
+      },
+      {
+        "dataset": "five",
+        "city": "Guangzhou",
+        "site": "US Post",
+        "usable_origins_h1": 24777,
+        "usable_pct_h1": 94.28,
+        "usable_origins_h6": 24552,
+        "usable_pct_h6": 93.45,
+        "usable_origins_h24": 24310,
+        "usable_pct_h24": 92.59
+      },
+      {
+        "dataset": "five",
+        "city": "Shanghai",
+        "site": "Jingan",
+        "usable_origins_h1": 23967,
+        "usable_pct_h1": 91.2,
+        "usable_origins_h6": 23689,
+        "usable_pct_h6": 90.16,
+        "usable_origins_h24": 23487,
+        "usable_pct_h24": 89.45
+      },
+      {
+        "dataset": "five",
+        "city": "Shanghai",
+        "site": "US Post",
+        "usable_origins_h1": 25316,
+        "usable_pct_h1": 96.34,
+        "usable_origins_h6": 25138,
+        "usable_pct_h6": 95.68,
+        "usable_origins_h24": 24919,
+        "usable_pct_h24": 94.91
+      },
+      {
+        "dataset": "five",
+        "city": "Shanghai",
+        "site": "Xuhui",
+        "usable_origins_h1": 24499,
+        "usable_pct_h1": 93.23,
+        "usable_origins_h6": 24261,
+        "usable_pct_h6": 92.34,
+        "usable_origins_h24": 24159,
+        "usable_pct_h24": 92.01
+      }
+    ],
+    "origin_blocks": [
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Aotizhongxin",
+        "worst_block_miss_pct": 3.49,
+        "train_months_observed_first_origin": 32.1,
+        "included": true
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Changping",
+        "worst_block_miss_pct": 1.72,
+        "train_months_observed_first_origin": 32.2,
+        "included": true
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Dingling",
+        "worst_block_miss_pct": 8.42,
+        "train_months_observed_first_origin": 32.4,
+        "included": true
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Dongsi",
+        "worst_block_miss_pct": 8.74,
+        "train_months_observed_first_origin": 32.5,
+        "included": true
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Guanyuan",
+        "worst_block_miss_pct": 2.76,
+        "train_months_observed_first_origin": 32.5,
+        "included": true
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Gucheng",
+        "worst_block_miss_pct": 2.88,
+        "train_months_observed_first_origin": 32.4,
+        "included": true
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Huairou",
+        "worst_block_miss_pct": 2.22,
+        "train_months_observed_first_origin": 32.0,
+        "included": true
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Nongzhanguan",
+        "worst_block_miss_pct": 2.41,
+        "train_months_observed_first_origin": 32.4,
+        "included": true
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Shunyi",
+        "worst_block_miss_pct": 6.43,
+        "train_months_observed_first_origin": 32.3,
+        "included": true
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Tiantan",
+        "worst_block_miss_pct": 2.31,
+        "train_months_observed_first_origin": 32.3,
+        "included": true
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Wanliu",
+        "worst_block_miss_pct": 1.68,
+        "train_months_observed_first_origin": 32.7,
+        "included": true
+      },
+      {
+        "dataset": "bj12",
+        "city": "Beijing",
+        "site": "Wanshouxigong",
+        "worst_block_miss_pct": 3.99,
+        "train_months_observed_first_origin": 32.4,
+        "included": true
+      },
+      {
+        "dataset": "five",
+        "city": "Chengdu",
+        "site": "Caotangsi",
+        "worst_block_miss_pct": 6.66,
+        "train_months_observed_first_origin": 18.2,
+        "included": true
+      },
+      {
+        "dataset": "five",
+        "city": "Chengdu",
+        "site": "Shahepu",
+        "worst_block_miss_pct": 3.06,
+        "train_months_observed_first_origin": 17.9,
+        "included": true
+      },
+      {
+        "dataset": "five",
+        "city": "Chengdu",
+        "site": "US Post",
+        "worst_block_miss_pct": 3.8,
+        "train_months_observed_first_origin": 17.8,
+        "included": true
+      },
+      {
+        "dataset": "five",
+        "city": "Guangzhou",
+        "site": "5th Middle School",
+        "worst_block_miss_pct": 4.03,
+        "train_months_observed_first_origin": 13.2,
+        "included": true
+      },
+      {
+        "dataset": "five",
+        "city": "Guangzhou",
+        "site": "US Post",
+        "worst_block_miss_pct": 5.54,
+        "train_months_observed_first_origin": 18.7,
+        "included": true
+      },
+      {
+        "dataset": "five",
+        "city": "Shanghai",
+        "site": "Jingan",
+        "worst_block_miss_pct": 4.53,
+        "train_months_observed_first_origin": 18.3,
+        "included": true
+      },
+      {
+        "dataset": "five",
+        "city": "Shanghai",
+        "site": "US Post",
+        "worst_block_miss_pct": 7.7,
+        "train_months_observed_first_origin": 19.6,
+        "included": true
+      },
+      {
+        "dataset": "five",
+        "city": "Shanghai",
+        "site": "Xuhui",
+        "worst_block_miss_pct": 4.26,
+        "train_months_observed_first_origin": 18.8,
+        "included": true
+      }
+    ],
+    "origin_test_seasons": {
+      "bj12": [
+        [
+          "2016-spring"
+        ],
+        [
+          "2016-summer"
+        ],
+        [
+          "2016-autumn"
+        ],
+        [
+          "2017-winter"
+        ]
+      ],
+      "five": [
+        [
+          "2015-winter"
+        ],
+        [
+          "2015-spring"
+        ],
+        [
+          "2015-summer"
+        ],
+        [
+          "2015-autumn"
+        ]
+      ]
+    }
+  },
+  "leakage_checks": {
+    "h1": {
+      "features_unchanged_after_perturbing_future": true,
+      "target_does_change (sanity)": true,
+      "n_features": 24
+    },
+    "h6": {
+      "features_unchanged_after_perturbing_future": true,
+      "target_does_change (sanity)": true,
+      "n_features": 24
+    },
+    "h24": {
+      "features_unchanged_after_perturbing_future": true,
+      "target_does_change (sanity)": true,
+      "n_features": 24
+    },
+    "cross_site_lag0_rejected": true,
+    "negative_own_lag_rejected": true
+  }
+}

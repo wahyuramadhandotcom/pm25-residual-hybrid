@@ -1,0 +1,19 @@
+city,a,b,n_both,identical_share,same_missing_pattern
+Beijing,PM_Dongsi,PM_Dongsihuan,20064,0.0327,0.8967
+Beijing,PM_Dongsi,PM_Nongzhanguan,24448,0.0436,0.9793
+Beijing,PM_Dongsi,PM_US Post,24755,0.0371,0.5069
+Beijing,PM_Dongsihuan,PM_Nongzhanguan,20023,0.0397,0.8974
+Beijing,PM_Dongsihuan,PM_US Post,20248,0.036,0.4219
+Beijing,PM_Nongzhanguan,PM_US Post,24661,0.0427,0.5056
+Chengdu,PM_Caotangsi,PM_Shahepu,23816,0.0348,0.9737
+Chengdu,PM_Caotangsi,PM_US Post,22856,0.0223,0.8553
+Chengdu,PM_Shahepu,PM_US Post,23030,0.0194,0.8586
+Guangzhou,PM_City Station,PM_5th Middle School,20074,0.0367,0.7471
+Guangzhou,PM_City Station,PM_US Post,32352,1.0,1.0
+Guangzhou,PM_5th Middle School,PM_US Post,20074,0.0367,0.7471
+Shanghai,PM_Jingan,PM_US Post,23982,0.0416,0.7951
+Shanghai,PM_Jingan,PM_Xuhui,23993,0.0607,0.9638
+Shanghai,PM_US Post,PM_Xuhui,24449,0.0425,0.8036
+Shenyang,PM_Taiyuanjie,PM_US Post,20372,0.0277,0.8988
+Shenyang,PM_Taiyuanjie,PM_Xiaoheyan,24115,0.0323,0.9851
+Shenyang,PM_US Post,PM_Xiaoheyan,20504,0.0293,0.8992
