@@ -174,3 +174,160 @@ forecast accuracy was computed.
 - **Comparators:** panel scalar gate (published AR-LRX) and no gate (w = 1).
 - R²res is kept only as a descriptive diagnostic of the residual condition per station,
   season, horizon and episode.
+
+## Stage 2: comparators and model code (17 December 2026)
+
+Stage 2 wrote and checked the model code on a pseudo split inside the training block
+(D19). No accuracy of any fitted model was computed on real validation or test blocks.
+
+### D17. Comparator sources, as published
+Each source was read before its model was written; none provides public code, so every
+comparator is rebuilt from its description, and deviations are listed (D24 to D28).
+- **Wang and Du (2026), arXiv 2607.07279** (preprint): same UCI 501 data and the same
+  horizons (1, 6, 24 h); pooled models with station indicators; 70/15/15 split of target
+  hours; persistence, seasonal naive, Ridge, Elastic Net, five-seed XGBoost; moving-block
+  bootstrap. No code URL. This is the closest prior work. L1 differs in (i) the residual
+  hybrid and its gates, (ii) the residual-condition analysis by station, season, horizon and
+  episode, (iii) seasonal origins, (iv) confirmation cities, and (v) retrained deep and
+  hybrid comparators under one protocol. The manuscript must state this comparison openly.
+- **Badouch and Belhoucine (2026), IJACSA 17(5)**: ARIMA(5,1,2), XGBoost, LSTM, CNN-LSTM,
+  GCN+Transformer on UCI 501, one-step ahead, 24-hour input window, 70/15/15. Code withheld
+  until acceptance. Their missing values are filled by linear interpolation before the
+  split, which uses future values; L1 does not.
+- **Gondal et al. (2025), arXiv 2512.09076**: Prophet, NeuralProphet, LSTM, LightGBM,
+  SARIMAX on Beijing data with a 7-day holdout; pollutant regressors at the target time.
+  No code.
+- **Kang et al. (2021), China Environmental Science 41(9):4016-4025**: XGBoost-LSTM
+  combinations with equal, residual-based and "variable" weights; Shanghai, 2017, one hour
+  ahead. No code. Note: its "Residual" variant weights two forecasts by their past errors;
+  it is not a residual-correction hybrid like AR-LRX.
+
+### D18. Evaluation rows
+A row (site, origin t, horizon h) is scored when y(t + h) is observed and the site's own
+PM2.5 at t is available after the 3-hour forward fill. Every model is scored on exactly
+these rows; the counts of excluded rows are kept with each design (`Design.n_dropped`).
+
+### D19. Pseudo split
+For code checks and timing, the training block of the main split is re-split 70/15/15
+(as in the earlier study). Nothing about the real validation or test blocks is used.
+
+### D20. One feature matrix for all tabular models
+Own PM2.5 at lags 0, 1, 2, 3, 6, 12, 24, 48 and 72 h and its 6- and 24-hour means; the mean
+of the other sites of the city at t - 1 and t - 2; covariates at t; wind direction as sine
+and cosine (calm flag for UCI 394); target-hour and target-day-of-year terms, hour, month and
+weekday of the target; site indicators; Beijing heating-season flag. Missing values: median
+of the training block plus a missingness indicator for every column with gaps in training
+(as Wang and Du). Linear regression, Ridge, Elastic Net, XGBoost, LightGBM and AR-LRX all
+receive this matrix.
+
+### D21. Keys of the structural first stage
+The published AR-LRX code finds its key columns by the names Store, DayOfWeek, Promo. The
+L1 keys are passed under those names, so the code runs unchanged: Store = site,
+DayOfWeek = hour of the target, Promo = month of the target. The hierarchy is
+site x hour x month, then site x hour, then site, then the global mean.
+
+### D22. AR-LRX is the published code, run unchanged
+- external/sag = repository of the earlier pre-registered study at tag results-v1
+  (61b53a1; `src/sag` unchanged up to its current head), which pins AR-LRX
+  v1.0-dissertation-code (627d4f1) as its own submodule.
+- Plain AR-LRX is traced with `sag.trace.trace_arlrx`; the augmented variant with
+  `trace_arlrx_aug`, which repeats `run_arlrx_segmented(schemes=("global",),
+  augment_stage1=True)`. Both are checked against the published functions: for all six
+  variants (three first stages, with and without augmentation) the test predictions are
+  identical (maximum absolute difference 0.0). Reaching 0.0 required keeping the published
+  arithmetic: `run_arlrx` multiplies the float32 XGBoost correction by a Python float
+  (float32 product), `run_arlrx_segmented` by a float64 weight array (float64 product).
+- Gates per site from `series_gate.decide_one` (validation only): scalar w*_s (primary),
+  soft (secondary), panel w* (published AR-LRX; must reproduce the traced prediction
+  exactly, asserted), ungated. Bootstrap: 168-hour blocks from the first validation origin,
+  identical for all sites; 2,000 replicates; seed 20261207 + site code (the earlier study's
+  constant).
+
+### D23. Model scale
+All models are fitted and scored on µg/m³ (no log transform), so the training loss matches
+the evaluation metric; predictions are clipped at zero, as in AR-LRX.
+
+### D24. Neural models
+- PyTorch on CPU with deterministic algorithms, instead of the TensorFlow used in the
+  dissertation, whose CPU kernels were not deterministic (a limitation stated there). A
+  rerun with the same seed gives identical predictions (checked).
+- Architectures as Badouch and Belhoucine: LSTM 2 x 128, dropout 0.2; CNN-LSTM two 1-D
+  convolutions (64 filters, kernel 3) before the same LSTM; 24-hour window; Adam 0.001;
+  batch 64; at most 50 epochs, patience 7 on validation MSE. Additions needed for one pooled
+  multi-site, multi-horizon model: a static vector (site, target-hour and day-of-year terms)
+  joined to the last LSTM state.
+- After early stopping, one refit on training + validation for the selected number of
+  epochs (protocol C6). Seed 42 is primary; seeds 123 and 777 follow the source. Batch size
+  barely changes CPU time (measured), so the published batch is kept.
+
+### D25. ARIMA
+Order (5,1,2) as published, one model per site. The source refits on the last 200 points at
+every step; here the parameters are estimated on the training block (for validation) and on
+training + validation (for test), and the Kalman filter runs with fixed parameters, so each
+forecast from origin t uses exactly the data up to t. The vectorised h-step forecast equals
+statsmodels' own forecast (difference below 1e-13; test in `tests/`). One fit per site and
+block serves all three horizons.
+
+### D26. Prophet
+Gondal et al. use regressors at the target time, which are unknown when forecasting. Here
+Prophet is indexed by the target time and its extra regressors are observed at the origin
+(own PM2.5 at t and t - 1, 24-hour mean). One model per site and horizon; changepoint prior
+scale 0.05 or 0.5 chosen on validation. NeuralProphet is not included: the source found
+Prophet better than NeuralProphet, and its dependency stack conflicts with the pinned
+versions.
+
+### D27. Kang et al. combinations
+Equal and Residual are reproduced with XGBoost and LSTM as members. Residual weights use only
+realised errors (target hour at or before the origin) over the last m forecasts of the same
+site, with m in {24, 72, 168} chosen on validation. The "Variable" variant is not
+reproduced: its weight equations are not recoverable from the published text, and the
+switching rule appears to use the observation being forecast.
+
+### D28. Models not included
+GCN+Transformer: its source found the graph encoding no better than a linear baseline, and a
+Transformer cost most of the compute in the dissertation (exp06b). Not included; stated as a
+limitation.
+
+### D29. Replication of a published number
+The only test-block quantity computed before the pre-registration is the persistence RMSE
+under the Wang and Du split, which involves no fitted model and is already published. The
+pipeline reproduces it within 0.06% at every horizon (21.377 vs 21.369; 61.306 vs 61.341;
+98.195 vs 98.151 ug/m3). This checks the data, the hour labels and the horizon construction
+against an independent implementation.
+
+### D30. Library versions
+Shared libraries are pinned to the AR-LRX reference machine (numpy 2.2.6, pandas 2.3.3,
+scikit-learn 1.7.2, xgboost 3.2.0, lightgbm 4.7.0, statsmodels 0.14.6), plus torch 2.5.1,
+prophet 1.1.6 and cmdstanpy 1.2.5 (prophet 1.1.6 cannot load its bundled CmdStan with newer
+cmdstanpy). The Stage 1 panels keep their content digests under these versions; the official
+Windows rebuild (`tools/build_data.py --check`) confirms it.
+
+### D31. Compute
+Measured on the pseudo split: AR-LRX dominates the tree-based part and the neural models the
+total (about 0.8 minutes per epoch per 200,000 training rows on two cores). The final budget
+(seeds, number of origins for the neural models) is set in Stage 3 from a timing pilot on the
+reference machine.
+
+### D32. C++ runtime on Windows (LightGBM crash)
+- On the reference machine, every LightGBM fit in the L1 environment crashed with
+  "OSError: access violation reading 0x0" in `LGBM_DatasetSetField`, also alone in a fresh
+  process, while the same LightGBM 4.7.0 (identical `lib_lightgbm.dll`) runs in the
+  environment of the earlier study. The only difference between the two environments is
+  pyarrow 17.0.0, which ships its own older `msvcp140.dll`. Reading the parquet panels loads
+  pyarrow first, its copy becomes the process-wide C++ runtime, and LightGBM, built with a
+  newer Visual C++, crashes.
+- Confirmed by `tools/debug_lightgbm.py` on the reference machine: with the system runtime
+  loaded first (`C:\Windows\SYSTEM32\msvcp140.dll`) the fit succeeds; with pyarrow imported
+  first (`...\pyarrow\MSVCP140.dll`) the crash returns.
+- First fix: `pm25l1/__init__.py` loads the system `msvcp140.dll` on import. The Windows-only
+  test added with it then failed: pandas 2.x imports pyarrow as soon as pandas is imported,
+  so any script that imports pandas before `pm25l1` still gets pyarrow's copy. A fix that
+  depends on import order is not acceptable.
+- Cause in the wheels (inspected): pyarrow 17.0.0 and 18.1.0 for Windows ship
+  `msvcp140.dll` version 14.28 under its standard name, which takes over the process.
+  From 19.0.1 the bundled runtime is 14.42 or later and is renamed (`msvcp140-<hash>.dll`),
+  so it cannot replace the system runtime.
+- Final fix: pyarrow 21.0.0. The early load in `pm25l1/__init__.py` stays as a second guard.
+  The panels keep their content digests when read and rewritten with pyarrow 21.0.0
+  (checked). No model, prediction or published code changes. `stage2_check` records the
+  loaded runtime, and the Windows-only test fails if pyarrow's copy is ever loaded.

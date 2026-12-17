@@ -1,0 +1,75 @@
+===== mode A =====
+python 3.10.11 Windows-10-10.0.22621-SP0 numpy 2.2.6
+X (50211, 51) float64 C False finite True
+y (50211,) float64 C True finite True
+lightgbm 4.7.0
+OpenMP/learner DLLs loaded:
+FAILED: OSError exception: access violation reading 0x0000000000000000
+Traceback (most recent call last):
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\tools\debug_lightgbm.py", line 77, in <module>
+    lgb.LGBMRegressor(n_estimators=5, verbose=-1).fit(X, y)
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\sklearn.py", line 1536, in fit
+    super().fit(
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\sklearn.py", line 1171, in fit
+    self._Booster = train(
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\engine.py", line 296, in train
+    booster = Booster(params=params, train_set=train_set)
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\basic.py", line 3758, in __init__
+    train_set.construct()
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\basic.py", line 2574, in construct
+    self._lazy_init(
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\basic.py", line 2189, in _lazy_init
+    self.set_label(label)
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\basic.py", line 3097, in set_label
+    self.set_field("label", label_array)
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\basic.py", line 2860, in set_field
+    _LIB.LGBM_DatasetSetField(
+OSError: exception: access violation reading 0x0000000000000000
+
+OpenMP/learner DLLs loaded:
+===== mode B =====
+python 3.10.11 Windows-10-10.0.22621-SP0 numpy 2.2.6
+X (50211, 51) float64 C False finite True
+y (50211,) float64 C True finite True
+xgboost 3.2.0
+xgboost fit OK
+lightgbm 4.7.0
+OpenMP/learner DLLs loaded:
+FAILED: OSError exception: access violation reading 0x0000000000000000
+Traceback (most recent call last):
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\tools\debug_lightgbm.py", line 77, in <module>
+    lgb.LGBMRegressor(n_estimators=5, verbose=-1).fit(X, y)
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\sklearn.py", line 1536, in fit
+    super().fit(
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\sklearn.py", line 1171, in fit
+    self._Booster = train(
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\engine.py", line 296, in train
+    booster = Booster(params=params, train_set=train_set)
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\basic.py", line 3758, in __init__
+    train_set.construct()
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\basic.py", line 2574, in construct
+    self._lazy_init(
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\basic.py", line 2189, in _lazy_init
+    self.set_label(label)
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\basic.py", line 3097, in set_label
+    self.set_field("label", label_array)
+  File "C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\lightgbm\basic.py", line 2860, in set_field
+    _LIB.LGBM_DatasetSetField(
+OSError: exception: access violation reading 0x0000000000000000
+
+OpenMP/learner DLLs loaded:
+===== mode A =====
+pyarrow 17.0.0 | msvcp140 loaded from: C:\Windows\SYSTEM32\msvcp140.dll
+python 3.10.11 Windows-10-10.0.22621-SP0 numpy 2.2.6
+X (50211, 51) float64 C False finite True
+y (50211,) float64 C True finite True
+lightgbm 4.7.0
+lightgbm fit OK
+===== mode N =====
+pyarrow 17.0.0 | msvcp140 loaded from: C:\Users\Admin1\projects\Penelitian Scopus\pm25-l1\pm25-residual-hybrid\.venv\lib\site-packages\pyarrow\MSVCP140.dll
+python 3.10.11 Windows-10-10.0.22621-SP0 numpy 2.2.6
+X (50211, 51) float64 C False finite True
+y (50211,) float64 C True finite True
+lightgbm 4.7.0
+FAILED: OSError exception: access violation reading 0x0000000000000000
+OSError: exception: access violation reading 0x0000000000000000

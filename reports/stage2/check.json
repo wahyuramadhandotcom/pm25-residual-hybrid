@@ -1,0 +1,1504 @@
+{
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0",
+    "statsmodels": "0.14.6",
+    "torch": "2.5.1+cpu",
+    "prophet": "1.1.6",
+    "pyarrow": "21.0.0",
+    "msvcp140": "C:\\Windows\\SYSTEM32\\msvcp140.dll"
+  },
+  "sites": "Dongsi,Huairou,Tiantan",
+  "quick": true,
+  "persistence_replication": {
+    "h1": {
+      "rmse": 21.377,
+      "published": 21.369,
+      "n": 61511,
+      "rel_diff_pct": 0.04
+    },
+    "h6": {
+      "rmse": 61.306,
+      "published": 61.341,
+      "n": 61201,
+      "rel_diff_pct": -0.057
+    },
+    "h24": {
+      "rmse": 98.195,
+      "published": 98.151,
+      "n": 60796,
+      "rel_diff_pct": 0.045
+    }
+  },
+  "runs": {
+    "bj12_h1": {
+      "rows": {
+        "train": 50211,
+        "test": 10839,
+        "validation": 10838
+      },
+      "dropped": {
+        "rows_outside_blocks": 31569,
+        "target_missing": 1669,
+        "origin_value_missing_with_target": 66
+      },
+      "models": {
+        "persistence": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {}
+        },
+        "seasonal_naive_24": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {}
+        },
+        "linear_regression": {
+          "finite": true,
+          "runtime_s": 1.6,
+          "params": {}
+        },
+        "ridge": {
+          "finite": true,
+          "runtime_s": 2.925,
+          "params": {
+            "alpha": 0.001
+          }
+        },
+        "elastic_net": {
+          "finite": true,
+          "runtime_s": 84.015,
+          "params": {
+            "alpha": 0.1,
+            "l1_ratio": 1.0
+          }
+        },
+        "xgboost": {
+          "finite": true,
+          "runtime_s": 189.419,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "lightgbm": {
+          "finite": true,
+          "runtime_s": 147.642,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "n_estimators": 300,
+            "num_leaves": 31,
+            "subsample": 0.8
+          }
+        },
+        "arima": {
+          "finite": true,
+          "runtime_s": 395.646,
+          "params": {
+            "order": [
+              5,
+              1,
+              2
+            ]
+          }
+        },
+        "prophet": {
+          "finite": true,
+          "runtime_s": 135.731,
+          "params": {
+            "changepoint_prior_scale": 0.05,
+            "regressors": [
+              "pm25_lag0",
+              "pm25_lag1",
+              "pm25_roll24"
+            ]
+          }
+        },
+        "lstm": {
+          "finite": true,
+          "runtime_s": 171.262,
+          "params": {
+            "window": 24,
+            "layers": 2,
+            "hidden": 128,
+            "dropout": 0.2,
+            "learning_rate": 0.001,
+            "batch_size": 64,
+            "max_epochs": 2,
+            "patience": 7
+          }
+        },
+        "cnn_lstm": {
+          "finite": true,
+          "runtime_s": 144.853,
+          "params": {
+            "conv_filters": 64,
+            "conv_layers": 2,
+            "kernel": 3,
+            "layers": 2,
+            "hidden": 128,
+            "dropout": 0.2,
+            "learning_rate": 0.001,
+            "batch_size": 64,
+            "max_epochs": 2,
+            "patience": 7
+          }
+        },
+        "kang_equal": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {
+            "members": [
+              "xgboost",
+              "lstm"
+            ]
+          }
+        },
+        "kang_residual": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {
+            "window_hours": 24,
+            "members": [
+              "xgboost",
+              "lstm"
+            ]
+          }
+        },
+        "s1_linear": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {}
+        },
+        "arlrx_linear_scalar": {
+          "finite": true,
+          "runtime_s": 101.112,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_soft": {
+          "finite": true,
+          "runtime_s": 101.112,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_panel": {
+          "finite": true,
+          "runtime_s": 101.112,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_ungated": {
+          "finite": true,
+          "runtime_s": 101.112,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_aug_scalar": {
+          "finite": true,
+          "runtime_s": 105.69,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_aug_soft": {
+          "finite": true,
+          "runtime_s": 105.69,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_aug_panel": {
+          "finite": true,
+          "runtime_s": 105.69,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_aug_ungated": {
+          "finite": true,
+          "runtime_s": 105.69,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "s1_structural": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {}
+        },
+        "arlrx_structural_scalar": {
+          "finite": true,
+          "runtime_s": 87.883,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_soft": {
+          "finite": true,
+          "runtime_s": 87.883,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_panel": {
+          "finite": true,
+          "runtime_s": 87.883,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_ungated": {
+          "finite": true,
+          "runtime_s": 87.883,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_aug_scalar": {
+          "finite": true,
+          "runtime_s": 111.756,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_aug_soft": {
+          "finite": true,
+          "runtime_s": 111.756,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_aug_panel": {
+          "finite": true,
+          "runtime_s": 111.756,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_aug_ungated": {
+          "finite": true,
+          "runtime_s": 111.756,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "s1_struct_linear": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {}
+        },
+        "arlrx_struct_linear_scalar": {
+          "finite": true,
+          "runtime_s": 109.202,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_soft": {
+          "finite": true,
+          "runtime_s": 109.202,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_panel": {
+          "finite": true,
+          "runtime_s": 109.202,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_ungated": {
+          "finite": true,
+          "runtime_s": 109.202,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_aug_scalar": {
+          "finite": true,
+          "runtime_s": 117.616,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_aug_soft": {
+          "finite": true,
+          "runtime_s": 117.616,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_aug_panel": {
+          "finite": true,
+          "runtime_s": 117.616,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_aug_ungated": {
+          "finite": true,
+          "runtime_s": 117.616,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        }
+      },
+      "lstm_rerun_identical": true,
+      "arlrx": {
+        "arlrx_linear": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 0,
+          "w_panel": 0.8,
+          "runtime_s": 101.112
+        },
+        "arlrx_linear_aug": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 0,
+          "w_panel": 0.8,
+          "runtime_s": 105.69
+        },
+        "arlrx_structural": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 0,
+          "w_panel": 0.9,
+          "runtime_s": 87.883
+        },
+        "arlrx_structural_aug": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 0,
+          "w_panel": 1.0,
+          "runtime_s": 111.756
+        },
+        "arlrx_struct_linear": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 1,
+          "w_panel": 0.6,
+          "runtime_s": 109.202
+        },
+        "arlrx_struct_linear_aug": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 0,
+          "w_panel": 0.9,
+          "runtime_s": 117.616
+        }
+      }
+    },
+    "bj12_h6": {
+      "rows": {
+        "train": 50089,
+        "test": 10817,
+        "validation": 10815
+      },
+      "dropped": {
+        "rows_outside_blocks": 31614,
+        "target_missing": 1669,
+        "origin_value_missing_with_target": 188
+      },
+      "models": {
+        "persistence": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {}
+        },
+        "seasonal_naive_24": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {}
+        },
+        "linear_regression": {
+          "finite": true,
+          "runtime_s": 1.136,
+          "params": {}
+        },
+        "ridge": {
+          "finite": true,
+          "runtime_s": 1.728,
+          "params": {
+            "alpha": 100.0
+          }
+        },
+        "elastic_net": {
+          "finite": true,
+          "runtime_s": 102.294,
+          "params": {
+            "alpha": 0.1,
+            "l1_ratio": 0.9
+          }
+        },
+        "xgboost": {
+          "finite": true,
+          "runtime_s": 106.847,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "lightgbm": {
+          "finite": true,
+          "runtime_s": 60.431,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "n_estimators": 300,
+            "num_leaves": 31,
+            "subsample": 0.8
+          }
+        },
+        "arima": {
+          "finite": true,
+          "runtime_s": 4.075,
+          "params": {
+            "order": [
+              5,
+              1,
+              2
+            ]
+          }
+        },
+        "prophet": {
+          "finite": true,
+          "runtime_s": 99.811,
+          "params": {
+            "changepoint_prior_scale": 0.05,
+            "regressors": [
+              "pm25_lag0",
+              "pm25_lag1",
+              "pm25_roll24"
+            ]
+          }
+        },
+        "lstm": {
+          "finite": true,
+          "runtime_s": 118.148,
+          "params": {
+            "window": 24,
+            "layers": 2,
+            "hidden": 128,
+            "dropout": 0.2,
+            "learning_rate": 0.001,
+            "batch_size": 64,
+            "max_epochs": 2,
+            "patience": 7
+          }
+        },
+        "cnn_lstm": {
+          "finite": true,
+          "runtime_s": 154.274,
+          "params": {
+            "conv_filters": 64,
+            "conv_layers": 2,
+            "kernel": 3,
+            "layers": 2,
+            "hidden": 128,
+            "dropout": 0.2,
+            "learning_rate": 0.001,
+            "batch_size": 64,
+            "max_epochs": 2,
+            "patience": 7
+          }
+        },
+        "kang_equal": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {
+            "members": [
+              "xgboost",
+              "lstm"
+            ]
+          }
+        },
+        "kang_residual": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {
+            "window_hours": 24,
+            "members": [
+              "xgboost",
+              "lstm"
+            ]
+          }
+        },
+        "s1_linear": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {}
+        },
+        "arlrx_linear_scalar": {
+          "finite": true,
+          "runtime_s": 107.763,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_soft": {
+          "finite": true,
+          "runtime_s": 107.763,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_panel": {
+          "finite": true,
+          "runtime_s": 107.763,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_ungated": {
+          "finite": true,
+          "runtime_s": 107.763,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_aug_scalar": {
+          "finite": true,
+          "runtime_s": 158.102,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_aug_soft": {
+          "finite": true,
+          "runtime_s": 158.102,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_aug_panel": {
+          "finite": true,
+          "runtime_s": 158.102,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_aug_ungated": {
+          "finite": true,
+          "runtime_s": 158.102,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "s1_structural": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {}
+        },
+        "arlrx_structural_scalar": {
+          "finite": true,
+          "runtime_s": 135.002,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_soft": {
+          "finite": true,
+          "runtime_s": 135.002,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_panel": {
+          "finite": true,
+          "runtime_s": 135.002,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_ungated": {
+          "finite": true,
+          "runtime_s": 135.002,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_aug_scalar": {
+          "finite": true,
+          "runtime_s": 123.176,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_aug_soft": {
+          "finite": true,
+          "runtime_s": 123.176,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_aug_panel": {
+          "finite": true,
+          "runtime_s": 123.176,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_aug_ungated": {
+          "finite": true,
+          "runtime_s": 123.176,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "s1_struct_linear": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {}
+        },
+        "arlrx_struct_linear_scalar": {
+          "finite": true,
+          "runtime_s": 261.183,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_soft": {
+          "finite": true,
+          "runtime_s": 261.183,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_panel": {
+          "finite": true,
+          "runtime_s": 261.183,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_ungated": {
+          "finite": true,
+          "runtime_s": 261.183,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_aug_scalar": {
+          "finite": true,
+          "runtime_s": 132.14,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_aug_soft": {
+          "finite": true,
+          "runtime_s": 132.14,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_aug_panel": {
+          "finite": true,
+          "runtime_s": 132.14,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_aug_ungated": {
+          "finite": true,
+          "runtime_s": 132.14,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        }
+      },
+      "lstm_rerun_identical": true,
+      "arlrx": {
+        "arlrx_linear": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 1,
+          "w_panel": 0.5,
+          "runtime_s": 107.763
+        },
+        "arlrx_linear_aug": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 3,
+          "w_panel": 0.5,
+          "runtime_s": 158.102
+        },
+        "arlrx_structural": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 0,
+          "w_panel": 0.8,
+          "runtime_s": 135.002
+        },
+        "arlrx_structural_aug": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 3,
+          "w_panel": 0.9,
+          "runtime_s": 123.176
+        },
+        "arlrx_struct_linear": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 1,
+          "w_panel": 0.4,
+          "runtime_s": 261.183
+        },
+        "arlrx_struct_linear_aug": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 3,
+          "w_panel": 0.5,
+          "runtime_s": 132.14
+        }
+      }
+    },
+    "bj12_h24": {
+      "rows": {
+        "train": 49782,
+        "test": 10760,
+        "validation": 10738
+      },
+      "dropped": {
+        "rows_outside_blocks": 31776,
+        "target_missing": 1667,
+        "origin_value_missing_with_target": 469
+      },
+      "models": {
+        "persistence": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {}
+        },
+        "seasonal_naive_24": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {}
+        },
+        "linear_regression": {
+          "finite": true,
+          "runtime_s": 1.303,
+          "params": {}
+        },
+        "ridge": {
+          "finite": true,
+          "runtime_s": 2.415,
+          "params": {
+            "alpha": 100.0
+          }
+        },
+        "elastic_net": {
+          "finite": true,
+          "runtime_s": 81.851,
+          "params": {
+            "alpha": 1.0,
+            "l1_ratio": 1.0
+          }
+        },
+        "xgboost": {
+          "finite": true,
+          "runtime_s": 110.145,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "lightgbm": {
+          "finite": true,
+          "runtime_s": 79.732,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "n_estimators": 300,
+            "num_leaves": 31,
+            "subsample": 0.8
+          }
+        },
+        "arima": {
+          "finite": true,
+          "runtime_s": 6.35,
+          "params": {
+            "order": [
+              5,
+              1,
+              2
+            ]
+          }
+        },
+        "prophet": {
+          "finite": true,
+          "runtime_s": 149.088,
+          "params": {
+            "changepoint_prior_scale": 0.05,
+            "regressors": [
+              "pm25_lag0",
+              "pm25_lag1",
+              "pm25_roll24"
+            ]
+          }
+        },
+        "lstm": {
+          "finite": true,
+          "runtime_s": 142.857,
+          "params": {
+            "window": 24,
+            "layers": 2,
+            "hidden": 128,
+            "dropout": 0.2,
+            "learning_rate": 0.001,
+            "batch_size": 64,
+            "max_epochs": 2,
+            "patience": 7
+          }
+        },
+        "cnn_lstm": {
+          "finite": true,
+          "runtime_s": 157.315,
+          "params": {
+            "conv_filters": 64,
+            "conv_layers": 2,
+            "kernel": 3,
+            "layers": 2,
+            "hidden": 128,
+            "dropout": 0.2,
+            "learning_rate": 0.001,
+            "batch_size": 64,
+            "max_epochs": 2,
+            "patience": 7
+          }
+        },
+        "kang_equal": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {
+            "members": [
+              "xgboost",
+              "lstm"
+            ]
+          }
+        },
+        "kang_residual": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {
+            "window_hours": 72,
+            "members": [
+              "xgboost",
+              "lstm"
+            ]
+          }
+        },
+        "s1_linear": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {}
+        },
+        "arlrx_linear_scalar": {
+          "finite": true,
+          "runtime_s": 106.779,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_soft": {
+          "finite": true,
+          "runtime_s": 106.779,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_panel": {
+          "finite": true,
+          "runtime_s": 106.779,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_ungated": {
+          "finite": true,
+          "runtime_s": 106.779,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_aug_scalar": {
+          "finite": true,
+          "runtime_s": 135.027,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.2,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_aug_soft": {
+          "finite": true,
+          "runtime_s": 135.027,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.2,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_aug_panel": {
+          "finite": true,
+          "runtime_s": 135.027,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.2,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_linear_aug_ungated": {
+          "finite": true,
+          "runtime_s": 135.027,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.2,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "s1_structural": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {}
+        },
+        "arlrx_structural_scalar": {
+          "finite": true,
+          "runtime_s": 98.505,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_soft": {
+          "finite": true,
+          "runtime_s": 98.505,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_panel": {
+          "finite": true,
+          "runtime_s": 98.505,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_ungated": {
+          "finite": true,
+          "runtime_s": 98.505,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_aug_scalar": {
+          "finite": true,
+          "runtime_s": 105.176,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.2,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_aug_soft": {
+          "finite": true,
+          "runtime_s": 105.176,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.2,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_aug_panel": {
+          "finite": true,
+          "runtime_s": 105.176,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.2,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_structural_aug_ungated": {
+          "finite": true,
+          "runtime_s": 105.176,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.2,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 300,
+            "subsample": 0.8
+          }
+        },
+        "s1_struct_linear": {
+          "finite": true,
+          "runtime_s": 0.0,
+          "params": {}
+        },
+        "arlrx_struct_linear_scalar": {
+          "finite": true,
+          "runtime_s": 121.766,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_soft": {
+          "finite": true,
+          "runtime_s": 121.766,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_panel": {
+          "finite": true,
+          "runtime_s": 121.766,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_ungated": {
+          "finite": true,
+          "runtime_s": 121.766,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.1,
+            "max_bin": 256,
+            "max_depth": 9,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_aug_scalar": {
+          "finite": true,
+          "runtime_s": 115.033,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.2,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_aug_soft": {
+          "finite": true,
+          "runtime_s": 115.033,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.2,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_aug_panel": {
+          "finite": true,
+          "runtime_s": 115.033,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.2,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        },
+        "arlrx_struct_linear_aug_ungated": {
+          "finite": true,
+          "runtime_s": 115.033,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.2,
+            "max_bin": 256,
+            "max_depth": 6,
+            "n_estimators": 900,
+            "subsample": 0.8
+          }
+        }
+      },
+      "lstm_rerun_identical": true,
+      "arlrx": {
+        "arlrx_linear": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 1,
+          "w_panel": 0.3,
+          "runtime_s": 106.779
+        },
+        "arlrx_linear_aug": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 4,
+          "w_panel": 0.3,
+          "runtime_s": 135.027
+        },
+        "arlrx_structural": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 0,
+          "w_panel": 0.5,
+          "runtime_s": 98.505
+        },
+        "arlrx_structural_aug": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 4,
+          "w_panel": 0.5,
+          "runtime_s": 105.176
+        },
+        "arlrx_struct_linear": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 3,
+          "w_panel": 0.3,
+          "runtime_s": 121.766
+        },
+        "arlrx_struct_linear_aug": {
+          "identity_max_abs_diff": 0.0,
+          "g_best": 5,
+          "w_panel": 0.2,
+          "runtime_s": 115.033
+        }
+      }
+    }
+  },
+  "five_chengdu_h6": {
+    "rows": {
+      "train": 34044,
+      "test": 7966,
+      "validation": 7729
+    },
+    "identity_max_abs_diff": 0.0,
+    "n_features": 53
+  },
+  "summary": {
+    "arlrx_identity_all_zero": true,
+    "lstm_deterministic": true,
+    "persistence_within_0.5pct": true,
+    "total_seconds": 7630.6
+  }
+}

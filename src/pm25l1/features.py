@@ -28,6 +28,7 @@ class LeakageError(ValueError):
 class FrameSpec:
     horizon: int
     own_lags: tuple[int, ...] = (0, 1, 2, 3, 6, 12, 23)
+    own_rolling: tuple[int, ...] = ()          # means over the last W hours, ending at t
     cross_lags: tuple[int, ...] = (1,)
     covariates: tuple[str, ...] = ()
     covariate_lags: tuple[int, ...] = (0,)
@@ -73,6 +74,9 @@ def make_direct_frame(panel: pd.DataFrame, spec: FrameSpec) -> pd.DataFrame:
     g2 = tmp.groupby(["city", "site"], sort=False)["pm"]
     for L in spec.own_lags:
         out[f"pm25_lag{L}"] = g2.shift(L)
+    for W in spec.own_rolling:
+        # window [t - W + 1, t]; mean of the available (forward-filled) values
+        out[f"pm25_roll{W}"] = g2.transform(lambda s: s.rolling(W, min_periods=1).mean()).to_numpy()
 
     # Cross-site: mean of the other sites in the same city at t - L (L >= 1).
     if spec.cross_lags:

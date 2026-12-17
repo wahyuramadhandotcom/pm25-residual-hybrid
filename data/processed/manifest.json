@@ -1,6 +1,6 @@
 {
-  "pandas": "2.2.3",
-  "numpy": "1.26.4",
+  "pandas": "2.3.3",
+  "numpy": "2.2.6",
   "panels": {
     "bj12_panel": {
       "rows": 420768,
