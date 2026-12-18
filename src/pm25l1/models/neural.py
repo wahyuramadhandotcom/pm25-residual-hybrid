@@ -48,6 +48,16 @@ def sequence_inputs(design, panel: pd.DataFrame, mcfg: dict, window: int):
         ch[c] = g[c].ffill(limit=lim)
     w = _wind(g[f["wind"][name]].ffill(limit=lim), f["wind"][name])
     ch = pd.concat([ch, w], axis=1)
+    phys = f.get("physical") or {}
+    if phys.get("enabled"):
+        # Stage 2b set F1 (D33, D34) as extra hourly channels; every value at hour tau uses
+        # data at or before tau, so the window [t - W + 1, t] stays inside the past.
+        from ..physical import physical_frame
+        x = physical_frame(p, name, lim, rain_windows=tuple(phys.get("rain_windows", (6, 24))),
+                           pres_lag=int(phys.get("pres_lag", 24)))
+        ch = pd.concat([ch, x.set_axis(ch.index)], axis=1)
+    if (f.get("upwind") or {}).get("enabled"):
+        raise NotImplementedError("upwind channel not implemented (not accepted, D34)")
     ch["pm25_isna"] = ch["pm25"].isna().astype(float)
     train_end = design.bounds["train"][1]
     is_tr = (p["ts"] <= train_end).to_numpy()

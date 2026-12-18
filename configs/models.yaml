@@ -13,6 +13,36 @@ features:
     bj12: wd       # 16 compass points -> sin, cos
     five: cbwd     # NE, NW, SE, SW, cv (calm/variable) -> sin, cos, calm flag
   forward_fill_limit_hours: 3
+  # Stage 2b candidates (D33). Off by default, so the D20 matrix is unchanged until a
+  # decision in the log switches one on.
+  physical:                                      # F1: all values at or before the origin
+    enabled: true                                # accepted in Stage 2b (D34)
+    pres_lag: 24                                 # PRES(t) - PRES(t-24)
+    rain_windows: [6, 24]                        # precipitation over [t-5, t], [t-23, t]
+  upwind:                                        # wind-aligned mean of other sites at t-1
+    enabled: false                               # not accepted in Stage 2b (D34)
+    lag: 1
+    coordinates:
+      # Tsokov, Lazarova and Aleksieva-Petrova (2022), Sustainability 14:5104, Table 1
+      # (decimal degrees). Checked against the published PDF on 18 Dec 2026: all 12 values
+      # match; the source of the coordinates and the datum are not stated there (D36).
+      bj12:
+        Beijing:
+          Aotizhongxin:  {lat: 39.982, lon: 116.397}
+          Changping:     {lat: 40.217, lon: 116.230}
+          Dingling:      {lat: 40.292, lon: 116.220}
+          Dongsi:        {lat: 39.929, lon: 116.417}
+          Guanyuan:      {lat: 39.929, lon: 116.339}
+          Gucheng:       {lat: 39.914, lon: 116.184}
+          Huairou:       {lat: 40.328, lon: 116.628}
+          Nongzhanguan:  {lat: 39.937, lon: 116.461}
+          Shunyi:        {lat: 40.127, lon: 116.655}
+          Tiantan:       {lat: 39.886, lon: 116.407}
+          Wanliu:        {lat: 39.987, lon: 116.287}
+          Wanshouxigong: {lat: 39.878, lon: 116.352}
+
+# Target scale: ug/m3 (D23); log1p tested in Stage 2b and not accepted (D35).
+target_scale: ugm3
 
 # A row (site, origin t, horizon h) is scored when y(t+h) is observed and the site's own
 # PM2.5 at t is available after forward filling. The same rows are scored for every model.

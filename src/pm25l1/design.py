@@ -97,6 +97,34 @@ def _wind(values: pd.Series, kind: str) -> pd.DataFrame:
     return out
 
 
+def _stage2b_inputs(fr: pd.DataFrame, panel: pd.DataFrame, name: str, f: dict) -> pd.DataFrame:
+    """Optional Stage 2b inputs (D33): physical set F1 and the upwind PM2.5 mean. Both are
+    off unless enabled in the feature configuration, so the D20 matrix is unchanged by
+    default. Rows of `fr` follow the panel sorted by (city, site, ts), as in
+    `make_direct_frame`."""
+    phys = f.get("physical") or {}
+    upw = f.get("upwind") or {}
+    if not (phys.get("enabled") or upw.get("enabled")):
+        return fr
+    from .physical import physical_frame, upwind_frame
+    p = panel.sort_values(["city", "site", "ts"], kind="mergesort").reset_index(drop=True)
+    if not (p["ts"].to_numpy() == fr["origin"].to_numpy()).all():
+        raise ValueError("feature frame and panel are not aligned")
+    lim = f["forward_fill_limit_hours"]
+    parts = [fr]
+    if phys.get("enabled"):
+        x = physical_frame(p, name, lim, rain_windows=tuple(phys.get("rain_windows", (6, 24))),
+                           pres_lag=int(phys.get("pres_lag", 24)))
+        parts.append(x.set_axis(fr.index))
+    if upw.get("enabled"):
+        coords = (upw.get("coordinates") or {}).get(name)
+        if not coords:
+            raise KeyError(f"upwind feature enabled but no site coordinates for {name} (D33)")
+        x = upwind_frame(p, name, coords, lim, lag=int(upw.get("lag", 1)))
+        parts.append(x.set_axis(fr.index))
+    return pd.concat(parts, axis=1)
+
+
 def feature_frame(panel: pd.DataFrame, name: str, h: int, mcfg: dict, cfg: dict) -> pd.DataFrame:
     f = mcfg["features"]
     rules = cfg["leakage"]
@@ -111,6 +139,7 @@ def feature_frame(panel: pd.DataFrame, name: str, h: int, mcfg: dict, cfg: dict)
     fr = make_direct_frame(panel, spec)
     w = _wind(fr.pop(f"{wind_col}_lag0"), wind_col)
     fr = pd.concat([fr, w], axis=1)
+    fr = _stage2b_inputs(fr, panel, name, f)
     sites = sorted(panel[["city", "site"]].drop_duplicates().itertuples(index=False, name=None))
     code = {s: i for i, s in enumerate(sites)}
     fr["site_code"] = [code[(c, s)] for c, s in zip(fr["city"], fr["site"])]

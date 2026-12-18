@@ -1,0 +1,142 @@
+"""Write reports/stage2b/stage2b_report.md from the step files of tools/stage2b_dev.py.
+Numbers are copied by code from the JSON files; nothing is typed by hand.
+
+Layout (D37): reports/stage2b/cloud/step_{A,B,C}.json and reports/stage2b/windows/step_{A,B,C}.json
+are the two seed-42 records; reports/stage2b/step_B_multiseed.json is the five-seed re-test of
+step B. Step files written by a new run of stage2b_dev.py land in reports/stage2b/ itself."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "reports" / "stage2b"
+RECORDS = (("cloud", "cloud test machine, Linux, Python 3.13"),
+           ("windows", "Windows record, Python 3.10.11"))
+LABEL = {"linear_regression": "LR", "ridge": "Ridge", "xgboost": "XGBoost", "lightgbm": "LightGBM",
+         "arlrx_linear_scalar": "AR-LRX (linear, scalar gate)"}
+TITLE = {"A": "Step A: physical set F1 against the D20 matrix (2b-1)",
+         "B": "Step B: upwind PM2.5 added to the winner of A (2b-1 option)",
+         "C": "Step C: log1p target against ug/m3 (2b-2)"}
+BLOCKS = ("validation", "test")
+
+
+def pct(x: float) -> str:
+    return f"{100 * x:+.2f}%"
+
+
+def load(path: Path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def d_table(j: dict) -> list[str]:
+    L = ["| Horizon | Pseudo-validation | Pseudo-test |", "|---|---|---|"]
+    for h, r in j["per_horizon"].items():
+        cells = [f"{pct(r[b]['D_median_rel_change'])} [{pct(r[b]['boot90'][0])}, {pct(r[b]['boot90'][1])}]"
+                 for b in BLOCKS]
+        L.append(f"| h = {h} | {cells[0]} | {cells[1]} |")
+    dec = j["decision"]
+    L += ["", f"Horizons with D < 0: validation {dec['horizons_won']['validation']}/3, "
+              f"test {dec['horizons_won']['test']}/3. **Decision: "
+              f"{'accepted' if dec['accepted'] else 'not accepted'}.**", ""]
+    return L
+
+
+def model_table(j: dict) -> list[str]:
+    L = ["| h | Model | d validation | d test | RMSE test ref -> cand | Sites improved (val / test) |",
+         "|---|---|---|---|---|---|"]
+    for h, r in j["per_horizon"].items():
+        v, t = r["validation"], r["test"]
+        for m, lab in LABEL.items():
+            L.append(f"| {h} | {lab} | {pct(v['d_per_model'][m])} | {pct(t['d_per_model'][m])} | "
+                     f"{t['rmse_ref'][m]:.3f} -> {t['rmse_cand'][m]:.3f} | "
+                     f"{v['sites_improved_of_12'][m]} / {t['sites_improved_of_12'][m]} |")
+    return L + [""]
+
+
+def retransform_table(j: dict) -> list[str]:
+    first = next(iter(j["per_horizon"].values()))["test"]
+    if "naive_backtransform" not in first:
+        return []
+    L = ["Retransformation (pseudo-test): RMSE and mean error (prediction - observation, ug/m3) of the "
+         "naive expm1 and the smearing back-transform, and mean error of the ug/m3 reference:", "",
+         "| h | Model | RMSE naive | RMSE smearing | ME naive | ME smearing | ME reference | S (test) |",
+         "|---|---|---|---|---|---|---|---|"]
+    for h, r in j["per_horizon"].items():
+        t = r["test"]
+        fits = j["fits"][str(h)]["candidate"]["models"]
+        for m, lab in LABEL.items():
+            L.append(f"| {h} | {lab} | {t['naive_backtransform']['rmse'][m]:.3f} | {t['rmse_cand'][m]:.3f} | "
+                     f"{t['naive_backtransform']['mean_error'][m]:+.2f} | {t['smearing_mean_error'][m]:+.2f} | "
+                     f"{t['reference_mean_error'][m]:+.2f} | {fits[m]['S_test']:.4f} |")
+    return L + [""]
+
+
+def multiseed_section(j: dict) -> list[str]:
+    seeds = j["seeds"]
+    L = ["## Step B re-tested over five seeds (D37)", "",
+         f"Reference `{j['reference']}`, candidate `{j['candidate']}`; seeds {seeds}; "
+         f"{j['environment']['platform']}, Python {j['environment']['python']}; run time "
+         f"{j['total_s'] / 60:.1f} min. For XGBoost, LightGBM and AR-LRX the RMSE is the mean over "
+         "the seeds of the per-seed RMSE; LR and Ridge are deterministic. Median relative change D "
+         "with the descriptive 90% block-bootstrap interval:", ""]
+    L += d_table(j)
+    L += ["D for each seed separately (descriptive; the decision uses the seed mean):", "",
+          "| h | Block | " + " | ".join(f"seed {s}" for s in seeds) + " |",
+          "|---|---|" + "---|" * len(seeds)]
+    for h, r in j["per_horizon"].items():
+        for b in BLOCKS:
+            L.append(f"| {h} | {b} | " + " | ".join(pct(r[b]["D_per_seed"][str(s)]) for s in seeds) + " |")
+    L += ["", "Decision of the D33 rule for each seed alone (descriptive): " + "; ".join(
+        f"seed {s}: {'accepted' if v['accepted'] else 'not accepted'} "
+        f"({v['horizons_won']['validation']}/3, {v['horizons_won']['test']}/3)"
+        for s, v in j["per_seed_decisions_descriptive"].items()) + ".", "",
+          "Per-model RMSE on the pseudo-test block (ug/m3): seed mean (seed SD), reference -> candidate, "
+          "and the RMSE of the seed-averaged prediction:", "",
+          "| h | Model | d validation | d test | RMSE test ref -> cand | Seed-averaged prediction ref -> cand |",
+          "|---|---|---|---|---|---|"]
+    for h, r in j["per_horizon"].items():
+        v, t = r["validation"], r["test"]
+        for m, lab in LABEL.items():
+            sd_r = t["seed_sd_ref"].get(m)
+            sd_c = t["seed_sd_cand"].get(m)
+            ref = f"{t['rmse_ref'][m]:.3f}" + (f" ({sd_r:.3f})" if sd_r is not None else "")
+            cand = f"{t['rmse_cand'][m]:.3f}" + (f" ({sd_c:.3f})" if sd_c is not None else "")
+            avg = t["rmse_seed_averaged_prediction"].get(m)
+            avg_s = f"{avg['ref']:.3f} -> {avg['cand']:.3f}" if avg else "deterministic"
+            L.append(f"| {h} | {lab} | {pct(v['d_per_model'][m])} | {pct(t['d_per_model'][m])} | "
+                     f"{ref} -> {cand} | {avg_s} |")
+    return L + [""]
+
+
+def main() -> int:
+    L = ["# Stage 2b development report (Beijing, pseudo split)", "",
+         "Generated by `tools/stage2b_report.py` from the step files. Protocol and acceptance rule: "
+         "D33 in `docs/decision_log.md`, written before the runs; seed re-test of step B: D37. Only "
+         "the pseudo split of the Beijing training block is used (D19); the real validation and "
+         "test blocks, the seasonal-origin test blocks and the UCI 394 cities are untouched (D14). "
+         "Decision panel: LR, Ridge, XGBoost, LightGBM, AR-LRX (linear first stage, scalar gate per "
+         "site). Two seed-42 records exist (cloud and Windows); they are two seed realizations of "
+         "the tree models (D37). Bootstrap intervals and per-model numbers are descriptive.", ""]
+    for s in ("A", "B", "C"):
+        recs = [(name, desc, load(OUT / name / f"step_{s}.json")) for name, desc in RECORDS]
+        recs = [r for r in recs if r[2] is not None]
+        if not recs:
+            continue
+        L += [f"## {TITLE[s]}", ""]
+        for name, desc, j in recs:
+            L += [f"### {desc}", "",
+                  f"Reference `{j['reference']}` ({j['reference_scale']}), candidate `{j['candidate']}` "
+                  f"({j['candidate_scale']}). Run time {j['total_s'] / 60:.1f} min.", ""]
+            L += d_table(j) + model_table(j) + retransform_table(j)
+    ms = load(OUT / "step_B_multiseed.json")
+    if ms:
+        L += multiseed_section(ms)
+    (OUT / "stage2b_report.md").write_text("\n".join(L), encoding="utf-8")
+    print("\n".join(L))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

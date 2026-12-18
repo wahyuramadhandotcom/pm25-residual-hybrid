@@ -5,9 +5,10 @@ first-stage model plus gated XGBoost correction of its cross-fitted residuals) f
 PM2.5, with a residual-condition analysis by station, season, horizon and heavy-pollution
 episode. Primary data: 12 Beijing stations. Confirmation: Shanghai and Guangzhou.
 
-Status: Stage 1 (data, audit, scope) and Stage 2 (model code, comparators) complete.
-See `docs/decision_log.md` (D1 to D31), `reports/audit/audit_report.md` and
-`reports/stage2/check.json`.
+Status: Stage 1 (data, audit, scope) and Stage 2 (model code, comparators) complete;
+Stage 2b (physical inputs, target scale, on the pseudo split only) in progress.
+See `docs/decision_log.md` (D1 onwards), `reports/audit/audit_report.md`,
+`reports/stage2/check.json` and `reports/stage2b/stage2b_report.md`.
 
 ## Data
 
@@ -31,6 +32,8 @@ pip install -r requirements.txt
 python -m pytest -q tests
 python tools\build_data.py --check
 python tools\stage2_check.py
+python tools\stage2b_dev.py --step A      # then B, then C (D33); about 25 min each on two cores
+python tools\stage2b_report.py
 ```
 
 `external/sag` is the code of an earlier pre-registered gating study (tag results-v1); it
@@ -53,12 +56,17 @@ src/pm25l1/features.py   leakage-safe direct multi-horizon design matrices, spli
 src/pm25l1/audit.py      Stage 1 audit (reports/audit/)
 src/pm25l1/design.py     feature matrix, splits (main, seasonal origins, pseudo), AR-LRX keys
 src/pm25l1/ext.py        imports of the pinned external code
+src/pm25l1/physical.py   Stage 2b inputs: pressure tendency, wind vector, dew-point
+                         depression, precipitation totals, upwind PM2.5 (D33)
+src/pm25l1/target_scale.py  log1p target and back-transform (naive, Duan smearing) (D33)
 src/pm25l1/models/       persistence, seasonal naive, linear, Ridge, Elastic Net, XGBoost,
                          LightGBM, ARIMA, Prophet, LSTM, CNN-LSTM, Kang combinations, AR-LRX
 configs/models.yaml      features and model configurations (sources cited)
 tools/build_data.py      Stage 1 entry point
 tools/stage2_check.py    Stage 2 checks (identity with published AR-LRX, determinism,
                          published persistence RMSE); no model accuracy is computed
+tools/stage2b_dev.py     Stage 2b steps A-C on the Beijing pseudo split, rule of D33
+tools/stage2b_report.py  reports/stage2b/stage2b_report.md from the step files
 tests/                   leakage, integrity and model tests
 docs/decision_log.md     decisions D1 onwards
 ```

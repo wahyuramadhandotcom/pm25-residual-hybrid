@@ -331,3 +331,177 @@ reference machine.
   The panels keep their content digests when read and rewritten with pyarrow 21.0.0
   (checked). No model, prediction or published code changes. `stage2_check` records the
   loaded runtime, and the Windows-only test fails if pyarrow's copy is ever loaded.
+
+## Stage 2b: development before the pre-registration (18 December 2026)
+
+Stage 2b changes the common inputs of all models (feature set, target scale) where a
+pre-stated rule says the change helps. Every rule below was written in this log before the
+first Stage 2b number was computed. Only the pseudo split (D19) of the Beijing panel is
+used; nothing from the real validation or test blocks, the test blocks of the seasonal
+origins or the UCI 394 cities (D14) is computed. The pseudo split ends on 2015-12-18 15:00,
+so its last 18 days overlap the validation block of origin o1 (2015-12-01 onwards); no test
+block of any real split is touched.
+
+### D33. Stage 2b protocol and acceptance rules (written before any Stage 2b run)
+- **Data:** Beijing, pseudo split, all 12 sites, h = 1, 6, 24. Scored rows as D18; a change
+  of features or scale must not change the scored rows (asserted).
+- **Decision panel:** linear regression, Ridge, XGBoost, LightGBM and AR-LRX (linear first
+  stage, plain, primary gate = scalar per site, D16). Each is fitted exactly as in Stage 2
+  (same grids, seeds and runner `P.run_model`; AR-LRX through `run_arlrx_l1`).
+- **Statistic:** for model m, horizon h and block b (pseudo-validation, pseudo-test),
+  d(m, h, b) = RMSE_candidate / RMSE_reference - 1, with RMSE in ug/m3 pooled over all scored
+  rows of the block; D(h, b) = median of d over the five models.
+- **Rule:** a candidate is accepted when D(h, b) < 0 for at least two of the three horizons,
+  on the pseudo-validation block AND on the pseudo-test block. The Stage 2b plan named the
+  validation block only; the pseudo-test block is added because the pseudo-validation block
+  also chose the hyper-parameters and the gates, so a gain there is partly selected. Asking
+  both to agree can only make acceptance harder, never easier.
+- **Order (fixed):** step A, physical set F1 against the D20 matrix; step B, the upwind
+  feature added to the winner of A, against the winner of A; step C, log1p target against
+  ug/m3 on the winner of B. F1 is tested as one block; its components are not selected
+  one by one (no forking paths on the pseudo split).
+- **F1 (2b-1), all from values at or before the origin t, after the same past-only forward
+  fill (at most 3 h) as D20:**
+  - pressure tendency PRES(t) - PRES(t - 24);
+  - wind vector u = -ws sin(theta), v = -ws cos(theta), theta = direction the wind comes
+    from (wd, 16 points; UCI 394: cbwd, calm = 0 vector), ws = WSPM (UCI 394: hourly speed
+    recovered from the cumulated Iws, Iws(t) - Iws(t - 1) while cbwd is unchanged, else
+    Iws(t));
+  - dew-point depression TEMP(t) - DEWP(t);
+  - precipitation totals over [t - 5, t] and [t - 23, t] (RAIN; UCI 394: precipitation),
+    missing when fewer than half of the hours are observed.
+- **Upwind feature (2b-1 option):** for site s, pm25_upwind_lag1(t) = sum_j w_j PM_j(t - 1) /
+  sum_j w_j over the other sites j of the city with PM_j(t - 1) observed, where
+  w_j = max(0, cos(beta_sj - theta_s(t))) / d_sj, beta_sj the bearing and d_sj the distance
+  (km) from s to j, theta_s(t) the wind direction at s at t. Missing when the wind is calm or
+  missing or no site has a positive weight. Other sites enter at t - 1 only (D9, D13).
+  Site coordinates: Tsokov et al. (2022), Sustainability 14:5104, Table 1 (to be checked by
+  the first author before citing); they agree within about 2 km with the five sites listed in
+  a second source (PMC10289464, Table 1). Defined for Beijing only; for UCI 394 the
+  coordinates of the sites are not in the study data, so an accepted upwind feature would
+  need them before Stage 5 (stated as an open item, not a test).
+- **log1p target (2b-2):** the models are fitted and tuned on Y = log1p(PM2.5); the PM2.5-
+  derived inputs (own lags, rolling means, other-site and upwind means) are log1p-transformed
+  with it, the other covariates are not. Predictions are returned to ug/m3 before scoring.
+  Primary back-transform: Duan smearing, y = exp(f) S - 1 clipped at 0, with S = mean of
+  exp(residual) on the validation block of the same fit; validation predictions use S from
+  the other four of five chronological folds of the validation block (out of fold), test
+  predictions S from the whole validation block. Secondary: naive expm1(f) (a median, not a
+  mean, forecast). The rule uses the primary back-transform. The mean error of both is
+  reported as retransformation bias.
+- **Descriptive only (not part of the rules):** per-model d; a 90% percentile interval of
+  D(h, b) from 2,000 block-bootstrap replicates (168-hour blocks of origin time, identical
+  for all sites, D13; seed 20261218); number of sites whose RMSE falls; run times.
+- **Scope of an accepted change:** it applies to every model of the study or to none. The
+  decision panel above is the test; for the models outside it (neural, ARIMA, Prophet, Kang
+  combinations) the accepted change is carried over in Stage 3 before the pre-registration
+  (physical and upwind series as extra input channels of the neural models; log1p series for
+  ARIMA and Prophet; Kang members back-transformed before combining). Persistence and the
+  seasonal naive forecast are unchanged.
+
+### D34. Feature set after steps A and B: F1 accepted, upwind input not accepted
+Numbers from `reports/stage2b/stage2b_report.md` (Beijing pseudo split, 12 sites; run on
+the cloud test machine, Python 3.13, pinned library versions). A smoke run on three sites
+and h = 6 was made first to time the code (`reports/stage2b/smoke/`); it did not enter any
+decision.
+- **Step A (F1 against D20):** median relative RMSE change D = -0.01%, -0.45%, -0.31%
+  (validation) and +0.06%, -0.63%, -1.99% (test) at h = 1, 6, 24; 3/3 and 2/3 horizons
+  below zero. **Accepted (D33).** The gain is small and grows with the horizon; at h = 1 it
+  is nil (XGBoost +1.8% on the pseudo-test block, LightGBM -2.3%). F1 is therefore part of
+  the common matrix of every model from now on: `features.physical.enabled: true` in
+  `configs/models.yaml`; the D20 matrix plus F1 is called D34 matrix below.
+- **Step B (upwind PM2.5 on top of F1):** D = -0.11%, +0.25%, +0.07% (validation) and
+  -0.20%, -0.08%, +0.08% (test); 1/3 and 2/3. **Not accepted.** Descriptively, AR-LRX at
+  h = 1 gained on the pseudo-test block (-1.9%, 12 of 12 sites) while LightGBM lost; this is
+  not used. The upwind code stays in the repository, switched off.
+- **Carry-over (D33 scope):** the neural models take the six F1 series as extra hourly
+  input channels (`models/neural.py`; window still ends at the origin, test in
+  `tests/test_stage2b.py`). ARIMA is univariate and Prophet's regressors are restricted to
+  own PM2.5 at the origin (D25, D26), so F1 does not enter them; the Kang combinations take
+  their members as they are.
+- Pseudo-split accuracies are development quantities. They are not evidence for H1 to H5
+  and are not used to choose hypotheses, primary variants or comparators.
+
+### D35. Target scale after step C: ug/m3 kept (D23 stands)
+- **Step C (log1p against ug/m3, both on the D34 matrix):** D = +4.44%, +4.91%, +1.31%
+  (validation) and +12.66%, +14.13%, +10.89% (test); 0/3 and 0/3. **Not accepted.** All
+  models stay on ug/m3 (D23).
+- Retransformation bias on the pseudo-test block: the naive expm1 forecast is too low by
+  0.9 to 1.9 ug/m3 at h = 1, 14 to 16 at h = 6 and 24 to 26 at h = 24 (mean error); Duan
+  smearing (S = 1.06 to 1.27) removes part of it (from +3.7 to -17.6 ug/m3 across models
+  and horizons) but one factor per model cannot follow the larger log errors of high
+  concentrations. A level-dependent back-transform was not tested: it is not in D33 and would
+  be chosen after seeing these results. Stated in the manuscript as the reason for fitting
+  on ug/m3, the scale of the evaluation metric.
+- The log1p code stays in the repository (`target_scale.py`) for a sensitivity analysis, if
+  one is pre-registered in Stage 3; it is not used otherwise.
+
+### D36. Site coordinates checked (upwind input, D33)
+- The first author checked the 12 Beijing coordinates in `configs/models.yaml` against
+  Table 1 of the published version of Tsokov et al. (2022), Sustainability 14:5104,
+  doi:10.3390/su14095104 (page 10): all values match. Nongzhanguan reads 116.461, 39.937
+  in the published table (a text extraction of the PDF had dropped the decimal points).
+- The paper does not say where the coordinates come from or which datum they use (WGS-84
+  or the GCJ-02 offset of Chinese web maps, a few hundred metres), and gives some values to
+  two decimals only (about 1 km). Wanliu differs by about 2.4 km from a second source
+  (PMC10289464, Table 1). None of this changes D34, because the upwind input was not
+  accepted; if the test is reported, the coordinates are cited to Tsokov et al. (2022,
+  Table 1) with these limits stated.
+
+### D37. Seed sensitivity of the tree models; step B re-tested over five seeds (written before the re-test)
+- **Finding.** The Windows record of steps A to C (Python 3.10.11) gave the same decisions as
+  the cloud runs for step A (F1 accepted) and step C (log1p rejected, also on the F1+U
+  matrix), but not for step B: the upwind input was rejected on the cloud (validation 1/3,
+  test 2/3) and accepted on Windows (2/3, 2/3). The only cell that changed sign was h = 24
+  on the pseudo-validation block (+0.07% cloud, -0.03% Windows).
+- **Cause.** Thread count does not change XGBoost or LightGBM predictions on Linux (1, 2 and
+  4 threads give identical predictions). With subsample = colsample_bytree = 0.8, changing
+  the seed alone moves the pseudo-test RMSE of one XGBoost configuration by up to 7.1%
+  (3 sites, h = 6, six seeds); with subsample = colsample = 1.0 the RMSE does not move. The
+  Windows and Linux builds draw different row and column samples from the same seed, so the
+  two records are two seed realizations. The D33 rule rests on one seed per model and did
+  not foresee this; a decision whose sign follows the random draw is not a decision.
+- **Re-test of step B (reference F1, candidate F1+U), fixed now:**
+  - seeds S = {42, 1, 2, 3, 4}, the base seed and the replicate seeds of the earlier study's
+    runner (`sag.runner.SEEDS`), set through `protocol.SEED` at call time as there; the
+    published code is not changed. The gate-bootstrap seed (series_gate.SEED + site code)
+    stays fixed;
+  - seed-dependent models: XGBoost, LightGBM and AR-LRX (linear first stage, scalar gate
+    per site). Linear regression and Ridge are deterministic and fitted once;
+  - all five seeds on the same platform (the cloud test machine; the seed-42 cloud fits of
+    steps A and B are reused);
+  - statistic: for a seed-dependent model, RMSE(config, block) is the mean over the five
+    seeds of the per-seed RMSE; d(m, h, b) and D(h, b) as in D33;
+  - rule unchanged: accepted when D(h, b) < 0 for at least two of three horizons on the
+    pseudo-validation block and on the pseudo-test block;
+  - reported, not used for the decision: D and the D33 decision for each seed separately,
+    the seed standard deviation of each model's RMSE, the RMSE of the seed-averaged
+    prediction, and the Windows seed-42 record as a sixth realization.
+- **Not re-run:** step A, because both realizations accept it with the same horizons won,
+  and step C, because both reject it with D > 0 at every horizon on the pseudo-test block
+  (+9.7% to +15.9%).
+- **If accepted:** the upwind input is adopted for every model; before Stage 3 it then needs
+  the coordinates of the Shanghai and Guangzhou sites (with a source) and an upwind channel
+  for the neural models. **If rejected:** D34 stands.
+- **Consequence for Stage 3 (to be fixed in the pre-registration):** every comparison that
+  involves XGBoost, LightGBM or the second stage of AR-LRX uses several seeds, and the seed
+  spread is reported next to model differences.
+- **Records kept:** the cloud and the Windows step files are both kept under
+  `reports/stage2b/cloud/` and `reports/stage2b/windows/`.
+
+### D38. Result of the five-seed re-test of step B: upwind input not accepted (D34 stands)
+- Rule and design as fixed in D37 (cloud test machine, Python 3.13; the run was resumed
+  from its cache after two restarts of the machine, so the run time in the step file covers
+  the last part only). File: `reports/stage2b/step_B_multiseed.json`; tables in
+  `reports/stage2b/stage2b_report.md`.
+- Median relative RMSE change over the five models (seed mean for the tree models):
+  -0.11%, +0.0003%, +0.08% on the pseudo-validation block and -0.14%, -0.07%, +0.04% on the
+  pseudo-test block at h = 1, 6, 24; 1/3 and 2/3 horizons below zero. **Not accepted.**
+- Descriptively: the D33 rule applied to each seed alone rejects the upwind input for four
+  of the five seeds (accepted for seed 4); with the Windows seed-42 record as a sixth
+  realization, two of six accept it. All median changes lie within +-0.2%, well inside the
+  seed spread of the single tree models (seed SD of the XGBoost pseudo-test RMSE up to
+  1.5 ug/m3 at h = 6).
+- The upwind input stays switched off (`features.upwind.enabled: false`); the feature set of
+  every model is the D34 matrix (D20 plus F1); the target stays in ug/m3 (D35). Stage 2b
+  items 2b-1 and 2b-2 are closed.
