@@ -838,3 +838,35 @@ decision.
   touched. No change is made to D34 on the basis of 2b-5 (D43).
 - **Figures.** Drafts only; not placed in any manuscript before the first author approves
   them (D43).
+
+### D45. Figure designs for the SHAP results (review of the 2b-5 drafts)
+- **Status of the drafts.** The first author handed the review of the three D44 draft figures
+  to the reviewer role of this project (18 December 2026). The drafts show pseudo-split
+  numbers, which never enter a manuscript; this decision fixes the figure designs that
+  Stage 6 fills with the results of the real test blocks. The designs are fixed before any
+  real result exists, so they cannot be chosen to flatter a result.
+- **Drafts not kept.** The two 100% stacked-bar figures (group shares by season, by origin
+  regime). Reasons: (1) shares hide the size of the correction; at h = 24 the second-stage
+  output attributes 19.8 ug/m3 to the calendar group, of which the gate passes 3.7, and a
+  share chart shows both as 39%; (2) with seven stacked segments only the first segment can
+  be compared between bars; (3) no seed uncertainty was shown; (4) the regime contrast, a
+  difference between two bars, had to be read by eye.
+- **Main-text candidates.**
+  1. `fig_main_shap_magnitude`: mean |group attribution| in ug/m3 per horizon (one panel
+     each, shared axis): applied correction as bars with the seed range, second-stage output
+     before the gate as open circles. One figure states what the correction uses and how
+     much of it reaches the forecast.
+  2. `fig_main_shap_regime`: share at episode origins minus share at normal origins, in
+     percentage points, per group and horizon, with the seed range. In Stage 6 the
+     replication markers are the four seasonal origins in place of the two pseudo blocks;
+     a pattern is described only when its sign repeats (D43 rule on seed ranges applies).
+- **Supplementary candidates.** `fig_supp_shap_seasons` (heat map of group shares by horizon
+  and season, values printed, one blue hue) and `fig_supp_shap_applied_by_site` (second-stage
+  output and applied correction by site, with the gate weights).
+- **Encoding.** Groups are named on the axis; the two marks of a figure differ in shape and
+  fill; colours are Okabe-Ito blue and vermilion only, so the seven-colour palette of D44 is
+  no longer used. All figures remain legible in greyscale. Labels avoid model jargon
+  ("second-stage output before the gate", "applied correction").
+- **Caption content fixed now:** block or origin, number of seeds and that whiskers are the
+  seed range, that attributions describe the fitted correction model and are associations
+  (D43), and that group attribution is the sum of the member attributions.

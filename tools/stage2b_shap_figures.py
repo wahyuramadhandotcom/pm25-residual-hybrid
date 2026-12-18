@@ -1,13 +1,23 @@
-"""Draft figures of 2b-5 (D43), drawn from reports/stage2b/shap.json only. Drafts are not
-placed in any manuscript before the first author approves them.
+"""Draft figures of 2b-5 (D43, D45), drawn from reports/stage2b/shap.json only. The
+pseudo-split numbers never enter a manuscript; D45 fixes the figure designs that Stage 6
+fills with the results of the real test blocks.
 
     python tools/stage2b_shap_figures.py [--in reports/stage2b/shap.json]
 
-Colours: Okabe-Ito (blue, orange, bluish green, vermilion, sky blue, reddish purple) plus
-the wine of Tol's muted set for the seventh group, in an order that passes the CVD check of
-the colour validator (adjacent pairs: deutan dE >= 9.6, normal vision dE >= 16.4). Orange and
-sky blue have < 3:1 contrast on white, so every segment also carries a hatch pattern and a
-legend, and shares >= 8% are printed in the bar; the figures stay legible in greyscale.
+Main-text candidates
+  fig_main_shap_magnitude   mean |group attribution| in ug/m3 of the applied correction
+                            (bar, seed mean, whisker = seed range) and of the second-stage
+                            output before the gate (open circle), one panel per horizon
+  fig_main_shap_regime      episode minus normal origins, group share in percentage points,
+                            per horizon; two blocks as replication, whisker = seed range
+Supplementary candidates
+  fig_supp_shap_seasons     group shares (%) by horizon and season, one heat map per block
+  fig_supp_shap_applied_by_site   S2 output and applied correction by site, with gates
+
+Identity is carried by position and labels, not by colour: groups are named on the axis,
+and the two marks of each figure differ in shape and fill (filled bar or square, open
+circle). Colours are Okabe-Ito blue and vermilion; the heat map uses one blue hue, light to
+dark, with the values printed. All figures stay legible in greyscale.
 """
 from __future__ import annotations
 
@@ -23,10 +33,9 @@ import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from pm25l1.explain import GROUP_LABELS, GROUPS  # noqa: E402
+from pm25l1.explain import GROUPS  # noqa: E402
 
-COLOURS = ["#0072B2", "#E69F00", "#009E73", "#D55E00", "#56B4E9", "#CC79A7", "#882255"]
-HATCH = ["", "//", "..", "\\\\", "xx", "--", "oo"]
+COLOURS = ["#0072B2", "#D55E00"]          # Okabe-Ito blue, vermilion
 INK, MUTED = "#222222", "#666666"
 SEASONS = ("winter", "spring", "summer", "autumn")
 
@@ -40,36 +49,16 @@ def style():
         "hatch.linewidth": 0.6, "hatch.color": "white", "savefig.dpi": 300})
 
 
-def stacked(ax, rows, labels, title):
-    """rows: list of {group: share}; 100% horizontal bars, 2 pt white gaps between segments."""
-    y = np.arange(len(rows))[::-1]
-    left = np.zeros(len(rows))
-    for k, g in enumerate(GROUPS):
-        v = np.array([r[g] for r in rows])
-        ax.barh(y, v, left=left, height=0.62, color=COLOURS[k], hatch=HATCH[k],
-                edgecolor="white", linewidth=1.0, label=GROUP_LABELS[g])
-        for yi, li, vi in zip(y, left, v):
-            if vi >= 0.08:
-                ax.text(li + vi / 2, yi, f"{100 * vi:.0f}", ha="center", va="center", fontsize=7,
-                        color=INK, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.9))
-        left += v
-    ax.set_yticks(y, labels)
-    ax.set_xlim(0, 1)
-    ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0], ["0", "25", "50", "75", "100"])
-    ax.set_xlabel("share of mean |group attribution| (%)")
-    ax.set_title(title, loc="left", color=INK)
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-
-
 def share(stats, applied=False):
     key = "share_group_applied" if applied else "share_group"
     return {g: stats[key][g]["mean"] for g in GROUPS}
 
 
-def legend_below(fig, ax):
-    h, l = ax.get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.0))
+GROUP_SHORT = {"own_pm25": "Own PM2.5 history", "other_sites": "Other sites (city)",
+               "co_pollutants": "Co-pollutants", "meteorology": "Meteorology at t",
+               "physical_F1": "Physical inputs (F1)", "calendar": "Calendar",
+               "site": "Site identity"}
+BLUE, VERMILION = COLOURS
 
 
 def span(rep, blk):
@@ -77,58 +66,131 @@ def span(rep, blk):
     import pandas as pd
     lo = min(pd.Timestamp(r["origin_span"][blk][0]) for r in rep["per_horizon"].values())
     hi = max(pd.Timestamp(r["origin_span"][blk][1]) for r in rep["per_horizon"].values())
-    return f"{lo.day} {lo:%B %Y} to {hi.day} {hi:%B %Y}"
+    return f"{lo.day} {lo:%b %Y} to {hi.day} {hi:%b %Y}"
 
 
-def fig_seasons(rep, out):
+def _spines(ax):
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+
+
+def fig_main_magnitude(rep, out):
+    """Main-text candidate: size of each group's attribution, in ug/m3, of the applied
+    correction (filled bar, seed mean, whisker = seed range) and of the second-stage output
+    before the gate (open circle). Shared axis, so the horizons compare directly."""
     hs = list(rep["per_horizon"])
-    panels = []
-    titles = {"test": "(a) Pseudo-test block, final S2", "validation": "(b) Pseudo-validation block, selection S2"}
-    for blk, title in ((b, f"{titles[b]} (origins {span(rep, b)})") for b in ("test", "validation")):
-        rows, labels = [], []
-        for h in hs:
-            agg = rep["per_horizon"][h]["blocks"][blk]["seed_aggregate"]
-            for s in SEASONS:
-                st = agg["season"][s]
-                n = st["n"]["mean"] if isinstance(st["n"], dict) else st["n"]
-                if n >= 1000:
-                    rows.append(share(st))
-                    labels.append(f"h = {h}, {s} (n = {int(n):,})")
-        panels.append((rows, labels, title))
-    heights = [max(len(p[0]), 1) for p in panels]
-    fig, axes = plt.subplots(2, 1, figsize=(6.3, 0.32 * sum(heights) + 2.4),
-                             gridspec_kw={"height_ratios": heights})
-    for ax, (rows, labels, title) in zip(axes, panels):
-        stacked(ax, rows, labels, title)
-    axes[0].set_xlabel("")
-    legend_below(fig, axes[0])
-    fig.tight_layout(rect=(0, 0.09, 1, 1))
-    fig.savefig(out / "fig_shap_groups_by_season.png", bbox_inches="tight")
-    fig.savefig(out / "fig_shap_groups_by_season.pdf", bbox_inches="tight")
+    fig, axes = plt.subplots(1, len(hs), figsize=(7.0, 3.0), sharex=True, sharey=True)
+    axes = np.atleast_1d(axes)
+    y = np.arange(len(GROUPS))[::-1]
+    for ax, h in zip(axes, hs):
+        a = rep["per_horizon"][h]["blocks"]["test"]["seed_aggregate"]["all"]
+        app = np.array([a["I_group_applied"][g]["mean"] for g in GROUPS])
+        lo = np.array([a["I_group_applied"][g]["min"] for g in GROUPS])
+        hi = np.array([a["I_group_applied"][g]["max"] for g in GROUPS])
+        raw = np.array([a["I_group"][g]["mean"] for g in GROUPS])
+        ax.barh(y, app, height=0.55, color=BLUE, label="applied correction (gate weight x correction)")
+        ax.errorbar(app, y, xerr=[app - lo, hi - app], fmt="none", ecolor=INK, elinewidth=0.8, capsize=2)
+        ax.plot(raw, y, "o", mfc="white", mec=VERMILION, mew=1.2, ms=5,
+                label="second-stage output before the gate")
+        for yi, v in zip(y, app):
+            ax.text(v + 0.35, yi - 0.32, f"{v:.1f}", fontsize=7, color=INK, va="center")
+        w = a["mean_abs_applied"]["mean"]
+        ax.set_title(f"h = {h} h\nmean |applied| {w:.1f} \u00b5g/m\u00b3", loc="left", fontsize=8)
+        ax.set_yticks(y, [GROUP_SHORT[g] for g in GROUPS])
+        ax.xaxis.grid(True, color="#E5E5E5", lw=0.6)
+        ax.set_axisbelow(True)
+        _spines(ax)
+    axes[len(axes) // 2].set_xlabel("mean |group attribution| (\u00b5g/m\u00b3)")
+    h_, l_ = axes[0].get_legend_handles_labels()
+    fig.legend(h_[::-1], l_[::-1], loc="lower center", ncol=2, frameon=False)
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    for ext in ("png", "pdf"):
+        fig.savefig(out / f"fig_main_shap_magnitude.{ext}", bbox_inches="tight")
     plt.close(fig)
 
 
-def fig_regime(rep, out):
+def _regime_diff(rep, h, blk):
+    """Episode minus normal origins: group share difference in percentage points, per seed."""
+    ps = rep["per_horizon"][h]["blocks"][blk]["per_seed"]
+    d = np.array([[100 * (ps[s]["origin_regime"]["episode"]["share_group"][g]
+                          - ps[s]["origin_regime"]["normal"]["share_group"][g]) for g in GROUPS]
+                  for s in ps])
+    return d.mean(axis=0), d.min(axis=0), d.max(axis=0)
+
+
+def fig_main_regime(rep, out):
+    """Main-text candidate: how the composition changes at episode origins (PM2.5 at the origin
+    > 150 ug/m3) against normal origins. Filled = pseudo-test block; open = pseudo-validation
+    block (replication); whiskers = range over seeds."""
     hs = list(rep["per_horizon"])
-    fig, ax = plt.subplots(figsize=(6.3, 0.32 * 2 * len(hs) + 1.9))
-    rows, labels = [], []
-    for h in hs:
-        agg = rep["per_horizon"][h]["blocks"]["test"]["seed_aggregate"]["origin_regime"]
-        for r, lab in (("normal", "PM2.5(t) \u2264 150 \u00b5g/m\u00b3"), ("episode", "PM2.5(t) > 150 \u00b5g/m\u00b3")):
-            n = agg[r]["n"]["mean"] if isinstance(agg[r]["n"], dict) else agg[r]["n"]
-            rows.append(share(agg[r]))
-            labels.append(f"h = {h}, {lab} (n = {int(n):,})")
-    stacked(ax, rows, labels, "Group shares by origin regime, pseudo-test block")
-    legend_below(fig, ax)
-    fig.tight_layout(rect=(0, 0.16, 1, 1))
-    fig.savefig(out / "fig_shap_groups_by_regime.png", bbox_inches="tight")
-    fig.savefig(out / "fig_shap_groups_by_regime.pdf", bbox_inches="tight")
+    fig, axes = plt.subplots(1, len(hs), figsize=(7.0, 3.0), sharex=True, sharey=True)
+    axes = np.atleast_1d(axes)
+    y = np.arange(len(GROUPS))[::-1]
+    for ax, h in zip(axes, hs):
+        ax.axvline(0, color=MUTED, lw=0.8)
+        for blk, dy, mk, col, lab in (("test", 0.14, "s", BLUE, "pseudo-test block"),
+                                      ("validation", -0.14, "o", VERMILION, "pseudo-validation block")):
+            m, lo, hi = _regime_diff(rep, h, blk)
+            ax.errorbar(m, y + dy, xerr=[m - lo, hi - m], fmt=mk, ms=4.5, color=col,
+                        mfc=col if blk == "test" else "white", mec=col, elinewidth=0.8, capsize=2, label=lab)
+        ax.set_title(f"h = {h} h", loc="left", fontsize=8)
+        ax.set_yticks(y, [GROUP_SHORT[g] for g in GROUPS])
+        ax.xaxis.grid(True, color="#E5E5E5", lw=0.6)
+        ax.set_axisbelow(True)
+        _spines(ax)
+    axes[len(axes) // 2].set_xlabel("share at episode origins minus share at normal origins (percentage points)")
+    h_, l_ = axes[0].get_legend_handles_labels()
+    fig.legend(h_, l_, loc="lower center", ncol=2, frameon=False)
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    for ext in ("png", "pdf"):
+        fig.savefig(out / f"fig_main_shap_regime.{ext}", bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_supp_seasons(rep, out):
+    """Supplementary candidate: group shares (%) by horizon and season of the origin, one
+    heat map per block, single-hue sequential scale with printed values."""
+    from matplotlib.colors import LinearSegmentedColormap
+    cmap = LinearSegmentedColormap.from_list("seq", ["#F7FBFF", "#9ECAE1", "#2171B5", "#08306B"])
+    hs = list(rep["per_horizon"])
+    blocks = (("test", "(a) Pseudo-test block, final second stage"),
+              ("validation", "(b) Pseudo-validation block, selection second stage"))
+    fig, axes = plt.subplots(2, 1, figsize=(7.0, 6.4), gridspec_kw={"hspace": 0.55})
+    for ax, (blk, title) in zip(axes, blocks):
+        cols, M = [], []
+        for h in hs:
+            agg = rep["per_horizon"][h]["blocks"][blk]["seed_aggregate"]["season"]
+            for s in SEASONS:
+                st = agg[s]
+                n = st["n"]["mean"] if isinstance(st["n"], dict) else st["n"]
+                if n >= 1000:
+                    cols.append(f"h={h}\n{s}\n{int(n):,}")
+                    M.append([100 * st["share_group"][g]["mean"] for g in GROUPS])
+        M = np.array(M).T
+        im = ax.imshow(M, cmap=cmap, vmin=0, vmax=45, aspect="auto")
+        for i in range(M.shape[0]):
+            for j in range(M.shape[1]):
+                ax.text(j, i, f"{M[i, j]:.0f}", ha="center", va="center", fontsize=7,
+                        color="white" if M[i, j] > 25 else INK)
+        ax.set_yticks(range(len(GROUPS)), [GROUP_SHORT[g] for g in GROUPS])
+        ax.set_xticks(range(len(cols)), cols, fontsize=7)
+        ax.set_title(f"{title} (origins {span(rep, blk)})", loc="left", fontsize=8)
+        for k in range(1, len(hs)):
+            ax.axvline(sum(1 for c in cols if int(c.split("\n")[0][2:]) in [int(x) for x in hs[:k]]) - 0.5,
+                       color="white", lw=2)
+        ax.tick_params(length=0)
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+    cb = fig.colorbar(im, ax=axes, fraction=0.025, pad=0.02)
+    cb.set_label("share of mean |group attribution| (%)")
+    cb.outline.set_visible(False)
+    for ext in ("png", "pdf"):
+        fig.savefig(out / f"fig_supp_shap_seasons.{ext}", bbox_inches="tight")
     plt.close(fig)
 
 
 def fig_sites(rep, out):
     hs = list(rep["per_horizon"])
-    names = rep["site_names"]
     fig, axes = plt.subplots(1, len(hs), figsize=(2.4 * len(hs) + 0.6, 3.6), sharey=True)
     axes = np.atleast_1d(axes)
     for ax, h in zip(axes, hs):
@@ -139,8 +201,8 @@ def fig_sites(rep, out):
         app = np.array([site[s]["mean_abs_applied"]["mean"] for s in sites])
         w = np.array([site[s]["w"]["mean"] for s in sites])
         ax.hlines(y, app, raw, color="#BBBBBB", lw=1)
-        ax.plot(raw, y, "o", mfc="white", mec=COLOURS[0], ms=6, label="|c|, S2 output")
-        ax.plot(app, y, "s", color=COLOURS[3], ms=6, label="|w_s c|, applied")
+        ax.plot(raw, y, "o", mfc="white", mec=BLUE, ms=6, label="second-stage output before the gate")
+        ax.plot(app, y, "s", color=VERMILION, ms=6, label="applied correction")
         for yi, wi, xi in zip(y, w, raw):
             ax.text(xi + 0.04 * max(raw.max(), 1), yi, f"w = {wi:.2f}", fontsize=7, color=MUTED, va="center")
         ax.set_yticks(y, sites)
@@ -152,8 +214,8 @@ def fig_sites(rep, out):
     h_, l_ = axes[0].get_legend_handles_labels()
     fig.legend(h_, l_, loc="lower center", ncol=2, frameon=False)
     fig.tight_layout(rect=(0, 0.08, 1, 1))
-    fig.savefig(out / "fig_shap_applied_by_site.png", bbox_inches="tight")
-    fig.savefig(out / "fig_shap_applied_by_site.pdf", bbox_inches="tight")
+    for ext in ("png", "pdf"):
+        fig.savefig(out / f"fig_supp_shap_applied_by_site.{ext}", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -166,8 +228,9 @@ def main() -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     style()
-    fig_seasons(rep, out)
-    fig_regime(rep, out)
+    fig_main_magnitude(rep, out)
+    fig_main_regime(rep, out)
+    fig_supp_seasons(rep, out)
     fig_sites(rep, out)
     print(f"figures written to {out}")
     return 0
