@@ -505,3 +505,61 @@ decision.
 - The upwind input stays switched off (`features.upwind.enabled: false`); the feature set of
   every model is the D34 matrix (D20 plus F1); the target stays in ug/m3 (D35). Stage 2b
   items 2b-1 and 2b-2 are closed.
+
+### D39. Prediction intervals by split conformal prediction (2b-3; written before any interval is computed)
+- **Purpose.** Point forecasts only were a stated weakness; every model gets prediction
+  intervals at nominal coverage 80% and 95% (alpha = 0.20, 0.05) by one method fixed here,
+  not chosen from results.
+- **Development scope (Stage 2b).** Beijing pseudo split, D34 matrix (D20 + F1), ug/m3;
+  models persistence, linear regression, Ridge, XGBoost, LightGBM and AR-LRX (linear first
+  stage, scalar gate per site); the tree models over the five seeds of D37, from the cached
+  fits of D38 (no new fit). The same code is applied to every model in Stage 3.
+- **Calibration set.** The validation-block predictions of the fit on the training block
+  (the predictions that also chose hyper-parameters and gates); intervals are put around the
+  test-block predictions of the refit on training + validation. Two known effects are not
+  corrected but reported: tuning on the calibration block can make its residuals slightly
+  small (under-coverage), the refit on more data can make test errors smaller
+  (over-coverage). Exchangeability does not hold for hourly series; coverage is therefore
+  an empirical question, measured on the pseudo-test block.
+- **Method A (the plan's method): split conformal per site and horizon.** Score
+  s = |y - yhat| on the calibration rows of the site; q = the k-th smallest score with
+  k = ceil((n + 1)(1 - alpha)); interval [max(yhat - q, 0), yhat + q].
+- **Method B: Mondrian split conformal per site, horizon and origin regime.** As A, with
+  the calibration rows split by the PM2.5 at the origin (episode regime > 150 ug/m3, else
+  normal; regime of the origin, not of the target, D15; threshold provisional until the
+  pre-registration). A regime group with fewer than ceil(1/alpha) - 1 calibration rows
+  (19 for 95%, 4 for 80%) uses the site quantile of method A. Reason for fixing B now: the
+  errors grow with the concentration (D35), so one width per site cannot fit both clean
+  and episode hours, and warnings (2b-4) concern high-concentration hours.
+- **Measures on the pseudo-test block, for A and B:** empirical coverage, mean width and
+  mean interval score (Gneiting and Raftery, 2007, JASA 102:359-378:
+  (u - l) + (2/alpha)(l - y)1{y < l} + (2/alpha)(y - u)1{y > u}); overall and by site,
+  meteorological season of the origin, Beijing heating season of the origin and origin
+  regime. Coverage by the regime of the observed target is reported as well, marked as
+  conditioned on the outcome (descriptive only, Lerch et al., 2017). For the tree models:
+  the mean over the five seeds and the range.
+- **No decision is taken from these numbers.** The 2b-4 warning evaluation uses the method B
+  intervals; its own rules are written before any 2b-4 number.
+
+### D40. Results of 2b-3 on the pseudo split (descriptive; no decision taken)
+- File `reports/stage2b/conformal.json`; tables in `reports/stage2b/stage2b_report.md`.
+  Six models, tree models over five seeds (seed ranges small: coverage within about
+  +-0.01). No (site, regime) group needed the method-B fallback.
+- **Marginal coverage** of the 95% intervals (methods A and B, all models): 0.952-0.965 at
+  h = 1, 0.938-0.957 at h = 6, 0.897-0.940 at h = 24; of the 80% intervals at h = 24:
+  0.75-0.82. Coverage falls with the horizon. The calibration block (pseudo-validation,
+  January to July 2015) has 10.9% episode origins, the pseudo-test block (July to
+  December 2015) 14.3%: the blocks differ in season and in pollution level.
+- **Episode origins** (PM2.5 at the origin > 150 ug/m3): method A covers 0.80-0.83 at h = 1,
+  0.71-0.76 at h = 6 and 0.50-0.65 at h = 24 instead of 0.95, while it over-covers normal
+  origins (0.96-0.98). Method B covers 0.93-0.96 at h = 1, 0.92-0.93 at h = 6 and
+  0.72-0.87 at h = 24, with narrower intervals at normal origins. The interval score of
+  method B is lower than that of method A for every model, horizon and level. One width per
+  site fails in the hours that matter for warnings; conditioning on the origin regime
+  repairs most of it up to h = 6.
+- **Open items for the pre-registration (Stage 3), not adopted here:** the under-coverage at
+  h = 24 and the seasonal difference between calibration and test blocks. Candidates: a
+  calibration block from the same season (the seasonal origins provide one), or adaptive
+  conformal inference (Gibbs and Candes, 2021, NeurIPS) as a sensitivity analysis. To be
+  decided before any real test block is touched.
+- Interval methods remain as fixed in D39; 2b-4 uses method B.
