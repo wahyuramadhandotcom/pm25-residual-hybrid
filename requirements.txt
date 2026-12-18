@@ -16,3 +16,5 @@ prophet==1.1.6
 cmdstanpy==1.2.5   # prophet 1.1.6 does not load its bundled CmdStan with cmdstanpy >= 1.3
 # RAR extraction (Stage 1): Windows uses the built-in tar.exe or 7-Zip. On Linux/macOS
 # install libarchive and add: libarchive-c==5.1
+# Draft figures of Stage 2b item 2b-5 (D43); not used by any model.
+matplotlib==3.10.8

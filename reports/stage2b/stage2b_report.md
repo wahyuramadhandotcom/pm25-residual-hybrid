@@ -479,3 +479,111 @@ Onset origins (n = 36515, base rate 7.9%):
 | XGBoost | 0.0707 (0.0694-0.0722) | 0.034 (0.013-0.051) | 0.048 (0.034-0.065) | 0.674 (0.581-0.767) | 0.009 (0.007-0.012) | 0.039 (0.025-0.057) |
 | LightGBM | 0.0687 (0.0678-0.0699) | 0.061 (0.045-0.073) | 0.049 (0.037-0.062) | 0.564 (0.393-0.695) | 0.006 (0.003-0.008) | 0.044 (0.030-0.059) |
 | AR-LRX (linear, scalar gate) | 0.0674 (0.0670-0.0676) | 0.079 (0.076-0.084) | 0.000 (0.000-0.001) | - | 0.000 | 0.000 (0.000-0.001) |
+
+## Explanation of the second-stage correction by TreeSHAP (2b-5, D43)
+
+Model AR-LRX, linear first stage, plain, scalar gate per site; matrix D34 (D20 + F1); seeds [42, 1, 2, 3, 4]. Path-dependent TreeSHAP of the S2 output c (XGBoost pred_contribs). Shares are of mean |group attribution|, seed mean (min-max over seeds). The applied correction is w_s c. Descriptive; no decision is taken from these numbers (D43). Strata with fewer than 1,000 rows are marked with *.
+
+### h = 1, pseudo-test block, final S2
+
+Rows 43,045; mean |c| 3.6 (3.5-4.1) ug/m3; mean |w_s c| 2.8 (2.7-3.0) ug/m3; missingness indicators 0.3 (0.2-0.3)% of total mean |phi|.
+
+| Stratum | n | G1 | G2 | G3 | G4 | G5 | G6 | G7 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | 43,045 | 35.3 | 6.8 | 22.7 | 9.6 | 14.4 | 9.6 | 1.6 |
+| season: winter | 4,971 | 39.0 | 7.3 | 22.1 | 5.8 | 17.3 | 7.0 | 1.4 |
+| season: summer | 12,649 | 28.3 | 6.3 | 18.6 | 18.9 | 10.7 | 15.3 | 1.9 |
+| season: autumn | 25,425 | 36.6 | 6.8 | 24.4 | 7.6 | 14.7 | 8.4 | 1.6 |
+| heating: heating | 9,474 | 37.1 | 7.5 | 23.3 | 6.9 | 16.4 | 7.4 | 1.5 |
+| heating: non_heating | 33,571 | 34.4 | 6.4 | 22.4 | 11.0 | 13.4 | 10.7 | 1.7 |
+| origin_regime: episode | 6,183 | 36.0 | 6.8 | 26.7 | 5.1 | 17.4 | 6.7 | 1.3 |
+| origin_regime: normal | 36,862 | 34.8 | 6.7 | 20.2 | 12.4 | 12.6 | 11.4 | 1.8 |
+
+Seed stability: group ranking Kendall tau-b median 0.90, min 0.90 (seed-stable by D43: True); applied: min 0.90; columns: tau-b median 0.93, min 0.92. In the top 10 for all seeds: pm25_lag0, pm25_lag1, PM10_lag0, pm25_others_lag1, pm25_others_lag2, dewpt_dep, DEWP_lag0, target_doy_sin.
+
+### h = 1, pseudo-validation block, selection S2 (gates and hyper-parameters chosen here)
+
+Rows 43,278; mean |c| 4.3 (4.0-5.0) ug/m3; mean |w_s c| 3.3 (3.2-3.6) ug/m3; missingness indicators 0.3 (0.3-0.4)% of total mean |phi|.
+
+| Stratum | n | G1 | G2 | G3 | G4 | G5 | G6 | G7 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | 43,278 | 33.9 | 7.1 | 19.7 | 11.3 | 14.1 | 11.9 | 2.0 |
+| season: winter | 4,064 | 35.6 | 7.5 | 22.5 | 8.9 | 14.9 | 9.2 | 1.5 |
+| season: spring | 25,882 | 34.6 | 7.3 | 19.5 | 10.5 | 14.2 | 11.7 | 2.2 |
+| season: summer | 13,332 | 31.5 | 6.4 | 18.5 | 14.2 | 13.4 | 14.0 | 2.1 |
+| heating: heating | 8,332 | 37.2 | 7.4 | 21.4 | 9.6 | 14.1 | 8.9 | 1.6 |
+| heating: non_heating | 34,946 | 32.7 | 6.9 | 19.0 | 12.0 | 14.1 | 13.1 | 2.2 |
+| origin_regime: episode | 4,707 | 36.7 | 8.3 | 23.8 | 7.8 | 12.3 | 9.3 | 1.7 |
+| origin_regime: normal | 38,571 | 33.1 | 6.7 | 18.4 | 12.4 | 14.6 | 12.7 | 2.1 |
+
+Seed stability: group ranking Kendall tau-b median 1.00, min 0.90 (seed-stable by D43: True); applied: min 0.90; columns: tau-b median 0.93, min 0.92. In the top 10 for all seeds: pm25_lag0, pm25_lag1, pm25_others_lag1, pm25_others_lag2, PM10_lag0, dewpt_dep, DEWP_lag0, wind_v.
+
+### h = 6, pseudo-test block, final S2
+
+Rows 42,905; mean |c| 16.5 (13.9-18.3) ug/m3; mean |w_s c| 8.2 (7.6-9.3) ug/m3; missingness indicators 0.4 (0.4-0.5)% of total mean |phi|.
+
+| Stratum | n | G1 | G2 | G3 | G4 | G5 | G6 | G7 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | 42,905 | 18.7 | 11.0 | 9.9 | 13.4 | 15.9 | 27.7 | 3.3 |
+| season: winter | 4,907 | 22.4 | 15.9 | 7.5 | 11.9 | 13.8 | 25.3 | 3.3 |
+| season: summer | 12,638 | 15.8 | 9.3 | 11.9 | 15.1 | 15.3 | 29.4 | 3.3 |
+| season: autumn | 25,360 | 18.6 | 10.0 | 10.0 | 13.3 | 16.9 | 27.9 | 3.4 |
+| heating: heating | 9,401 | 21.2 | 13.2 | 7.8 | 13.8 | 14.0 | 26.8 | 3.3 |
+| heating: non_heating | 33,504 | 17.4 | 9.9 | 11.1 | 13.2 | 17.0 | 28.2 | 3.3 |
+| origin_regime: episode | 6,142 | 21.4 | 16.0 | 8.3 | 9.9 | 14.7 | 26.8 | 2.9 |
+| origin_regime: normal | 36,763 | 17.4 | 8.6 | 10.7 | 15.1 | 16.5 | 28.2 | 3.5 |
+
+Seed stability: group ranking Kendall tau-b median 0.90, min 0.81 (seed-stable by D43: True); applied: min 0.81; columns: tau-b median 0.94, min 0.91. In the top 10 for all seeds: pm25_lag0, pm25_others_lag1, pm25_others_lag2, pm25_lag1, target_doy_cos, target_doy_sin, dewpt_dep, pm25_roll24, O3_lag0.
+
+### h = 6, pseudo-validation block, selection S2 (gates and hyper-parameters chosen here)
+
+Rows 43,129; mean |c| 17.2 (14.3-19.1) ug/m3; mean |w_s c| 8.6 (8.1-9.7) ug/m3; missingness indicators 0.5 (0.5-0.5)% of total mean |phi|.
+
+| Stratum | n | G1 | G2 | G3 | G4 | G5 | G6 | G7 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | 43,129 | 17.7 | 9.7 | 10.3 | 12.0 | 17.4 | 29.5 | 3.4 |
+| season: winter | 4,064 | 23.4 | 11.0 | 8.3 | 11.1 | 16.9 | 26.2 | 3.2 |
+| season: spring | 25,819 | 18.2 | 9.0 | 9.9 | 12.4 | 19.5 | 27.5 | 3.7 |
+| season: summer | 13,246 | 14.8 | 10.6 | 11.8 | 11.7 | 14.0 | 34.2 | 2.9 |
+| heating: heating | 8,328 | 22.5 | 10.1 | 7.8 | 11.2 | 19.5 | 25.4 | 3.4 |
+| heating: non_heating | 34,801 | 16.5 | 9.6 | 10.9 | 12.2 | 16.8 | 30.5 | 3.4 |
+| origin_regime: episode | 4,697 | 26.3 | 14.2 | 7.4 | 9.4 | 14.8 | 25.1 | 2.9 |
+| origin_regime: normal | 38,432 | 15.7 | 8.7 | 11.0 | 12.6 | 18.0 | 30.5 | 3.5 |
+
+Seed stability: group ranking Kendall tau-b median 0.90, min 0.71 (seed-stable by D43: False); applied: min 0.71; columns: tau-b median 0.94, min 0.90. In the top 10 for all seeds: pm25_lag0, pm25_others_lag1, pm25_others_lag2, target_doy_cos, pm25_lag1, dewpt_dep, target_doy_sin, CO_lag0.
+
+### h = 24, pseudo-test block, final S2
+
+Rows 42,602; mean |c| 29.8 (27.1-33.1) ug/m3; mean |w_s c| 5.5 (5.4-5.8) ug/m3; missingness indicators 0.7 (0.7-0.7)% of total mean |phi|.
+
+| Stratum | n | G1 | G2 | G3 | G4 | G5 | G6 | G7 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | 42,602 | 15.6 | 11.3 | 8.6 | 12.0 | 11.0 | 38.6 | 3.0 |
+| season: winter | 4,689 | 19.7 | 13.9 | 8.3 | 8.3 | 7.2 | 39.7 | 2.8 |
+| season: summer | 12,603 | 12.7 | 11.2 | 12.2 | 13.5 | 12.1 | 35.5 | 2.7 |
+| season: autumn | 25,310 | 15.5 | 10.6 | 7.4 | 12.4 | 11.7 | 39.3 | 3.1 |
+| heating: heating | 9,167 | 18.5 | 13.3 | 8.2 | 9.8 | 7.9 | 39.4 | 2.9 |
+| heating: non_heating | 33,435 | 14.3 | 10.3 | 8.7 | 13.0 | 12.5 | 38.2 | 3.0 |
+| origin_regime: episode | 6,087 | 17.2 | 17.1 | 7.3 | 9.2 | 7.3 | 39.5 | 2.4 |
+| origin_regime: normal | 36,515 | 15.1 | 9.2 | 9.0 | 12.9 | 12.4 | 38.3 | 3.2 |
+
+Seed stability: group ranking Kendall tau-b median 0.90, min 0.81 (seed-stable by D43: True); applied: min 0.81; columns: tau-b median 0.93, min 0.89. In the top 10 for all seeds: target_doy_cos, target_doy_sin, pm25_others_lag1, target_dow, pm25_lag0, pm25_roll24, DEWP_lag0, PRES_lag0, pm25_lag48.
+
+### h = 24, pseudo-validation block, selection S2 (gates and hyper-parameters chosen here)
+
+Rows 42,790; mean |c| 30.6 (28.0-32.8) ug/m3; mean |w_s c| 5.7 (5.6-6.0) ug/m3; missingness indicators 0.7 (0.6-0.7)% of total mean |phi|.
+
+| Stratum | n | G1 | G2 | G3 | G4 | G5 | G6 | G7 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | 42,790 | 12.9 | 7.9 | 8.1 | 14.0 | 14.1 | 40.6 | 2.4 |
+| season: winter | 4,070 | 13.2 | 6.3 | 5.4 | 13.9 | 11.5 | 47.9 | 1.7 |
+| season: spring | 25,734 | 12.2 | 7.8 | 7.9 | 14.9 | 15.9 | 38.8 | 2.6 |
+| season: summer | 12,986 | 14.1 | 8.9 | 10.0 | 12.5 | 11.9 | 40.4 | 2.2 |
+| heating: heating | 8,335 | 14.4 | 6.3 | 6.0 | 13.8 | 13.5 | 43.9 | 2.1 |
+| heating: non_heating | 34,455 | 12.4 | 8.4 | 8.8 | 14.1 | 14.2 | 39.5 | 2.5 |
+| origin_regime: episode | 4,671 | 13.8 | 8.9 | 7.6 | 13.0 | 12.6 | 41.7 | 2.3 |
+| origin_regime: normal | 38,119 | 12.8 | 7.7 | 8.2 | 14.2 | 14.3 | 40.4 | 2.4 |
+
+Seed stability: group ranking Kendall tau-b median 0.90, min 0.81 (seed-stable by D43: True); applied: min 0.81; columns: tau-b median 0.94, min 0.90. In the top 10 for all seeds: target_doy_cos, target_doy_sin, DEWP_lag0, pm25_others_lag1, target_dow, pres_tend24, pm25_lag0, pm25_roll24.
+
+Group codes: G1 own PM2.5 history; G2 other sites; G3 co-pollutants; G4 meteorology (D20); G5 physical set F1; G6 calendar; G7 site identity.

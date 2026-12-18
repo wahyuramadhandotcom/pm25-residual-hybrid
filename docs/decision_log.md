@@ -630,3 +630,211 @@ decision.
   (Richardson, 2000, QJRMS 126:649-667); (2) a stratum-specific climatology as BSS reference;
   (3) the calibration-season issue of D40. To be decided before any real test block is
   touched.
+
+### D43. Explanation of the second-stage correction by TreeSHAP (2b-5; written before any SHAP value is computed)
+- **Purpose.** Describe which inputs drive the residual correction of AR-LRX, by horizon,
+  season and origin regime, so that the manuscript can state in physical terms when the
+  correction moves the forecast and through which inputs (results section (d) of the
+  framing plan). Descriptive only: no hypothesis, model, gate, pre-registration item or
+  feature is chosen from these numbers. In particular the D34 matrix is not changed on the
+  basis of SHAP values; that would be a selection on the pseudo split after seeing results.
+- **Model explained.** AR-LRX with linear first stage, plain (not augmented), scalar gate per
+  site (the primary variant of D16 and the variant of D33 to D42); Beijing pseudo split,
+  12 sites, h = 1, 6, 24; D34 matrix; ug/m3. The second stage S2 is the XGBoost regression of
+  the cross-fitted first-stage residual y - S1 on the D34 matrix (the key columns enter under
+  their aliases Store, DayOfWeek, Promo, D21; S1 is not an input of the plain variant). The
+  forecast for a row of site s is max(S1(x) + w_s c(x), 0), with c the S2 output.
+- **Two quantities, both reported.**
+  1. phi_j(x): TreeSHAP value of input j for the S2 output c(x). Primary for attribution:
+     it describes what the second stage learned and does not depend on the gate.
+  2. w_s phi_j(x): attribution of the applied correction w_s c(x). Because w_s is a constant
+     per site and Shapley values are linear in the game, this is the exact Shapley value of
+     the applied correction; no second computation is needed. Reported in ug/m3 to show where
+     the correction actually moves the forecast; it is zero where the gate closes (w_s = 0).
+     Within one site both give the same shares; pooled over sites they differ by the gate
+     weights.
+  S1 (a linear model) and the clip at zero are not attributed in 2b-5.
+- **Fitted S2 per block.** Two blocks, never pooled, because each comes from a different fit:
+  - pseudo-test block (primary): the final S2, refitted on training + validation with the
+    selected hyper-parameters; its output enters the pseudo-test predictions used in D38 to
+    D42;
+  - pseudo-validation block (secondary, for season coverage): the pseudo-test block covers
+    July to 18 December 2015 only, so spring and most of winter appear only in the
+    pseudo-validation block (January to July 2015, D40). The model is the S2 with the selected
+    hyper-parameters fitted on the training block, whose output gave the validation
+    corrections from which the gate weights were chosen. Hyper-parameters and gates were
+    selected on this block; this is stated next to every validation number.
+- **Obtaining the fitted S2.** The published code is not changed and does not return the
+  fitted S2. For each seed and horizon, AR-LRX is traced as in D38 (`trace_arlrx` and
+  `site_gates`, seed set through protocol.SEED, gate-bootstrap seed fixed as in D37). The S2
+  with the selected hyper-parameters (g_best) is then refitted by `protocol.make_xgb` on the
+  same rows and targets as in the trace: the cross-fitted residuals of the training block
+  (validation model) and of training + validation (final model). Checks, asserted (the run
+  stops otherwise):
+  1. the refitted models reproduce the traced corrections exactly (maximum absolute
+     difference 0.0): corrections_val[g_best] on the validation block, correction_test on
+     the test block;
+  2. the gated predictions rebuilt from the trace with the arithmetic of `run_arlrx_l1` are
+     identical to those of `run_arlrx_l1` for one seed and horizon (the full function is run
+     once per platform for this check);
+  3. where a cached 2b-3/2b-4 prediction of the same platform and seed exists
+     (reports/stage2b/cache), the rebuilt gated predictions equal it. Windows and Linux are
+     different seed realizations (D37), so no comparison is made across platforms.
+- **Method.** Exact path-dependent TreeSHAP (Lundberg et al., 2020, Nature Machine
+  Intelligence 2:56-67), computed by XGBoost itself with
+  Booster.predict(DMatrix, pred_contribs=True, approx_contribs=False) under the pinned
+  xgboost 3.2.0; no new library. In path-dependent TreeSHAP the conditional expectations
+  are taken over the distribution stored in the tree covers, that is, the rows on which the
+  S2 was fitted; the bias term phi_0 is the expected S2 output under that distribution.
+  Interventional TreeSHAP with a background sample (shap package) is not used; with
+  correlated inputs the two can attribute differently, and this is stated as a limitation.
+  Additivity, asserted on every row: |phi_0 + sum_j phi_j(x) - c(x)| <= 0.01 ug/m3; the
+  largest difference is reported.
+- **Input groups (fixed now; assigned by column name; every column in exactly one group,
+  asserted for the bj12 and the UCI 394 designs):**
+  - G1 own PM2.5 history: pm25_lag0, 1, 2, 3, 6, 12, 24, 48, 72; pm25_roll6, pm25_roll24;
+  - G2 other sites of the city: pm25_others_lag1, pm25_others_lag2;
+  - G3 co-pollutants at t: PM10, SO2, NO2, CO, O3 (UCI 501 only);
+  - G4 meteorology at t (D20): TEMP, PRES, DEWP, RAIN, WSPM, wind_sin, wind_cos (UCI 394:
+    DEWP, HUMI, PRES, TEMP, Iws, precipitation, Iprec, wind_sin, wind_cos, wind_calm);
+  - G5 physical set F1 (D34): pres_tend24, dewpt_dep, wind_u, wind_v, rain_sum6, rain_sum24;
+  - G6 calendar: origin_hour, target hour (alias DayOfWeek), target month (alias Promo),
+    target_dow, target_hour_sin, target_hour_cos, target_doy_sin, target_doy_cos,
+    target_heating;
+  - G7 site identity: site code (alias Store), site_d1 to site_d11.
+  A missingness indicator c_isna belongs to the group of c; the share of all indicators
+  together is reported in one line. The group attribution is phi_G(x) = sum over j in G of
+  phi_j(x). This is exact for the additive decomposition of c(x) but is not the Shapley value
+  of G treated as one player; stated with the results.
+- **Summaries, for each block, horizon and seed.**
+  - Importance: I_j = mean over rows of |phi_j|; I_G = mean of |phi_G|; group share
+    I_G / sum over groups of I_G. For c and for the applied correction w_s c.
+  - Direction: mean of phi_G (signed); mean of c and of w_s c.
+  - Size of the applied correction: mean |w_s c(x)| in ug/m3.
+  - Strata, all by information at the origin (D15): meteorological season of the origin
+    (as D39); Beijing heating season of the origin; origin regime (PM2.5 at the origin,
+    pm25_lag0, > 150 ug/m3 against <= 150, as D39); site (applied correction only, to show
+    the effect of the gate). Every stratum is reported with its row count; strata with fewer
+    than 1,000 rows are flagged and not described in the text.
+  - Seeds: the five seeds of D37 {42, 1, 2, 3, 4}. I_j, I_G and shares are averaged over the
+    seeds and their range (minimum to maximum) is reported. No SHAP is computed for a
+    seed-averaged prediction.
+- **Stability across seeds (required).** For each block and horizon, over the 10 seed pairs:
+  Kendall tau-b and Spearman rho between the rankings of all columns by I_j and between the
+  rankings of the 7 groups by I_G (median and minimum over pairs); the number of columns in
+  the top 10 of all five seeds. **Wording rule for the manuscript (fixed now):** a group
+  ordering is called seed-stable only if Kendall tau-b of the group ranking is >= 0.8 for
+  every seed pair (with 7 groups: at most two discordant pairs of 21); otherwise it is
+  reported as seed-dependent. A single column is named as a driver of the correction only if
+  it is in the top 10 by I_j for all five seeds.
+- **Interpretation (fixed now).** SHAP values describe the fitted S2, not the atmosphere:
+  they are associations, not causes. Correlated inputs (own lags with one another and with
+  PM10 and CO; TEMP, DEWP and dewpt_dep; wind_sin and wind_cos with wind_u and wind_v) share
+  attribution in a way that depends on the trees; grouping reduces this but does not remove
+  it. A large attribution to an input means that the residual of the linear first stage
+  depends on that input (a nonlinearity, an interaction or a dependence on the pollution
+  level), not that the input matters most for PM2.5 itself. Physical readings are written as
+  consistent with the attributions and with cited meteorological literature, never as shown
+  by them.
+- **Figures.** Drafts only, as separate files under reports/stage2b/figures/; none enters a
+  manuscript before the first author approves it. (1) Group shares by horizon and season
+  (pseudo-test and pseudo-validation panels); (2) group shares by origin regime; (3) size of
+  the applied correction by site and horizon, with the gate weights. Okabe-Ito colours with
+  hatching, legible in greyscale (print colour is charged by J&AWMA); serif font of at least
+  9 pt; every value read from the result file.
+- **Output and code.** reports/stage2b/shap.json (summaries, checks, seeds, environment,
+  run times); per-row SHAP arrays are kept in the cache and not committed. Code:
+  src/pm25l1/explain.py and tools/stage2b_shap.py; tests in tests/test_explain.py (group map
+  complete and disjoint for both designs, additivity on a small synthetic XGBoost model,
+  w_s phi linearity, key-alias mapping).
+- **Platform.** The code is checked on the cloud test machine; the official record is the
+  Windows run (Python 3.10.11). Both records are kept (D37); statements in the manuscript use
+  the record of the platform on which Stage 3 runs.
+- **Stage 3.** The final SHAP analysis on the real test blocks (the four seasonal origins give
+  each season its own test block) uses these definitions unless a reason recorded in the
+  pre-registration changes them.
+
+### D44. Results of 2b-5 on the pseudo split (descriptive; no decision taken)
+- **Record.** Windows, Python 3.10.11, xgboost 3.2.0, numpy 2.2.6; five seeds, three
+  horizons, both blocks; run time 14,156 s (3.9 h). File `reports/stage2b/shap.json`; tables
+  in `reports/stage2b/stage2b_report.md`; draft figures in `reports/stage2b/figures/`. A
+  cloud smoke run (3 sites, h = 6, seeds 42 and 1) checked the code only
+  (`reports/stage2b/smoke/shap_smoke_cloud.json`); its numbers are not used.
+- **Checks of D43, all passed in all 15 fits.** (1) Refitted S2 equal to the traced
+  corrections (maximum absolute difference 0.0 on both blocks); (2) rebuilt gated
+  predictions identical to `run_arlrx_l1` (h = 1, seed 42); (3) identical to the 2b-3/2b-4
+  cache of this platform for seed 42 at h = 1, 6 and 24 (no cache of seeds 1 to 4 on
+  Windows); additivity error at most 0.00057 ug/m3.
+- **Corrections to D43, found in the run, not affecting any number:**
+  - the pseudo-validation block begins at origin 2015-02-14 20:00, not in January (the
+    period quoted from D40 was wrong); its origins run to 2015-07-18 and the pseudo-test
+    origins from 2015-07-18 to 2015-12-18. Winter in the pseudo-validation block is therefore
+    14 to 28 February only (about 4,060 rows per horizon). The figure titles now read the
+    dates from the result file;
+  - the figures use six Okabe-Ito colours and the wine of Tol's muted set for the seventh
+    group, because Okabe-Ito black fails the chroma and lightness checks of the colour
+    validator for filled bars (D43 named Okabe-Ito only).
+- **Selected hyper-parameters differ by seed.** The S2 grid point chosen on the validation
+  block (g_best) changes with the seed in every horizon (for example h = 1: depth 6 for four
+  seeds, depth 9 for seed 4; h = 24: 300 or 900 trees). The seed spread reported below
+  therefore includes model selection, not only the random row and column samples (D37).
+- **Size of the correction (pseudo-test, seed mean).** Mean |c| 3.6, 16.5 and 29.8 ug/m3 at
+  h = 1, 6, 24; mean |w_s c| 2.8, 8.2 and 5.5 ug/m3. The site gates are 0.48 to 0.98 at
+  h = 1, 0.44 to 0.56 at h = 6 and 0.10 to 0.22 at h = 24: at one day ahead the second stage
+  produces its largest corrections and the gate keeps about one fifth of them.
+- **Seed stability (D43 wording rule).** Group ranking: minimum Kendall tau-b over the 10
+  seed pairs 0.90 (h = 1), 0.81 (h = 6) and 0.81 (h = 24) on the pseudo-test block; 0.90,
+  0.71 and 0.81 on the pseudo-validation block. The group ordering is seed-stable except at
+  h = 6 on the pseudo-validation block, which is reported as seed-dependent. Column
+  rankings: minimum tau-b 0.89 to 0.92. Missingness indicators carry 0.3% to 0.7% of the
+  total attribution.
+- **Columns in the top 10 for all five seeds (drivers by the D43 rule).**
+  - h = 1, both blocks: pm25_lag0, pm25_lag1, PM10_lag0, pm25_others_lag1,
+    pm25_others_lag2, dewpt_dep, DEWP_lag0 (plus target_doy_sin on the pseudo-test block and
+    wind_v on the pseudo-validation block);
+  - h = 6, both blocks: pm25_lag0, pm25_lag1, pm25_others_lag1, pm25_others_lag2,
+    target_doy_cos, target_doy_sin, dewpt_dep (plus pm25_roll24 and O3_lag0 on the
+    pseudo-test block, CO_lag0 on the pseudo-validation block);
+  - h = 24, both blocks: target_doy_cos, target_doy_sin, pm25_others_lag1, target_dow,
+    pm25_lag0, pm25_roll24, DEWP_lag0 (plus PRES_lag0 and pm25_lag48 on the pseudo-test
+    block, pres_tend24 on the pseudo-validation block).
+- **Group shares (pseudo-test, seed mean; G1 own PM2.5, G2 other sites, G3 co-pollutants,
+  G4 meteorology D20, G5 F1, G6 calendar, G7 site).** h = 1: 35.3, 6.8, 22.7, 9.6, 14.4, 9.6,
+  1.6%; h = 6: 18.7, 11.0, 9.9, 13.4, 15.9, 27.7, 3.3%; h = 24: 15.6, 11.3, 8.6, 12.0,
+  11.0, 38.6, 3.0%. The pseudo-validation block has the same largest group at each horizon
+  (own PM2.5 at h = 1, calendar at h = 6 and 24).
+- **Patterns that appear in both blocks with non-overlapping seed ranges:**
+  - h = 1, episode origins: the co-pollutant share rises (pseudo-test 26.7% [22.6-29.8]
+    against 20.2% [19.1-20.7] at normal origins; pseudo-validation 23.8% [21.1-26.0] against
+    18.4% [16.7-19.5]); PM10 is the co-pollutant that enters the top 10;
+  - h = 6, episode origins: the other-site share is about twice as large (pseudo-test 16.0%
+    [14.5-17.0] against 8.6% [7.5-9.1]; pseudo-validation 14.2% [13.1-15.5] against 8.7%
+    [8.1-9.1]);
+  - h = 24: the two day-of-year terms alone carry about 21% of the total attribution in both
+    blocks (pseudo-test 12.1% + 8.6%, pseudo-validation 12.8% + 8.7%).
+- **Patterns not repeated across blocks, not to be described as findings:** the other-site
+  share at h = 24 in episodes (pseudo-test 17.1% against 9.2%; pseudo-validation 8.9% against
+  7.7%); the sign of the mean correction at episode origins (h = 24: -23.5 ug/m3 on the
+  pseudo-test block, +9.4 on the pseudo-validation block; h = 6: -4.0 and -11.9); season
+  differences that rest on the short winter of the pseudo-validation block.
+- **Reading, within the D43 interpretation rule (associations of the fitted S2, written as
+  consistent with, not shown by):**
+  - the residual of the linear first stage at h = 1 depends mainly on the current PM2.5 level
+    and on PM10, more so in episodes: a level-dependent persistence that a linear model
+    cannot follow, and possibly the fine fraction of particulate matter;
+  - at h = 6 in episodes the correction leans more on the other sites of the city, a pattern
+    consistent with regional accumulation and transport; to be checked against literature
+    before it is written;
+  - at h = 24 the large S2 output rests mostly on the position in the year, while the gate
+    keeps about 20% of it. With about two years of training data, day-of-year terms can
+    describe when past pollution periods occurred rather than a seasonal cycle that repeats;
+    the small gate weights are consistent with a correction that carries over poorly to new
+    data. This is not tested here.
+- **Open item for the pre-registration (Stage 3), not adopted here.** A sensitivity analysis
+  in which the day-of-year terms are removed from the common matrix of every tabular model
+  and AR-LRX (D20 stays the primary matrix). Reason: the h = 24 attribution above. The
+  seasonal origins train on expanding windows with more years, which may reduce the issue;
+  whether to pre-register the analysis is decided there, before any real test block is
+  touched. No change is made to D34 on the basis of 2b-5 (D43).
+- **Figures.** Drafts only; not placed in any manuscript before the first author approves
+  them (D43).
