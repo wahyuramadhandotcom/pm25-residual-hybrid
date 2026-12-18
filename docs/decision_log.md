@@ -563,3 +563,70 @@ decision.
   conformal inference (Gibbs and Candes, 2021, NeurIPS) as a sensitivity analysis. To be
   decided before any real test block is touched.
 - Interval methods remain as fixed in D39; 2b-4 uses method B.
+
+### D41. Warning evaluation (2b-4; written before any 2b-4 number is computed)
+- **Events.** E_c = {PM2.5 at the target hour > c} for c = 75 ug/m3 (the Grade II 24-hour
+  limit of GB 3095-2012, used here on hourly values as an alert level, not as a regulatory
+  exceedance) and c = 150 ug/m3 (the episode threshold, D15). Both thresholds are fixed
+  here.
+- **Probability forecast.** From the split conformal predictive distribution of method B
+  (D39): the same groups (site x origin regime) and calibration rows (pseudo-validation),
+  but with signed residuals r_i = y_i - yhat_i. For a test row with point forecast yhat,
+  P(E_c) = 1 - (#{i: r_i < c - yhat} + 1/2) / (n + 1) (split conformal predictive system
+  with the midpoint randomisation fixed at 1/2; Vovk et al., 2017, PMLR 60:82-102; Vovk et
+  al., 2020, Neurocomputing 397:292-308; to be checked before citing). The method-B
+  fallback rule of D39 (too few rows: use the site group) applies with ceil(1/0.05) - 1 = 19
+  rows.
+- **Warning rule (categorical).** A warning is issued when P(E_c) >= 0.5. Secondary,
+  reported next to it: a warning when the point forecast exceeds c. Nothing else is tried.
+- **Measures on the pseudo-test block.** Probability: Brier score, Brier skill score
+  against the climatological frequency of E_c in the calibration rows of the same site,
+  and the Murphy decomposition (reliability, resolution, uncertainty) over ten equal-width
+  probability bins. Categorical: probability of detection POD = hits / (hits + misses),
+  false alarm ratio FAR = false alarms / (hits + false alarms), probability of false
+  detection POFD = false alarms / (false alarms + correct negatives), critical success
+  index CSI = hits / (hits + misses + false alarms) and Peirce skill score PSS = POD - POFD.
+  Base rate of E_c reported with every table.
+- **Strata, all by information at the origin (D15):** all origins; origins with PM2.5 at
+  the origin <= c (an event there is an onset) and origins with PM2.5 at the origin > c (an
+  event there is a continuation); by meteorological season of the origin. The onset
+  stratum is where a forecast adds to what the current value already says; persistence
+  cannot issue an onset warning from its point forecast.
+- **Models and seeds.** As D39: persistence, linear regression, Ridge, XGBoost, LightGBM,
+  AR-LRX (linear first stage, scalar gate per site); tree models over the five seeds of
+  D37 (mean and range). No refit.
+- **No decision is taken from these numbers.** Which measure is primary for the manuscript,
+  and any test of differences between models, is fixed in the pre-registration (Stage 3).
+
+### D42. Results of 2b-4 on the pseudo split (descriptive; no decision taken)
+- File `reports/stage2b/warning.json`; tables in `reports/stage2b/stage2b_report.md`. Six
+  models, tree models over five seeds (seed ranges small). Base rate of PM2.5 > 150 ug/m3:
+  10.4-10.9% in the calibration rows, 14.4-14.5% in the pseudo-test block (season shift,
+  as in D40); of PM2.5 > 75: 35% and 34%.
+- **Brier skill (all origins).** c = 75: BSS 0.84-0.86 at h = 1, 0.48-0.54 at h = 6,
+  0.04-0.15 at h = 24. c = 150: 0.88-0.89, 0.56-0.61, 0.10-0.19. At h = 24 and c = 150 the
+  conformal probabilities around persistence have the lowest Brier score (0.101 against
+  0.104-0.112).
+- **Onsets** (PM2.5 at the origin <= c), POD of the P >= 0.5 warning. c = 75: persistence
+  0.15, 0.12, 0.11 at h = 1, 6, 24; the other models 0.29-0.39, 0.31-0.36, 0.14-0.24.
+  c = 150: persistence 0.13, 0.07, 0.07; the other models 0.18-0.21, 0.09-0.14,
+  0.00-0.05. The models add to the current value for onsets up to h = 6; onsets of heavy
+  pollution one day ahead are almost never warned.
+- **Fixed warning rule at h = 24.** For c = 150, linear regression, Ridge and AR-LRX reach
+  P >= 0.5 in about 0.15% of the rows (POD 0.005): their point forecasts shrink towards the
+  mean (linear regression: 90th percentile 120 ug/m3 against 193 observed) and the
+  predictive distribution is wide. A warning rule at P >= 0.5 does not suit events with a
+  base rate of 4-15%; the probabilities themselves remain skilful (BSS 0.17).
+- **Reliability.** At h = 24 the tree models are poorly calibrated in continuation hours
+  (reliability term 0.13-0.15 for c = 150, against 0.08 for linear regression and Ridge
+  and 0.09 for AR-LRX).
+- **Caution on the strata.** D41 fixed the BSS reference as the unconditional site
+  climatology. Within the onset stratum this reference lies far above the stratum base
+  rate, so the onset BSS overstates skill; within strata the models are compared by the
+  Brier score.
+- **Open items for the pre-registration (Stage 3), not adopted here:** (1) a decision-
+  relevant verification for rare events in place of, or next to, the fixed P >= 0.5 rule:
+  the area under the ROC curve and the relative economic value over cost/loss ratios
+  (Richardson, 2000, QJRMS 126:649-667); (2) a stratum-specific climatology as BSS reference;
+  (3) the calibration-season issue of D40. To be decided before any real test block is
+  touched.
