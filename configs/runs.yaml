@@ -1,0 +1,57 @@
+# Stage 3: runner plans, extra splits and the pre-registration guard (D46, D47).
+# The plans of the confirmatory runs are added and frozen in the pre-registration.
+
+# Splits defined here in addition to main, o1..o4 and pseudo (pm25l1.design).
+splits:
+  tpilot:                       # timing split (D47): inside the training block of every real split
+    bj12:
+      train: ["2013-03-01 00:00", "2015-05-31 23:00"]
+      validation: ["2015-06-01 00:00", "2015-08-31 23:00"]
+      test: ["2015-09-01 00:00", "2015-11-30 23:00"]
+
+# Guard (D46): real splits and every UCI 394 design need this tag on an ancestor of HEAD
+# and no uncommitted change to tracked files.
+guard:
+  prereg_tag: stage3-prereg
+  real_splits: [main, o1, o2, o3, o4]
+  guarded_datasets: [five]
+
+# Seeds (D37 trees and AR-LRX second stage; D24 neural).
+seeds:
+  trees: [42, 1, 2, 3, 4]
+  neural: [42, 123, 777]
+
+plans:
+  # D47 part core: every model once (seed 42); neural capped at 3 epochs (time per epoch).
+  pilot_core:
+    dataset: bj12
+    split: tpilot
+    horizons: [1, 6, 24]
+    jobs:
+      - {model: persistence}
+      - {model: seasonal_naive_24}
+      - {model: linear_regression}
+      - {model: ridge}
+      - {model: elastic_net}
+      - {model: xgboost, seeds: [42]}
+      - {model: lightgbm, seeds: [42]}
+      - {model: arima}
+      - {model: prophet}
+      - {model: arlrx, stage1: linear, augmented: false, seeds: [42]}
+      - {model: arlrx, stage1: structural, augmented: false, seeds: [42], horizons: [6]}
+      - {model: arlrx, stage1: struct_linear, augmented: false, seeds: [42], horizons: [6]}
+      - {model: arlrx, stage1: linear, augmented: true, seeds: [42], horizons: [6]}
+      - {model: arlrx, stage1: structural, augmented: true, seeds: [42], horizons: [6]}
+      - {model: arlrx, stage1: struct_linear, augmented: true, seeds: [42], horizons: [6]}
+      - {model: lstm, seeds: [42], horizons: [6], max_epochs: 3}
+      - {model: cnn_lstm, seeds: [42], horizons: [6], max_epochs: 3}
+  # D47 part neural: published early stopping and refit; then Kang from the stored members.
+  pilot_neural:
+    dataset: bj12
+    split: tpilot
+    horizons: [6]
+    jobs:
+      - {model: xgboost, seeds: [42]}
+      - {model: lstm, seeds: [42]}
+      - {model: cnn_lstm, seeds: [42]}
+      - {model: kang, seeds: [42], members: [xgboost, lstm]}

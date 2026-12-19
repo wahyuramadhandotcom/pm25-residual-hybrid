@@ -870,3 +870,119 @@ decision.
 - **Caption content fixed now:** block or origin, number of seeds and that whiskers are the
   seed range, that attributions describe the fitted correction model and are associations
   (D43), and that group attribution is the sum of the member attributions.
+
+## Stage 3: runner, prediction store, timing pilot and pre-registration (from 18 December 2026)
+
+Stage 3 builds the machinery of the confirmatory runs and fixes their budget. No accuracy of
+any model is computed in Stage 3: the runner stores predictions and never scores them, and
+the timing pilot reads run times, row counts and file sizes only.
+
+### D46. Runner, prediction store and guard (written before the runner is run)
+- **Jobs.** A job is one (dataset, cities, split, horizon, model, variant, seed) with any
+  option override (for example a capped number of epochs in the timing pilot). Its id is
+  built from these fields and is the key of the store. Jobs are listed in named plans in
+  `configs/runs.yaml`; the plans of the confirmatory runs are fixed in the pre-registration.
+  One AR-LRX job is one first stage (linear, structural, struct_linear), plain or augmented,
+  and stores all four gates of D16 together with the first stage and the second-stage output
+  before the gate, so that later analyses (conditions, conformal, SHAP inputs) need no refit.
+  One Kang job reads its two members from the store (D27); it fails if they are absent.
+- **Store.** `results/<run>/`: one rows file per (dataset, cities, split, horizon) with the
+  scored validation and test rows of D18 (site, site code, origin, target hour, block,
+  observed target, own PM2.5 at the origin after the forward fill), and one predictions file
+  per job (parquet), aligned row by row with its rows file. The rows file carries a content
+  digest (SHA-256 of the key and target arrays, independent of the file format, as the panel
+  digests of D1); every predictions file records the digest of the rows it belongs to, and a
+  mismatch stops the run. Training-block predictions are not stored.
+- **Manifest.** `results/<run>/manifest.jsonl`, append-only, one line per finished job: job
+  fields, file path, SHA-256 and size of the predictions file, rows digest, numbers of
+  validation and test rows, selected parameters (grid point, gate weights per site, epochs),
+  wall and CPU time, environment (Python, platform, library versions, CPU count), git commit
+  and SHA-256 of `configs/data.yaml`, `configs/models.yaml` and `configs/runs.yaml`.
+- **Resume.** Files are written to a temporary name and renamed when complete; the manifest
+  line is written after the rename and flushed to disk. On restart a job is skipped when its
+  manifest line exists and the file's SHA-256 matches; a job whose file exists without a
+  manifest line is run again; a manifest line whose file is missing or changed stops the
+  run (integrity error) instead of being repaired silently. `verify` re-hashes every file
+  and checks every rows digest; it is run before any analysis and before the archive.
+- **No scoring in the runner.** The runner and its command-line tool compute and print no
+  error measure. Scoring is a separate step of Stages 4 to 6 that reads the store. Quantities
+  that the published code computes internally for its own selection (validation RMSE of the
+  grid, the validation curve of the neural models) are not stored. The per-site gate
+  diagnostics returned by `series_gate.decide_one` (validation R2res, bootstrap share,
+  validation gain), needed for H2 and H3, are kept in a sidecar file of the AR-LRX job,
+  hashed in the manifest and never printed.
+- **Guard (written into the code, no override).** The runner refuses the real splits
+  (main, o1 to o4) and every UCI 394 design (D14) unless the pre-registration tag
+  `stage3-prereg` exists, is an ancestor of the checked-out commit, and the tracked files
+  have no uncommitted change. The commit and whether it equals the tag are written to the
+  manifest. Before the tag, only the pseudo split (D19) and the timing split (D47) of the
+  Beijing panel can be run.
+- **Seeds.** Tree models and the AR-LRX second stage take the seed through `protocol.SEED`
+  at call time (as D37; the published code is not changed), restored to 42 after the job;
+  the gate-bootstrap seed stays fixed (D37). Neural models run one seed per job. Models
+  without randomness (persistence, seasonal naive, linear models, ARIMA) run once.
+
+### D47. Timing pilot (written before it is run)
+- **Purpose.** Fix the compute budget of the confirmatory runs (number of seeds, origins and
+  the neural budget, D31, D37) from run times on the reference machine, and check the runner
+  end to end there.
+- **Timing split `tpilot` (Beijing, 12 sites).** Training 2013-03-01 to 2015-05-31
+  (19,752 h), validation 2015-06-01 to 2015-08-31 (2,208 h), test 2015-09-01 to 2015-11-30
+  (2,184 h): the shape of a seasonal origin (three-month blocks, expanding training window).
+  It ends before 2015-12-01, the start of the first real validation block (o1), so it lies
+  inside the training block of every real split; it overlaps the pseudo validation and test
+  blocks of Stage 2b. No UCI 394 design is fitted (D14).
+- **Jobs (seed 42).** Part `core`: persistence, seasonal naive, linear regression, Ridge,
+  Elastic Net, XGBoost, LightGBM, ARIMA and Prophet at h = 1, 6, 24; AR-LRX linear plain at
+  h = 1, 6, 24 and the other five first-stage variants at h = 6 (the grid search, which
+  dominates the cost, does not depend on the horizon); LSTM and CNN-LSTM at h = 6 with at
+  most 3 epochs (time per epoch). Part `neural`: LSTM and CNN-LSTM at h = 6 with the published
+  early stopping (at most 50 epochs, patience 7) and the refit, which gives realistic epoch
+  counts; then the Kang combinations from these members.
+- **Measured:** wall and CPU time per job, epochs run and selected, rows, size of the
+  predictions files. No error measure is computed or printed; the pilot predictions are not
+  analysed and do not enter the manuscript.
+- **Extrapolation rule (fixed now).** The cost of a job on a target split is its pilot cost
+  times (training + validation hours x sites of the target split) / (the same for `tpilot`);
+  for the neural models the cost per epoch is scaled in the same way and multiplied by the
+  epochs of part `neural` (an upper bound of 50 + 50 epochs is shown next to it). UCI 394
+  designs are scaled by their hours and sites. A safety factor of 1.25 is applied to every
+  total. The Windows record is the official one; the cloud pilot checks the code only.
+- **Output.** `reports/stage3/timing.json` and a budget table for the candidate plans; the
+  plan is chosen in the pre-registration from these numbers and from the scientific needs
+  (D37 seeds, four origins, confirmation cities), not from any accuracy.
+
+### D48. Results of the timing pilot (descriptive; budget decided in the pre-registration)
+- **Record.** Windows reference machine (Python 3.10.11, 8 CPUs, pinned libraries, system
+  `msvcp140.dll`), 19 December 2026: part `core` 05:19 to 08:21, part `neural` 22:36 to
+  23:30; 40 jobs on `tpilot`, 12 Beijing sites. Files `reports/stage3/timing.json` and
+  `reports/stage3/timing_report.md`; manifest `results/stage3_pilot/manifest.jsonl` (not
+  committed). Every predictions file, sidecar and rows file re-hashed against the manifest:
+  no difference; the SHA-256 of the three configuration files equals the recorded ones.
+- **Deviation from D46/D47.** The Stage 3 code was run before it was committed, so the
+  manifest records commit 227fea1 with `dirty: true`. The uncommitted files are exactly
+  the Stage 3 code of D46/D47; their modification times (18 December) precede the pilot and
+  the configuration digests match, so the pilot ran the code that is committed with this
+  entry. No accuracy is involved; the deviation is recorded, not repaired.
+- **Measured (seconds per job, seed 42).** Persistence, seasonal naive, linear regression and
+  Ridge below 20; Elastic Net 134 to 242; XGBoost 255 to 324; LightGBM 155 to 258; Prophet
+  527 to 698; ARIMA 1,026 for all three horizons together (the fits of D25 are made at the
+  first horizon and reused); AR-LRX 283 to 338 per variant at h = 6 (linear plain 301, 290,
+  428 at h = 1, 6, 24); Kang below 1.
+- **Neural models.** LSTM 137 s and CNN-LSTM 218 s per epoch with early stopping (324 and
+  511 s per epoch in the capped run, which predicts the validation block after every one
+  of only three epochs). In all four neural fits the validation loss was lowest after the
+  first epoch: early stopping ended at epoch 8 (patience 7) and the refit on training +
+  validation ran one epoch (protocol C6, D24). This is a selection quantity of the published
+  protocol, not an error measure; it is recorded here because it decides the neural budget
+  and because comparators fitted for one epoch may be challenged as under-trained. Whether
+  the published protocol is kept, and any diagnostic on the pseudo split needed to decide
+  it, is fixed in the pre-registration before any real block is touched (open item).
+- **Memory.** Peak working set 4,358 MiB (4.3 GiB) in part `core` (12 sites); the largest real fit (o4,
+  training + validation) is about 1.5 times the pilot design.
+- **Extrapolation (rule of D47, safety factor 1.25).** Maximal plan (every model and AR-LRX
+  variant; trees and AR-LRX x 5 seeds; neural and Kang x 3 seeds; three horizons; main and
+  four origins; Beijing and the three UCI 394 cities): about 247 h on the reference machine
+  (Beijing 169 h, Shanghai 29 h, Guangzhou 20 h, Chengdu 29 h). The six AR-LRX variants take
+  112 h, the neural models 99 h (on one-epoch refits; more epochs would raise this),
+  XGBoost and LightGBM 25 h. Predictions on disk about 3.1 GB.

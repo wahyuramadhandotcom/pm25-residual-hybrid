@@ -6,6 +6,7 @@ Splits (D8, D19)
             target hour before the validation block (expanding window)
   pseudo    the training block of `main` re-split 70/15/15; used only for code checks and
             timing, so that nothing about the real validation or test blocks is seen.
+  tpilot    timing split of configs/runs.yaml (D47), inside every real training block.
 
 A row belongs to a block when its origin AND its target hour lie in that block's
 [start, end] (horizon embargo, D13). Rows are ordered block, origin, site, so that the
@@ -65,6 +66,25 @@ def split_definitions(name: str, cfg: dict | None = None) -> dict[str, dict]:
     tr = main["train"]
     ps = split_bounds(str(tr[0]), str(tr[1]), cfg["split_fractions"])
     out["pseudo"] = {k: ps[k] for k in ("train", "validation", "test")}
+    out.update(extra_splits(name))
+    return out
+
+
+RUNS_CONFIG = REPO / "configs" / "runs.yaml"
+
+
+def extra_splits(name: str, path: Path | str = RUNS_CONFIG) -> dict[str, dict]:
+    """Splits of configs/runs.yaml (Stage 3; the timing split `tpilot` of D47)."""
+    path = Path(path)
+    if not path.exists():
+        return {}
+    with open(path, "r", encoding="utf-8") as fh:
+        runs = yaml.safe_load(fh) or {}
+    out = {}
+    for split, per_ds in (runs.get("splits") or {}).items():
+        if name in per_ds:
+            out[split] = {p: (pd.Timestamp(per_ds[name][p][0]), pd.Timestamp(per_ds[name][p][1]))
+                          for p in ("train", "validation", "test")}
     return out
 
 

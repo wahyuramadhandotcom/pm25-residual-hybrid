@@ -1,0 +1,2753 @@
+{
+ "decision": "D47",
+ "run": "stage3_pilot",
+ "environment": {
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.22621-SP0",
+  "cpu_count": 8,
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "sklearn": "1.7.2",
+  "xgboost": "3.2.0",
+  "lightgbm": "4.7.0",
+  "statsmodels": "0.14.6",
+  "torch": "2.5.1+cpu",
+  "prophet": "1.1.6",
+  "pyarrow": "21.0.0",
+  "msvcp140": "C:\\Windows\\SYSTEM32\\msvcp140.dll"
+ },
+ "safety_factor": 1.25,
+ "pilot_design": {
+  "fit_units": 263232,
+  "pred_rows_upper": 52704,
+  "train_h": 19728,
+  "val_h": 2208,
+  "test_h": 2184,
+  "sites": 12
+ },
+ "n_jobs": 40,
+ "measured_s": {
+  "persistence": {
+   "1": {
+    "wall_s": 0.32,
+    "cpu_s": 0.27,
+    "peak_rss_mb": 1221.0
+   },
+   "24": {
+    "wall_s": 0.29,
+    "cpu_s": 0.3,
+    "peak_rss_mb": 4312.9
+   },
+   "6": {
+    "wall_s": 0.35,
+    "cpu_s": 0.41,
+    "peak_rss_mb": 4312.9
+   }
+  },
+  "seasonal_naive_24": {
+   "1": {
+    "wall_s": 1.54,
+    "cpu_s": 1.5,
+    "peak_rss_mb": 1221.0
+   },
+   "24": {
+    "wall_s": 1.34,
+    "cpu_s": 1.5,
+    "peak_rss_mb": 4312.9
+   },
+   "6": {
+    "wall_s": 1.49,
+    "cpu_s": 1.59,
+    "peak_rss_mb": 4312.9
+   }
+  },
+  "linear_regression": {
+   "1": {
+    "wall_s": 10.53,
+    "cpu_s": 17.67,
+    "peak_rss_mb": 2007.8
+   },
+   "24": {
+    "wall_s": 9.8,
+    "cpu_s": 16.73,
+    "peak_rss_mb": 4312.9
+   },
+   "6": {
+    "wall_s": 10.5,
+    "cpu_s": 17.25,
+    "peak_rss_mb": 4312.9
+   }
+  },
+  "ridge": {
+   "1": {
+    "wall_s": 16.17,
+    "cpu_s": 19.83,
+    "peak_rss_mb": 2007.8
+   },
+   "24": {
+    "wall_s": 15.11,
+    "cpu_s": 19.58,
+    "peak_rss_mb": 4312.9
+   },
+   "6": {
+    "wall_s": 16.63,
+    "cpu_s": 20.2,
+    "peak_rss_mb": 4312.9
+   }
+  },
+  "elastic_net": {
+   "1": {
+    "wall_s": 134.21,
+    "cpu_s": 271.86,
+    "peak_rss_mb": 2007.8
+   },
+   "24": {
+    "wall_s": 233.14,
+    "cpu_s": 489.94,
+    "peak_rss_mb": 4312.9
+   },
+   "6": {
+    "wall_s": 242.31,
+    "cpu_s": 478.42,
+    "peak_rss_mb": 4312.9
+   }
+  },
+  "arima": {
+   "1": {
+    "wall_s": 975.61,
+    "cpu_s": 915.19,
+    "peak_rss_mb": 3427.0
+   },
+   "24": {
+    "wall_s": 24.38,
+    "cpu_s": 26.38,
+    "peak_rss_mb": 4312.9
+   },
+   "6": {
+    "wall_s": 25.97,
+    "cpu_s": 27.28,
+    "peak_rss_mb": 4312.9
+   }
+  },
+  "prophet": {
+   "1": {
+    "wall_s": 527.23,
+    "cpu_s": 255.33,
+    "peak_rss_mb": 3686.3
+   },
+   "24": {
+    "wall_s": 698.07,
+    "cpu_s": 256.38,
+    "peak_rss_mb": 4312.9
+   },
+   "6": {
+    "wall_s": 555.74,
+    "cpu_s": 264.31,
+    "peak_rss_mb": 4312.9
+   }
+  },
+  "xgboost": {
+   "1": {
+    "wall_s": 277.05,
+    "cpu_s": 1261.81,
+    "peak_rss_mb": 4147.8
+   },
+   "24": {
+    "wall_s": 323.88,
+    "cpu_s": 1251.5,
+    "peak_rss_mb": 4312.9
+   },
+   "6": {
+    "wall_s": 255.47,
+    "cpu_s": 1220.03,
+    "peak_rss_mb": 4312.9
+   }
+  },
+  "lightgbm": {
+   "1": {
+    "wall_s": 166.58,
+    "cpu_s": 499.61,
+    "peak_rss_mb": 4241.9
+   },
+   "24": {
+    "wall_s": 257.84,
+    "cpu_s": 494.52,
+    "peak_rss_mb": 4312.9
+   },
+   "6": {
+    "wall_s": 155.03,
+    "cpu_s": 454.77,
+    "peak_rss_mb": 4312.9
+   }
+  },
+  "arlrx__linear": {
+   "1": {
+    "wall_s": 300.56,
+    "cpu_s": 1243.97,
+    "peak_rss_mb": 4312.9
+   },
+   "24": {
+    "wall_s": 428.05,
+    "cpu_s": 1344.73,
+    "peak_rss_mb": 4312.9
+   },
+   "6": {
+    "wall_s": 290.13,
+    "cpu_s": 1262.45,
+    "peak_rss_mb": 4312.9
+   }
+  },
+  "arlrx__structural": {
+   "6": {
+    "wall_s": 283.29,
+    "cpu_s": 1236.66,
+    "peak_rss_mb": 4312.9
+   }
+  },
+  "arlrx__struct_linear": {
+   "6": {
+    "wall_s": 322.17,
+    "cpu_s": 1308.84,
+    "peak_rss_mb": 4312.9
+   }
+  },
+  "arlrx__linear_aug": {
+   "6": {
+    "wall_s": 327.03,
+    "cpu_s": 1314.75,
+    "peak_rss_mb": 4355.9
+   }
+  },
+  "arlrx__structural_aug": {
+   "6": {
+    "wall_s": 299.27,
+    "cpu_s": 1284.19,
+    "peak_rss_mb": 4355.9
+   }
+  },
+  "arlrx__struct_linear_aug": {
+   "6": {
+    "wall_s": 338.26,
+    "cpu_s": 1339.31,
+    "peak_rss_mb": 4357.8
+   }
+  },
+  "kang__xgboost+lstm": {
+   "6": {
+    "wall_s": 0.51,
+    "cpu_s": 0.53,
+    "peak_rss_mb": 1579.4
+   }
+  }
+ },
+ "arlrx_horizon_profile_from_linear": {
+  "1": 1.0359494019922104,
+  "24": 1.4753731086064867,
+  "6": 1.0
+ },
+ "neural_capped": {
+  "lstm": {
+   "h": 6,
+   "wall_s": 1296.2,
+   "epochs_run": 3,
+   "best_epoch": 1,
+   "epochs_total": 4,
+   "s_per_epoch": 324.05,
+   "max_epochs": 3
+  },
+  "cnn_lstm": {
+   "h": 6,
+   "wall_s": 2044.19,
+   "epochs_run": 3,
+   "best_epoch": 1,
+   "epochs_total": 4,
+   "s_per_epoch": 511.0475,
+   "max_epochs": 3
+  }
+ },
+ "neural_full": {
+  "lstm": {
+   "h": 6,
+   "wall_s": 1231.13,
+   "epochs_run": 8,
+   "best_epoch": 1,
+   "epochs_total": 9,
+   "s_per_epoch": 136.79222222222222,
+   "max_epochs": 50
+  },
+  "cnn_lstm": {
+   "h": 6,
+   "wall_s": 1960.08,
+   "epochs_run": 8,
+   "best_epoch": 1,
+   "epochs_total": 9,
+   "s_per_epoch": 217.78666666666666,
+   "max_epochs": 50
+  }
+ },
+ "neural_basis": {
+  "lstm": {
+   "basis": "early-stopped run (part neural)",
+   "s": 1231.13,
+   "upper_s": 13679.222222222223
+  },
+  "cnn_lstm": {
+   "basis": "early-stopped run (part neural)",
+   "s": 1960.08,
+   "upper_s": 21778.666666666668
+  }
+ },
+ "per_design": {
+  "bj12__main": {
+   "scale": 1.359,
+   "fit_units": 357636,
+   "pred_rows_upper": 126240,
+   "train_h": 24544,
+   "val_h": 5259,
+   "test_h": 5261,
+   "sites": 12,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0002,
+     "6": 0.0002,
+     "24": 0.0001
+    },
+    "seasonal_naive_24": {
+     "1": 0.0007,
+     "6": 0.0007,
+     "24": 0.0006
+    },
+    "linear_regression": {
+     "1": 0.005,
+     "6": 0.005,
+     "24": 0.0046
+    },
+    "ridge": {
+     "1": 0.0076,
+     "6": 0.0078,
+     "24": 0.0071
+    },
+    "elastic_net": {
+     "1": 0.0633,
+     "6": 0.1143,
+     "24": 0.11
+    },
+    "arima": {
+     "1": 0.4602,
+     "6": 0.0123,
+     "24": 0.0115
+    },
+    "prophet": {
+     "1": 0.2487,
+     "6": 0.2622,
+     "24": 0.3293
+    },
+    "xgboost": {
+     "1": 0.1307,
+     "6": 0.1205,
+     "24": 0.1528
+    },
+    "lightgbm": {
+     "1": 0.0786,
+     "6": 0.0731,
+     "24": 0.1216
+    },
+    "arlrx__linear": {
+     "1": 0.1418,
+     "6": 0.1369,
+     "24": 0.2019
+    },
+    "arlrx__structural": {
+     "1": 0.1384,
+     "6": 0.1336,
+     "24": 0.1972
+    },
+    "arlrx__struct_linear": {
+     "1": 0.1574,
+     "6": 0.152,
+     "24": 0.2242
+    },
+    "arlrx__linear_aug": {
+     "1": 0.1598,
+     "6": 0.1543,
+     "24": 0.2276
+    },
+    "arlrx__structural_aug": {
+     "1": 0.1463,
+     "6": 0.1412,
+     "24": 0.2083
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.1653,
+     "6": 0.1596,
+     "24": 0.2354
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0002,
+     "6": 0.0002,
+     "24": 0.0002
+    },
+    "lstm": {
+     "1": 0.5808,
+     "6": 0.5808,
+     "24": 0.5808
+    },
+    "cnn_lstm": {
+     "1": 0.9247,
+     "6": 0.9247,
+     "24": 0.9247
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 150984,
+    "seasonal_naive_24": 150628,
+    "linear_regression": 1246741,
+    "ridge": 1246755,
+    "elastic_net": 1249698,
+    "arima": 1266479,
+    "prophet": 1266295,
+    "xgboost": 999976,
+    "lightgbm": 1265879,
+    "arlrx__linear": 7319712,
+    "arlrx__structural": 5775891,
+    "arlrx__struct_linear": 7266636,
+    "arlrx__linear_aug": 7332275,
+    "arlrx__structural_aug": 5931020,
+    "arlrx__struct_linear_aug": 7333348,
+    "lstm": 1261968,
+    "cnn_lstm": 1262550,
+    "kang__xgboost+lstm": 2530883
+   }
+  },
+  "five-Chengdu__main": {
+   "scale": 0.255,
+   "fit_units": 67014,
+   "pred_rows_upper": 23652,
+   "train_h": 18396,
+   "val_h": 3942,
+   "test_h": 3942,
+   "sites": 3,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "seasonal_naive_24": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "linear_regression": {
+     "1": 0.0009,
+     "6": 0.0009,
+     "24": 0.0009
+    },
+    "ridge": {
+     "1": 0.0014,
+     "6": 0.0015,
+     "24": 0.0013
+    },
+    "elastic_net": {
+     "1": 0.0119,
+     "6": 0.0214,
+     "24": 0.0206
+    },
+    "arima": {
+     "1": 0.0862,
+     "6": 0.0023,
+     "24": 0.0022
+    },
+    "prophet": {
+     "1": 0.0466,
+     "6": 0.0491,
+     "24": 0.0617
+    },
+    "xgboost": {
+     "1": 0.0245,
+     "6": 0.0226,
+     "24": 0.0286
+    },
+    "lightgbm": {
+     "1": 0.0147,
+     "6": 0.0137,
+     "24": 0.0228
+    },
+    "arlrx__linear": {
+     "1": 0.0266,
+     "6": 0.0256,
+     "24": 0.0378
+    },
+    "arlrx__structural": {
+     "1": 0.0259,
+     "6": 0.025,
+     "24": 0.0369
+    },
+    "arlrx__struct_linear": {
+     "1": 0.0295,
+     "6": 0.0285,
+     "24": 0.042
+    },
+    "arlrx__linear_aug": {
+     "1": 0.0299,
+     "6": 0.0289,
+     "24": 0.0427
+    },
+    "arlrx__structural_aug": {
+     "1": 0.0274,
+     "6": 0.0265,
+     "24": 0.039
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.031,
+     "6": 0.0299,
+     "24": 0.0441
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "lstm": {
+     "1": 0.1088,
+     "6": 0.1088,
+     "24": 0.1088
+    },
+    "cnn_lstm": {
+     "1": 0.1733,
+     "6": 0.1733,
+     "24": 0.1733
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 28288,
+    "seasonal_naive_24": 28221,
+    "linear_regression": 233586,
+    "ridge": 233588,
+    "elastic_net": 234140,
+    "arima": 237284,
+    "prophet": 237249,
+    "xgboost": 187352,
+    "lightgbm": 237171,
+    "arlrx__linear": 1371402,
+    "arlrx__structural": 1082156,
+    "arlrx__struct_linear": 1361458,
+    "arlrx__linear_aug": 1373756,
+    "arlrx__structural_aug": 1111220,
+    "arlrx__struct_linear_aug": 1373957,
+    "lstm": 236439,
+    "cnn_lstm": 236548,
+    "kang__xgboost+lstm": 474179
+   }
+  },
+  "five-Guangzhou__main": {
+   "scale": 0.17,
+   "fit_units": 44676,
+   "pred_rows_upper": 15768,
+   "train_h": 18396,
+   "val_h": 3942,
+   "test_h": 3942,
+   "sites": 2,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "seasonal_naive_24": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "linear_regression": {
+     "1": 0.0006,
+     "6": 0.0006,
+     "24": 0.0006
+    },
+    "ridge": {
+     "1": 0.001,
+     "6": 0.001,
+     "24": 0.0009
+    },
+    "elastic_net": {
+     "1": 0.0079,
+     "6": 0.0143,
+     "24": 0.0137
+    },
+    "arima": {
+     "1": 0.0575,
+     "6": 0.0015,
+     "24": 0.0014
+    },
+    "prophet": {
+     "1": 0.0311,
+     "6": 0.0328,
+     "24": 0.0411
+    },
+    "xgboost": {
+     "1": 0.0163,
+     "6": 0.0151,
+     "24": 0.0191
+    },
+    "lightgbm": {
+     "1": 0.0098,
+     "6": 0.0091,
+     "24": 0.0152
+    },
+    "arlrx__linear": {
+     "1": 0.0177,
+     "6": 0.0171,
+     "24": 0.0252
+    },
+    "arlrx__structural": {
+     "1": 0.0173,
+     "6": 0.0167,
+     "24": 0.0246
+    },
+    "arlrx__struct_linear": {
+     "1": 0.0197,
+     "6": 0.019,
+     "24": 0.028
+    },
+    "arlrx__linear_aug": {
+     "1": 0.02,
+     "6": 0.0193,
+     "24": 0.0284
+    },
+    "arlrx__structural_aug": {
+     "1": 0.0183,
+     "6": 0.0176,
+     "24": 0.026
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.0207,
+     "6": 0.0199,
+     "24": 0.0294
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "lstm": {
+     "1": 0.0726,
+     "6": 0.0726,
+     "24": 0.0726
+    },
+    "cnn_lstm": {
+     "1": 0.1155,
+     "6": 0.1155,
+     "24": 0.1155
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 18858,
+    "seasonal_naive_24": 18814,
+    "linear_regression": 155724,
+    "ridge": 155725,
+    "elastic_net": 156093,
+    "arima": 158189,
+    "prophet": 158166,
+    "xgboost": 124901,
+    "lightgbm": 158114,
+    "arlrx__linear": 914268,
+    "arlrx__structural": 721437,
+    "arlrx__struct_linear": 907638,
+    "arlrx__linear_aug": 915837,
+    "arlrx__structural_aug": 740813,
+    "arlrx__struct_linear_aug": 915971,
+    "lstm": 157626,
+    "cnn_lstm": 157698,
+    "kang__xgboost+lstm": 316119
+   }
+  },
+  "five-Shanghai__main": {
+   "scale": 0.255,
+   "fit_units": 67014,
+   "pred_rows_upper": 23652,
+   "train_h": 18396,
+   "val_h": 3942,
+   "test_h": 3942,
+   "sites": 3,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "seasonal_naive_24": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "linear_regression": {
+     "1": 0.0009,
+     "6": 0.0009,
+     "24": 0.0009
+    },
+    "ridge": {
+     "1": 0.0014,
+     "6": 0.0015,
+     "24": 0.0013
+    },
+    "elastic_net": {
+     "1": 0.0119,
+     "6": 0.0214,
+     "24": 0.0206
+    },
+    "arima": {
+     "1": 0.0862,
+     "6": 0.0023,
+     "24": 0.0022
+    },
+    "prophet": {
+     "1": 0.0466,
+     "6": 0.0491,
+     "24": 0.0617
+    },
+    "xgboost": {
+     "1": 0.0245,
+     "6": 0.0226,
+     "24": 0.0286
+    },
+    "lightgbm": {
+     "1": 0.0147,
+     "6": 0.0137,
+     "24": 0.0228
+    },
+    "arlrx__linear": {
+     "1": 0.0266,
+     "6": 0.0256,
+     "24": 0.0378
+    },
+    "arlrx__structural": {
+     "1": 0.0259,
+     "6": 0.025,
+     "24": 0.0369
+    },
+    "arlrx__struct_linear": {
+     "1": 0.0295,
+     "6": 0.0285,
+     "24": 0.042
+    },
+    "arlrx__linear_aug": {
+     "1": 0.0299,
+     "6": 0.0289,
+     "24": 0.0427
+    },
+    "arlrx__structural_aug": {
+     "1": 0.0274,
+     "6": 0.0265,
+     "24": 0.039
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.031,
+     "6": 0.0299,
+     "24": 0.0441
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "lstm": {
+     "1": 0.1088,
+     "6": 0.1088,
+     "24": 0.1088
+    },
+    "cnn_lstm": {
+     "1": 0.1733,
+     "6": 0.1733,
+     "24": 0.1733
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 28288,
+    "seasonal_naive_24": 28221,
+    "linear_regression": 233586,
+    "ridge": 233588,
+    "elastic_net": 234140,
+    "arima": 237284,
+    "prophet": 237249,
+    "xgboost": 187352,
+    "lightgbm": 237171,
+    "arlrx__linear": 1371402,
+    "arlrx__structural": 1082156,
+    "arlrx__struct_linear": 1361458,
+    "arlrx__linear_aug": 1373756,
+    "arlrx__structural_aug": 1111220,
+    "arlrx__struct_linear_aug": 1373957,
+    "lstm": 236439,
+    "cnn_lstm": 236548,
+    "kang__xgboost+lstm": 474179
+   }
+  },
+  "bj12__o1": {
+   "scale": 1.199,
+   "fit_units": 315648,
+   "pred_rows_upper": 52704,
+   "train_h": 24120,
+   "val_h": 2184,
+   "test_h": 2208,
+   "sites": 12,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "seasonal_naive_24": {
+     "1": 0.0006,
+     "6": 0.0006,
+     "24": 0.0006
+    },
+    "linear_regression": {
+     "1": 0.0044,
+     "6": 0.0044,
+     "24": 0.0041
+    },
+    "ridge": {
+     "1": 0.0067,
+     "6": 0.0069,
+     "24": 0.0063
+    },
+    "elastic_net": {
+     "1": 0.0559,
+     "6": 0.1009,
+     "24": 0.0971
+    },
+    "arima": {
+     "1": 0.4062,
+     "6": 0.0108,
+     "24": 0.0102
+    },
+    "prophet": {
+     "1": 0.2195,
+     "6": 0.2314,
+     "24": 0.2907
+    },
+    "xgboost": {
+     "1": 0.1154,
+     "6": 0.1064,
+     "24": 0.1349
+    },
+    "lightgbm": {
+     "1": 0.0694,
+     "6": 0.0645,
+     "24": 0.1074
+    },
+    "arlrx__linear": {
+     "1": 0.1251,
+     "6": 0.1208,
+     "24": 0.1782
+    },
+    "arlrx__structural": {
+     "1": 0.1222,
+     "6": 0.118,
+     "24": 0.174
+    },
+    "arlrx__struct_linear": {
+     "1": 0.139,
+     "6": 0.1341,
+     "24": 0.1979
+    },
+    "arlrx__linear_aug": {
+     "1": 0.1411,
+     "6": 0.1362,
+     "24": 0.2009
+    },
+    "arlrx__structural_aug": {
+     "1": 0.1291,
+     "6": 0.1246,
+     "24": 0.1838
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.1459,
+     "6": 0.1408,
+     "24": 0.2078
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0002,
+     "6": 0.0002,
+     "24": 0.0002
+    },
+    "lstm": {
+     "1": 0.5126,
+     "6": 0.5126,
+     "24": 0.5126
+    },
+    "cnn_lstm": {
+     "1": 0.8161,
+     "6": 0.8161,
+     "24": 0.8161
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 63034,
+    "seasonal_naive_24": 62885,
+    "linear_regression": 520502,
+    "ridge": 520508,
+    "elastic_net": 521737,
+    "arima": 528743,
+    "prophet": 528666,
+    "xgboost": 417480,
+    "lightgbm": 528492,
+    "arlrx__linear": 3055910,
+    "arlrx__structural": 2411379,
+    "arlrx__struct_linear": 3033751,
+    "arlrx__linear_aug": 3061155,
+    "arlrx__structural_aug": 2476144,
+    "arlrx__struct_linear_aug": 3061603,
+    "lstm": 526859,
+    "cnn_lstm": 527102,
+    "kang__xgboost+lstm": 1056619
+   }
+  },
+  "five-Chengdu__o1": {
+   "scale": 0.191,
+   "fit_units": 50328,
+   "pred_rows_upper": 13032,
+   "train_h": 14592,
+   "val_h": 2184,
+   "test_h": 2160,
+   "sites": 3,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "seasonal_naive_24": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "linear_regression": {
+     "1": 0.0007,
+     "6": 0.0007,
+     "24": 0.0007
+    },
+    "ridge": {
+     "1": 0.0011,
+     "6": 0.0011,
+     "24": 0.001
+    },
+    "elastic_net": {
+     "1": 0.0089,
+     "6": 0.0161,
+     "24": 0.0155
+    },
+    "arima": {
+     "1": 0.0648,
+     "6": 0.0017,
+     "24": 0.0016
+    },
+    "prophet": {
+     "1": 0.035,
+     "6": 0.0369,
+     "24": 0.0463
+    },
+    "xgboost": {
+     "1": 0.0184,
+     "6": 0.017,
+     "24": 0.0215
+    },
+    "lightgbm": {
+     "1": 0.0111,
+     "6": 0.0103,
+     "24": 0.0171
+    },
+    "arlrx__linear": {
+     "1": 0.02,
+     "6": 0.0193,
+     "24": 0.0284
+    },
+    "arlrx__structural": {
+     "1": 0.0195,
+     "6": 0.0188,
+     "24": 0.0277
+    },
+    "arlrx__struct_linear": {
+     "1": 0.0222,
+     "6": 0.0214,
+     "24": 0.0316
+    },
+    "arlrx__linear_aug": {
+     "1": 0.0225,
+     "6": 0.0217,
+     "24": 0.032
+    },
+    "arlrx__structural_aug": {
+     "1": 0.0206,
+     "6": 0.0199,
+     "24": 0.0293
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.0233,
+     "6": 0.0225,
+     "24": 0.0331
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "lstm": {
+     "1": 0.0817,
+     "6": 0.0817,
+     "24": 0.0817
+    },
+    "cnn_lstm": {
+     "1": 0.1301,
+     "6": 0.1301,
+     "24": 0.1301
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 15586,
+    "seasonal_naive_24": 15549,
+    "linear_regression": 128703,
+    "ridge": 128704,
+    "elastic_net": 129008,
+    "arima": 130741,
+    "prophet": 130722,
+    "xgboost": 103229,
+    "lightgbm": 130679,
+    "arlrx__linear": 755628,
+    "arlrx__structural": 596256,
+    "arlrx__struct_linear": 750149,
+    "arlrx__linear_aug": 756925,
+    "arlrx__structural_aug": 612270,
+    "arlrx__struct_linear_aug": 757035,
+    "lstm": 130275,
+    "cnn_lstm": 130335,
+    "kang__xgboost+lstm": 261267
+   }
+  },
+  "five-Guangzhou__o1": {
+   "scale": 0.127,
+   "fit_units": 33552,
+   "pred_rows_upper": 8688,
+   "train_h": 14592,
+   "val_h": 2184,
+   "test_h": 2160,
+   "sites": 2,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "seasonal_naive_24": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "linear_regression": {
+     "1": 0.0005,
+     "6": 0.0005,
+     "24": 0.0004
+    },
+    "ridge": {
+     "1": 0.0007,
+     "6": 0.0007,
+     "24": 0.0007
+    },
+    "elastic_net": {
+     "1": 0.0059,
+     "6": 0.0107,
+     "24": 0.0103
+    },
+    "arima": {
+     "1": 0.0432,
+     "6": 0.0011,
+     "24": 0.0011
+    },
+    "prophet": {
+     "1": 0.0233,
+     "6": 0.0246,
+     "24": 0.0309
+    },
+    "xgboost": {
+     "1": 0.0123,
+     "6": 0.0113,
+     "24": 0.0143
+    },
+    "lightgbm": {
+     "1": 0.0074,
+     "6": 0.0069,
+     "24": 0.0114
+    },
+    "arlrx__linear": {
+     "1": 0.0133,
+     "6": 0.0128,
+     "24": 0.0189
+    },
+    "arlrx__structural": {
+     "1": 0.013,
+     "6": 0.0125,
+     "24": 0.0185
+    },
+    "arlrx__struct_linear": {
+     "1": 0.0148,
+     "6": 0.0143,
+     "24": 0.021
+    },
+    "arlrx__linear_aug": {
+     "1": 0.015,
+     "6": 0.0145,
+     "24": 0.0214
+    },
+    "arlrx__structural_aug": {
+     "1": 0.0137,
+     "6": 0.0132,
+     "24": 0.0195
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.0155,
+     "6": 0.015,
+     "24": 0.0221
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "lstm": {
+     "1": 0.0545,
+     "6": 0.0545,
+     "24": 0.0545
+    },
+    "cnn_lstm": {
+     "1": 0.0867,
+     "6": 0.0867,
+     "24": 0.0867
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 10390,
+    "seasonal_naive_24": 10366,
+    "linear_regression": 85802,
+    "ridge": 85803,
+    "elastic_net": 86005,
+    "arima": 87160,
+    "prophet": 87148,
+    "xgboost": 68819,
+    "lightgbm": 87119,
+    "arlrx__linear": 503752,
+    "arlrx__structural": 397504,
+    "arlrx__struct_linear": 500099,
+    "arlrx__linear_aug": 504616,
+    "arlrx__structural_aug": 408180,
+    "arlrx__struct_linear_aug": 504690,
+    "lstm": 86850,
+    "cnn_lstm": 86890,
+    "kang__xgboost+lstm": 174178
+   }
+  },
+  "five-Shanghai__o1": {
+   "scale": 0.191,
+   "fit_units": 50328,
+   "pred_rows_upper": 13032,
+   "train_h": 14592,
+   "val_h": 2184,
+   "test_h": 2160,
+   "sites": 3,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "seasonal_naive_24": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "linear_regression": {
+     "1": 0.0007,
+     "6": 0.0007,
+     "24": 0.0007
+    },
+    "ridge": {
+     "1": 0.0011,
+     "6": 0.0011,
+     "24": 0.001
+    },
+    "elastic_net": {
+     "1": 0.0089,
+     "6": 0.0161,
+     "24": 0.0155
+    },
+    "arima": {
+     "1": 0.0648,
+     "6": 0.0017,
+     "24": 0.0016
+    },
+    "prophet": {
+     "1": 0.035,
+     "6": 0.0369,
+     "24": 0.0463
+    },
+    "xgboost": {
+     "1": 0.0184,
+     "6": 0.017,
+     "24": 0.0215
+    },
+    "lightgbm": {
+     "1": 0.0111,
+     "6": 0.0103,
+     "24": 0.0171
+    },
+    "arlrx__linear": {
+     "1": 0.02,
+     "6": 0.0193,
+     "24": 0.0284
+    },
+    "arlrx__structural": {
+     "1": 0.0195,
+     "6": 0.0188,
+     "24": 0.0277
+    },
+    "arlrx__struct_linear": {
+     "1": 0.0222,
+     "6": 0.0214,
+     "24": 0.0316
+    },
+    "arlrx__linear_aug": {
+     "1": 0.0225,
+     "6": 0.0217,
+     "24": 0.032
+    },
+    "arlrx__structural_aug": {
+     "1": 0.0206,
+     "6": 0.0199,
+     "24": 0.0293
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.0233,
+     "6": 0.0225,
+     "24": 0.0331
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "lstm": {
+     "1": 0.0817,
+     "6": 0.0817,
+     "24": 0.0817
+    },
+    "cnn_lstm": {
+     "1": 0.1301,
+     "6": 0.1301,
+     "24": 0.1301
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 15586,
+    "seasonal_naive_24": 15549,
+    "linear_regression": 128703,
+    "ridge": 128704,
+    "elastic_net": 129008,
+    "arima": 130741,
+    "prophet": 130722,
+    "xgboost": 103229,
+    "lightgbm": 130679,
+    "arlrx__linear": 755628,
+    "arlrx__structural": 596256,
+    "arlrx__struct_linear": 750149,
+    "arlrx__linear_aug": 756925,
+    "arlrx__structural_aug": 612270,
+    "arlrx__struct_linear_aug": 757035,
+    "lstm": 130275,
+    "cnn_lstm": 130335,
+    "kang__xgboost+lstm": 261267
+   }
+  },
+  "bj12__o2": {
+   "scale": 1.3,
+   "fit_units": 342144,
+   "pred_rows_upper": 52992,
+   "train_h": 26304,
+   "val_h": 2208,
+   "test_h": 2208,
+   "sites": 12,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0001,
+     "6": 0.0002,
+     "24": 0.0001
+    },
+    "seasonal_naive_24": {
+     "1": 0.0007,
+     "6": 0.0007,
+     "24": 0.0006
+    },
+    "linear_regression": {
+     "1": 0.0048,
+     "6": 0.0047,
+     "24": 0.0044
+    },
+    "ridge": {
+     "1": 0.0073,
+     "6": 0.0075,
+     "24": 0.0068
+    },
+    "elastic_net": {
+     "1": 0.0606,
+     "6": 0.1094,
+     "24": 0.1052
+    },
+    "arima": {
+     "1": 0.4403,
+     "6": 0.0117,
+     "24": 0.011
+    },
+    "prophet": {
+     "1": 0.2379,
+     "6": 0.2508,
+     "24": 0.315
+    },
+    "xgboost": {
+     "1": 0.125,
+     "6": 0.1153,
+     "24": 0.1462
+    },
+    "lightgbm": {
+     "1": 0.0752,
+     "6": 0.07,
+     "24": 0.1164
+    },
+    "arlrx__linear": {
+     "1": 0.1356,
+     "6": 0.1309,
+     "24": 0.1932
+    },
+    "arlrx__structural": {
+     "1": 0.1324,
+     "6": 0.1279,
+     "24": 0.1886
+    },
+    "arlrx__struct_linear": {
+     "1": 0.1506,
+     "6": 0.1454,
+     "24": 0.2145
+    },
+    "arlrx__linear_aug": {
+     "1": 0.1529,
+     "6": 0.1476,
+     "24": 0.2178
+    },
+    "arlrx__structural_aug": {
+     "1": 0.1399,
+     "6": 0.1351,
+     "24": 0.1993
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.1581,
+     "6": 0.1527,
+     "24": 0.2252
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0002,
+     "6": 0.0002,
+     "24": 0.0002
+    },
+    "lstm": {
+     "1": 0.5556,
+     "6": 0.5556,
+     "24": 0.5556
+    },
+    "cnn_lstm": {
+     "1": 0.8846,
+     "6": 0.8846,
+     "24": 0.8846
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 63379,
+    "seasonal_naive_24": 63229,
+    "linear_regression": 523347,
+    "ridge": 523352,
+    "elastic_net": 524588,
+    "arima": 531632,
+    "prophet": 531555,
+    "xgboost": 419761,
+    "lightgbm": 531380,
+    "arlrx__linear": 3072609,
+    "arlrx__structural": 2424556,
+    "arlrx__struct_linear": 3050329,
+    "arlrx__linear_aug": 3077882,
+    "arlrx__structural_aug": 2489675,
+    "arlrx__struct_linear_aug": 3078333,
+    "lstm": 529738,
+    "cnn_lstm": 529983,
+    "kang__xgboost+lstm": 1062393
+   }
+  },
+  "five-Chengdu__o2": {
+   "scale": 0.216,
+   "fit_units": 56808,
+   "pred_rows_upper": 13104,
+   "train_h": 16776,
+   "val_h": 2160,
+   "test_h": 2208,
+   "sites": 3,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "seasonal_naive_24": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "linear_regression": {
+     "1": 0.0008,
+     "6": 0.0008,
+     "24": 0.0007
+    },
+    "ridge": {
+     "1": 0.0012,
+     "6": 0.0012,
+     "24": 0.0011
+    },
+    "elastic_net": {
+     "1": 0.0101,
+     "6": 0.0182,
+     "24": 0.0175
+    },
+    "arima": {
+     "1": 0.0731,
+     "6": 0.0019,
+     "24": 0.0018
+    },
+    "prophet": {
+     "1": 0.0395,
+     "6": 0.0416,
+     "24": 0.0523
+    },
+    "xgboost": {
+     "1": 0.0208,
+     "6": 0.0191,
+     "24": 0.0243
+    },
+    "lightgbm": {
+     "1": 0.0125,
+     "6": 0.0116,
+     "24": 0.0193
+    },
+    "arlrx__linear": {
+     "1": 0.0225,
+     "6": 0.0217,
+     "24": 0.0321
+    },
+    "arlrx__structural": {
+     "1": 0.022,
+     "6": 0.0212,
+     "24": 0.0313
+    },
+    "arlrx__struct_linear": {
+     "1": 0.025,
+     "6": 0.0241,
+     "24": 0.0356
+    },
+    "arlrx__linear_aug": {
+     "1": 0.0254,
+     "6": 0.0245,
+     "24": 0.0362
+    },
+    "arlrx__structural_aug": {
+     "1": 0.0232,
+     "6": 0.0224,
+     "24": 0.0331
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.0263,
+     "6": 0.0253,
+     "24": 0.0374
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "lstm": {
+     "1": 0.0923,
+     "6": 0.0923,
+     "24": 0.0923
+    },
+    "cnn_lstm": {
+     "1": 0.1469,
+     "6": 0.1469,
+     "24": 0.1469
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 15672,
+    "seasonal_naive_24": 15635,
+    "linear_regression": 129414,
+    "ridge": 129416,
+    "elastic_net": 129721,
+    "arima": 131463,
+    "prophet": 131444,
+    "xgboost": 103799,
+    "lightgbm": 131401,
+    "arlrx__linear": 759802,
+    "arlrx__structural": 599550,
+    "arlrx__struct_linear": 754293,
+    "arlrx__linear_aug": 761106,
+    "arlrx__structural_aug": 615653,
+    "arlrx__struct_linear_aug": 761218,
+    "lstm": 130995,
+    "cnn_lstm": 131055,
+    "kang__xgboost+lstm": 262711
+   }
+  },
+  "five-Guangzhou__o2": {
+   "scale": 0.144,
+   "fit_units": 37872,
+   "pred_rows_upper": 8736,
+   "train_h": 16776,
+   "val_h": 2160,
+   "test_h": 2208,
+   "sites": 2,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "seasonal_naive_24": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "linear_regression": {
+     "1": 0.0005,
+     "6": 0.0005,
+     "24": 0.0005
+    },
+    "ridge": {
+     "1": 0.0008,
+     "6": 0.0008,
+     "24": 0.0008
+    },
+    "elastic_net": {
+     "1": 0.0067,
+     "6": 0.0121,
+     "24": 0.0116
+    },
+    "arima": {
+     "1": 0.0487,
+     "6": 0.0013,
+     "24": 0.0012
+    },
+    "prophet": {
+     "1": 0.0263,
+     "6": 0.0278,
+     "24": 0.0349
+    },
+    "xgboost": {
+     "1": 0.0138,
+     "6": 0.0128,
+     "24": 0.0162
+    },
+    "lightgbm": {
+     "1": 0.0083,
+     "6": 0.0077,
+     "24": 0.0129
+    },
+    "arlrx__linear": {
+     "1": 0.015,
+     "6": 0.0145,
+     "24": 0.0214
+    },
+    "arlrx__structural": {
+     "1": 0.0147,
+     "6": 0.0142,
+     "24": 0.0209
+    },
+    "arlrx__struct_linear": {
+     "1": 0.0167,
+     "6": 0.0161,
+     "24": 0.0237
+    },
+    "arlrx__linear_aug": {
+     "1": 0.0169,
+     "6": 0.0163,
+     "24": 0.0241
+    },
+    "arlrx__structural_aug": {
+     "1": 0.0155,
+     "6": 0.015,
+     "24": 0.0221
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.0175,
+     "6": 0.0169,
+     "24": 0.0249
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "lstm": {
+     "1": 0.0615,
+     "6": 0.0615,
+     "24": 0.0615
+    },
+    "cnn_lstm": {
+     "1": 0.0979,
+     "6": 0.0979,
+     "24": 0.0979
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 10448,
+    "seasonal_naive_24": 10423,
+    "linear_regression": 86276,
+    "ridge": 86277,
+    "elastic_net": 86481,
+    "arima": 87642,
+    "prophet": 87629,
+    "xgboost": 69199,
+    "lightgbm": 87600,
+    "arlrx__linear": 506535,
+    "arlrx__structural": 399700,
+    "arlrx__struct_linear": 502862,
+    "arlrx__linear_aug": 507404,
+    "arlrx__structural_aug": 410435,
+    "arlrx__struct_linear_aug": 507478,
+    "lstm": 87330,
+    "cnn_lstm": 87370,
+    "kang__xgboost+lstm": 175140
+   }
+  },
+  "five-Shanghai__o2": {
+   "scale": 0.216,
+   "fit_units": 56808,
+   "pred_rows_upper": 13104,
+   "train_h": 16776,
+   "val_h": 2160,
+   "test_h": 2208,
+   "sites": 3,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "seasonal_naive_24": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "linear_regression": {
+     "1": 0.0008,
+     "6": 0.0008,
+     "24": 0.0007
+    },
+    "ridge": {
+     "1": 0.0012,
+     "6": 0.0012,
+     "24": 0.0011
+    },
+    "elastic_net": {
+     "1": 0.0101,
+     "6": 0.0182,
+     "24": 0.0175
+    },
+    "arima": {
+     "1": 0.0731,
+     "6": 0.0019,
+     "24": 0.0018
+    },
+    "prophet": {
+     "1": 0.0395,
+     "6": 0.0416,
+     "24": 0.0523
+    },
+    "xgboost": {
+     "1": 0.0208,
+     "6": 0.0191,
+     "24": 0.0243
+    },
+    "lightgbm": {
+     "1": 0.0125,
+     "6": 0.0116,
+     "24": 0.0193
+    },
+    "arlrx__linear": {
+     "1": 0.0225,
+     "6": 0.0217,
+     "24": 0.0321
+    },
+    "arlrx__structural": {
+     "1": 0.022,
+     "6": 0.0212,
+     "24": 0.0313
+    },
+    "arlrx__struct_linear": {
+     "1": 0.025,
+     "6": 0.0241,
+     "24": 0.0356
+    },
+    "arlrx__linear_aug": {
+     "1": 0.0254,
+     "6": 0.0245,
+     "24": 0.0362
+    },
+    "arlrx__structural_aug": {
+     "1": 0.0232,
+     "6": 0.0224,
+     "24": 0.0331
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.0263,
+     "6": 0.0253,
+     "24": 0.0374
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "lstm": {
+     "1": 0.0923,
+     "6": 0.0923,
+     "24": 0.0923
+    },
+    "cnn_lstm": {
+     "1": 0.1469,
+     "6": 0.1469,
+     "24": 0.1469
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 15672,
+    "seasonal_naive_24": 15635,
+    "linear_regression": 129414,
+    "ridge": 129416,
+    "elastic_net": 129721,
+    "arima": 131463,
+    "prophet": 131444,
+    "xgboost": 103799,
+    "lightgbm": 131401,
+    "arlrx__linear": 759802,
+    "arlrx__structural": 599550,
+    "arlrx__struct_linear": 754293,
+    "arlrx__linear_aug": 761106,
+    "arlrx__structural_aug": 615653,
+    "arlrx__struct_linear_aug": 761218,
+    "lstm": 130995,
+    "cnn_lstm": 131055,
+    "kang__xgboost+lstm": 262711
+   }
+  },
+  "bj12__o3": {
+   "scale": 1.4,
+   "fit_units": 368640,
+   "pred_rows_upper": 52704,
+   "train_h": 28512,
+   "val_h": 2208,
+   "test_h": 2184,
+   "sites": 12,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0002,
+     "6": 0.0002,
+     "24": 0.0001
+    },
+    "seasonal_naive_24": {
+     "1": 0.0007,
+     "6": 0.0007,
+     "24": 0.0007
+    },
+    "linear_regression": {
+     "1": 0.0051,
+     "6": 0.0051,
+     "24": 0.0048
+    },
+    "ridge": {
+     "1": 0.0079,
+     "6": 0.0081,
+     "24": 0.0073
+    },
+    "elastic_net": {
+     "1": 0.0653,
+     "6": 0.1178,
+     "24": 0.1134
+    },
+    "arima": {
+     "1": 0.4744,
+     "6": 0.0126,
+     "24": 0.0119
+    },
+    "prophet": {
+     "1": 0.2564,
+     "6": 0.2702,
+     "24": 0.3394
+    },
+    "xgboost": {
+     "1": 0.1347,
+     "6": 0.1242,
+     "24": 0.1575
+    },
+    "lightgbm": {
+     "1": 0.081,
+     "6": 0.0754,
+     "24": 0.1254
+    },
+    "arlrx__linear": {
+     "1": 0.1462,
+     "6": 0.1411,
+     "24": 0.2081
+    },
+    "arlrx__structural": {
+     "1": 0.1427,
+     "6": 0.1378,
+     "24": 0.2032
+    },
+    "arlrx__struct_linear": {
+     "1": 0.1623,
+     "6": 0.1567,
+     "24": 0.2311
+    },
+    "arlrx__linear_aug": {
+     "1": 0.1647,
+     "6": 0.159,
+     "24": 0.2346
+    },
+    "arlrx__structural_aug": {
+     "1": 0.1508,
+     "6": 0.1455,
+     "24": 0.2147
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.1704,
+     "6": 0.1645,
+     "24": 0.2427
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0002,
+     "6": 0.0002,
+     "24": 0.0002
+    },
+    "lstm": {
+     "1": 0.5987,
+     "6": 0.5987,
+     "24": 0.5987
+    },
+    "cnn_lstm": {
+     "1": 0.9531,
+     "6": 0.9531,
+     "24": 0.9531
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 63034,
+    "seasonal_naive_24": 62885,
+    "linear_regression": 520502,
+    "ridge": 520508,
+    "elastic_net": 521737,
+    "arima": 528743,
+    "prophet": 528666,
+    "xgboost": 417480,
+    "lightgbm": 528492,
+    "arlrx__linear": 3055910,
+    "arlrx__structural": 2411379,
+    "arlrx__struct_linear": 3033751,
+    "arlrx__linear_aug": 3061155,
+    "arlrx__structural_aug": 2476144,
+    "arlrx__struct_linear_aug": 3061603,
+    "lstm": 526859,
+    "cnn_lstm": 527102,
+    "kang__xgboost+lstm": 1056619
+   }
+  },
+  "five-Chengdu__o3": {
+   "scale": 0.241,
+   "fit_units": 63432,
+   "pred_rows_upper": 13248,
+   "train_h": 18936,
+   "val_h": 2208,
+   "test_h": 2208,
+   "sites": 3,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "seasonal_naive_24": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "linear_regression": {
+     "1": 0.0009,
+     "6": 0.0009,
+     "24": 0.0008
+    },
+    "ridge": {
+     "1": 0.0014,
+     "6": 0.0014,
+     "24": 0.0013
+    },
+    "elastic_net": {
+     "1": 0.0112,
+     "6": 0.0203,
+     "24": 0.0195
+    },
+    "arima": {
+     "1": 0.0816,
+     "6": 0.0022,
+     "24": 0.002
+    },
+    "prophet": {
+     "1": 0.0441,
+     "6": 0.0465,
+     "24": 0.0584
+    },
+    "xgboost": {
+     "1": 0.0232,
+     "6": 0.0214,
+     "24": 0.0271
+    },
+    "lightgbm": {
+     "1": 0.0139,
+     "6": 0.013,
+     "24": 0.0216
+    },
+    "arlrx__linear": {
+     "1": 0.0251,
+     "6": 0.0243,
+     "24": 0.0358
+    },
+    "arlrx__structural": {
+     "1": 0.0246,
+     "6": 0.0237,
+     "24": 0.035
+    },
+    "arlrx__struct_linear": {
+     "1": 0.0279,
+     "6": 0.027,
+     "24": 0.0398
+    },
+    "arlrx__linear_aug": {
+     "1": 0.0283,
+     "6": 0.0274,
+     "24": 0.0404
+    },
+    "arlrx__structural_aug": {
+     "1": 0.0259,
+     "6": 0.025,
+     "24": 0.0369
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.0293,
+     "6": 0.0283,
+     "24": 0.0418
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "lstm": {
+     "1": 0.103,
+     "6": 0.103,
+     "24": 0.103
+    },
+    "cnn_lstm": {
+     "1": 0.164,
+     "6": 0.164,
+     "24": 0.164
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 15844,
+    "seasonal_naive_24": 15807,
+    "linear_regression": 130836,
+    "ridge": 130838,
+    "elastic_net": 131147,
+    "arima": 132908,
+    "prophet": 132888,
+    "xgboost": 104940,
+    "lightgbm": 132845,
+    "arlrx__linear": 768152,
+    "arlrx__structural": 606139,
+    "arlrx__struct_linear": 762582,
+    "arlrx__linear_aug": 769470,
+    "arlrx__structural_aug": 622418,
+    "arlrx__struct_linear_aug": 769583,
+    "lstm": 132434,
+    "cnn_lstm": 132495,
+    "kang__xgboost+lstm": 265598
+   }
+  },
+  "five-Guangzhou__o3": {
+   "scale": 0.161,
+   "fit_units": 42288,
+   "pred_rows_upper": 8832,
+   "train_h": 18936,
+   "val_h": 2208,
+   "test_h": 2208,
+   "sites": 2,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "seasonal_naive_24": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "linear_regression": {
+     "1": 0.0006,
+     "6": 0.0006,
+     "24": 0.0005
+    },
+    "ridge": {
+     "1": 0.0009,
+     "6": 0.0009,
+     "24": 0.0008
+    },
+    "elastic_net": {
+     "1": 0.0075,
+     "6": 0.0135,
+     "24": 0.013
+    },
+    "arima": {
+     "1": 0.0544,
+     "6": 0.0014,
+     "24": 0.0014
+    },
+    "prophet": {
+     "1": 0.0294,
+     "6": 0.031,
+     "24": 0.0389
+    },
+    "xgboost": {
+     "1": 0.0155,
+     "6": 0.0143,
+     "24": 0.0181
+    },
+    "lightgbm": {
+     "1": 0.0093,
+     "6": 0.0086,
+     "24": 0.0144
+    },
+    "arlrx__linear": {
+     "1": 0.0168,
+     "6": 0.0162,
+     "24": 0.0239
+    },
+    "arlrx__structural": {
+     "1": 0.0164,
+     "6": 0.0158,
+     "24": 0.0233
+    },
+    "arlrx__struct_linear": {
+     "1": 0.0186,
+     "6": 0.018,
+     "24": 0.0265
+    },
+    "arlrx__linear_aug": {
+     "1": 0.0189,
+     "6": 0.0182,
+     "24": 0.0269
+    },
+    "arlrx__structural_aug": {
+     "1": 0.0173,
+     "6": 0.0167,
+     "24": 0.0246
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.0195,
+     "6": 0.0189,
+     "24": 0.0278
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "lstm": {
+     "1": 0.0687,
+     "6": 0.0687,
+     "24": 0.0687
+    },
+    "cnn_lstm": {
+     "1": 0.1093,
+     "6": 0.1093,
+     "24": 0.1093
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 10563,
+    "seasonal_naive_24": 10538,
+    "linear_regression": 87224,
+    "ridge": 87225,
+    "elastic_net": 87431,
+    "arima": 88605,
+    "prophet": 88592,
+    "xgboost": 69960,
+    "lightgbm": 88563,
+    "arlrx__linear": 512101,
+    "arlrx__structural": 404092,
+    "arlrx__struct_linear": 508388,
+    "arlrx__linear_aug": 512980,
+    "arlrx__structural_aug": 414945,
+    "arlrx__struct_linear_aug": 513055,
+    "lstm": 88289,
+    "cnn_lstm": 88330,
+    "kang__xgboost+lstm": 177065
+   }
+  },
+  "five-Shanghai__o3": {
+   "scale": 0.241,
+   "fit_units": 63432,
+   "pred_rows_upper": 13248,
+   "train_h": 18936,
+   "val_h": 2208,
+   "test_h": 2208,
+   "sites": 3,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "seasonal_naive_24": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "linear_regression": {
+     "1": 0.0009,
+     "6": 0.0009,
+     "24": 0.0008
+    },
+    "ridge": {
+     "1": 0.0014,
+     "6": 0.0014,
+     "24": 0.0013
+    },
+    "elastic_net": {
+     "1": 0.0112,
+     "6": 0.0203,
+     "24": 0.0195
+    },
+    "arima": {
+     "1": 0.0816,
+     "6": 0.0022,
+     "24": 0.002
+    },
+    "prophet": {
+     "1": 0.0441,
+     "6": 0.0465,
+     "24": 0.0584
+    },
+    "xgboost": {
+     "1": 0.0232,
+     "6": 0.0214,
+     "24": 0.0271
+    },
+    "lightgbm": {
+     "1": 0.0139,
+     "6": 0.013,
+     "24": 0.0216
+    },
+    "arlrx__linear": {
+     "1": 0.0251,
+     "6": 0.0243,
+     "24": 0.0358
+    },
+    "arlrx__structural": {
+     "1": 0.0246,
+     "6": 0.0237,
+     "24": 0.035
+    },
+    "arlrx__struct_linear": {
+     "1": 0.0279,
+     "6": 0.027,
+     "24": 0.0398
+    },
+    "arlrx__linear_aug": {
+     "1": 0.0283,
+     "6": 0.0274,
+     "24": 0.0404
+    },
+    "arlrx__structural_aug": {
+     "1": 0.0259,
+     "6": 0.025,
+     "24": 0.0369
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.0293,
+     "6": 0.0283,
+     "24": 0.0418
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "lstm": {
+     "1": 0.103,
+     "6": 0.103,
+     "24": 0.103
+    },
+    "cnn_lstm": {
+     "1": 0.164,
+     "6": 0.164,
+     "24": 0.164
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 15844,
+    "seasonal_naive_24": 15807,
+    "linear_regression": 130836,
+    "ridge": 130838,
+    "elastic_net": 131147,
+    "arima": 132908,
+    "prophet": 132888,
+    "xgboost": 104940,
+    "lightgbm": 132845,
+    "arlrx__linear": 768152,
+    "arlrx__structural": 606139,
+    "arlrx__struct_linear": 762582,
+    "arlrx__linear_aug": 769470,
+    "arlrx__structural_aug": 622418,
+    "arlrx__struct_linear_aug": 769583,
+    "lstm": 132434,
+    "cnn_lstm": 132495,
+    "kang__xgboost+lstm": 265598
+   }
+  },
+  "bj12__o4": {
+   "scale": 1.5,
+   "fit_units": 394848,
+   "pred_rows_upper": 52128,
+   "train_h": 30720,
+   "val_h": 2184,
+   "test_h": 2160,
+   "sites": 12,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0002,
+     "6": 0.0002,
+     "24": 0.0002
+    },
+    "seasonal_naive_24": {
+     "1": 0.0008,
+     "6": 0.0008,
+     "24": 0.0007
+    },
+    "linear_regression": {
+     "1": 0.0055,
+     "6": 0.0055,
+     "24": 0.0051
+    },
+    "ridge": {
+     "1": 0.0084,
+     "6": 0.0087,
+     "24": 0.0079
+    },
+    "elastic_net": {
+     "1": 0.0699,
+     "6": 0.1262,
+     "24": 0.1214
+    },
+    "arima": {
+     "1": 0.5081,
+     "6": 0.0135,
+     "24": 0.0127
+    },
+    "prophet": {
+     "1": 0.2746,
+     "6": 0.2894,
+     "24": 0.3636
+    },
+    "xgboost": {
+     "1": 0.1443,
+     "6": 0.1331,
+     "24": 0.1687
+    },
+    "lightgbm": {
+     "1": 0.0868,
+     "6": 0.0807,
+     "24": 0.1343
+    },
+    "arlrx__linear": {
+     "1": 0.1565,
+     "6": 0.1511,
+     "24": 0.2229
+    },
+    "arlrx__structural": {
+     "1": 0.1529,
+     "6": 0.1475,
+     "24": 0.2177
+    },
+    "arlrx__struct_linear": {
+     "1": 0.1738,
+     "6": 0.1678,
+     "24": 0.2476
+    },
+    "arlrx__linear_aug": {
+     "1": 0.1765,
+     "6": 0.1703,
+     "24": 0.2513
+    },
+    "arlrx__structural_aug": {
+     "1": 0.1615,
+     "6": 0.1559,
+     "24": 0.23
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.1825,
+     "6": 0.1762,
+     "24": 0.2599
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0003,
+     "6": 0.0003,
+     "24": 0.0003
+    },
+    "lstm": {
+     "1": 0.6412,
+     "6": 0.6412,
+     "24": 0.6412
+    },
+    "cnn_lstm": {
+     "1": 1.0209,
+     "6": 1.0209,
+     "24": 1.0209
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 62345,
+    "seasonal_naive_24": 62198,
+    "linear_regression": 514814,
+    "ridge": 514819,
+    "elastic_net": 516035,
+    "arima": 522964,
+    "prophet": 522888,
+    "xgboost": 412917,
+    "lightgbm": 522716,
+    "arlrx__linear": 3022512,
+    "arlrx__structural": 2385026,
+    "arlrx__struct_linear": 3000596,
+    "arlrx__linear_aug": 3027700,
+    "arlrx__structural_aug": 2449082,
+    "arlrx__struct_linear_aug": 3028143,
+    "lstm": 521101,
+    "cnn_lstm": 521342,
+    "kang__xgboost+lstm": 1045071
+   }
+  },
+  "five-Chengdu__o4": {
+   "scale": 0.266,
+   "fit_units": 70056,
+   "pred_rows_upper": 13176,
+   "train_h": 21144,
+   "val_h": 2208,
+   "test_h": 2184,
+   "sites": 3,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "seasonal_naive_24": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "linear_regression": {
+     "1": 0.001,
+     "6": 0.001,
+     "24": 0.0009
+    },
+    "ridge": {
+     "1": 0.0015,
+     "6": 0.0015,
+     "24": 0.0014
+    },
+    "elastic_net": {
+     "1": 0.0124,
+     "6": 0.0224,
+     "24": 0.0215
+    },
+    "arima": {
+     "1": 0.0902,
+     "6": 0.0024,
+     "24": 0.0023
+    },
+    "prophet": {
+     "1": 0.0487,
+     "6": 0.0514,
+     "24": 0.0645
+    },
+    "xgboost": {
+     "1": 0.0256,
+     "6": 0.0236,
+     "24": 0.0299
+    },
+    "lightgbm": {
+     "1": 0.0154,
+     "6": 0.0143,
+     "24": 0.0238
+    },
+    "arlrx__linear": {
+     "1": 0.0278,
+     "6": 0.0268,
+     "24": 0.0396
+    },
+    "arlrx__structural": {
+     "1": 0.0271,
+     "6": 0.0262,
+     "24": 0.0386
+    },
+    "arlrx__struct_linear": {
+     "1": 0.0308,
+     "6": 0.0298,
+     "24": 0.0439
+    },
+    "arlrx__linear_aug": {
+     "1": 0.0313,
+     "6": 0.0302,
+     "24": 0.0446
+    },
+    "arlrx__structural_aug": {
+     "1": 0.0286,
+     "6": 0.0277,
+     "24": 0.0408
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.0324,
+     "6": 0.0313,
+     "24": 0.0461
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "lstm": {
+     "1": 0.1138,
+     "6": 0.1138,
+     "24": 0.1138
+    },
+    "cnn_lstm": {
+     "1": 0.1811,
+     "6": 0.1811,
+     "24": 0.1811
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 15758,
+    "seasonal_naive_24": 15721,
+    "linear_regression": 130125,
+    "ridge": 130127,
+    "elastic_net": 130434,
+    "arima": 132185,
+    "prophet": 132166,
+    "xgboost": 104370,
+    "lightgbm": 132123,
+    "arlrx__linear": 763977,
+    "arlrx__structural": 602844,
+    "arlrx__struct_linear": 758437,
+    "arlrx__linear_aug": 765288,
+    "arlrx__structural_aug": 619036,
+    "arlrx__struct_linear_aug": 765400,
+    "lstm": 131714,
+    "cnn_lstm": 131775,
+    "kang__xgboost+lstm": 264154
+   }
+  },
+  "five-Guangzhou__o4": {
+   "scale": 0.177,
+   "fit_units": 46704,
+   "pred_rows_upper": 8784,
+   "train_h": 21144,
+   "val_h": 2208,
+   "test_h": 2184,
+   "sites": 2,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "seasonal_naive_24": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "linear_regression": {
+     "1": 0.0006,
+     "6": 0.0006,
+     "24": 0.0006
+    },
+    "ridge": {
+     "1": 0.001,
+     "6": 0.001,
+     "24": 0.0009
+    },
+    "elastic_net": {
+     "1": 0.0083,
+     "6": 0.0149,
+     "24": 0.0144
+    },
+    "arima": {
+     "1": 0.0601,
+     "6": 0.0016,
+     "24": 0.0015
+    },
+    "prophet": {
+     "1": 0.0325,
+     "6": 0.0342,
+     "24": 0.043
+    },
+    "xgboost": {
+     "1": 0.0171,
+     "6": 0.0157,
+     "24": 0.02
+    },
+    "lightgbm": {
+     "1": 0.0103,
+     "6": 0.0096,
+     "24": 0.0159
+    },
+    "arlrx__linear": {
+     "1": 0.0185,
+     "6": 0.0179,
+     "24": 0.0264
+    },
+    "arlrx__structural": {
+     "1": 0.0181,
+     "6": 0.0175,
+     "24": 0.0257
+    },
+    "arlrx__struct_linear": {
+     "1": 0.0206,
+     "6": 0.0198,
+     "24": 0.0293
+    },
+    "arlrx__linear_aug": {
+     "1": 0.0209,
+     "6": 0.0201,
+     "24": 0.0297
+    },
+    "arlrx__structural_aug": {
+     "1": 0.0191,
+     "6": 0.0184,
+     "24": 0.0272
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.0216,
+     "6": 0.0208,
+     "24": 0.0307
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "lstm": {
+     "1": 0.0758,
+     "6": 0.0758,
+     "24": 0.0758
+    },
+    "cnn_lstm": {
+     "1": 0.1208,
+     "6": 0.1208,
+     "24": 0.1208
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 10505,
+    "seasonal_naive_24": 10480,
+    "linear_regression": 86750,
+    "ridge": 86751,
+    "elastic_net": 86956,
+    "arima": 88123,
+    "prophet": 88111,
+    "xgboost": 69580,
+    "lightgbm": 88082,
+    "arlrx__linear": 509318,
+    "arlrx__structural": 401896,
+    "arlrx__struct_linear": 505625,
+    "arlrx__linear_aug": 510192,
+    "arlrx__structural_aug": 412690,
+    "arlrx__struct_linear_aug": 510267,
+    "lstm": 87809,
+    "cnn_lstm": 87850,
+    "kang__xgboost+lstm": 176103
+   }
+  },
+  "five-Shanghai__o4": {
+   "scale": 0.266,
+   "fit_units": 70056,
+   "pred_rows_upper": 13176,
+   "train_h": 21144,
+   "val_h": 2208,
+   "test_h": 2184,
+   "sites": 3,
+   "hours_per_seed_and_horizon": {
+    "persistence": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "seasonal_naive_24": {
+     "1": 0.0001,
+     "6": 0.0001,
+     "24": 0.0001
+    },
+    "linear_regression": {
+     "1": 0.001,
+     "6": 0.001,
+     "24": 0.0009
+    },
+    "ridge": {
+     "1": 0.0015,
+     "6": 0.0015,
+     "24": 0.0014
+    },
+    "elastic_net": {
+     "1": 0.0124,
+     "6": 0.0224,
+     "24": 0.0215
+    },
+    "arima": {
+     "1": 0.0902,
+     "6": 0.0024,
+     "24": 0.0023
+    },
+    "prophet": {
+     "1": 0.0487,
+     "6": 0.0514,
+     "24": 0.0645
+    },
+    "xgboost": {
+     "1": 0.0256,
+     "6": 0.0236,
+     "24": 0.0299
+    },
+    "lightgbm": {
+     "1": 0.0154,
+     "6": 0.0143,
+     "24": 0.0238
+    },
+    "arlrx__linear": {
+     "1": 0.0278,
+     "6": 0.0268,
+     "24": 0.0396
+    },
+    "arlrx__structural": {
+     "1": 0.0271,
+     "6": 0.0262,
+     "24": 0.0386
+    },
+    "arlrx__struct_linear": {
+     "1": 0.0308,
+     "6": 0.0298,
+     "24": 0.0439
+    },
+    "arlrx__linear_aug": {
+     "1": 0.0313,
+     "6": 0.0302,
+     "24": 0.0446
+    },
+    "arlrx__structural_aug": {
+     "1": 0.0286,
+     "6": 0.0277,
+     "24": 0.0408
+    },
+    "arlrx__struct_linear_aug": {
+     "1": 0.0324,
+     "6": 0.0313,
+     "24": 0.0461
+    },
+    "kang__xgboost+lstm": {
+     "1": 0.0,
+     "6": 0.0,
+     "24": 0.0
+    },
+    "lstm": {
+     "1": 0.1138,
+     "6": 0.1138,
+     "24": 0.1138
+    },
+    "cnn_lstm": {
+     "1": 0.1811,
+     "6": 0.1811,
+     "24": 0.1811
+    }
+   },
+   "bytes_per_job": {
+    "persistence": 15758,
+    "seasonal_naive_24": 15721,
+    "linear_regression": 130125,
+    "ridge": 130127,
+    "elastic_net": 130434,
+    "arima": 132185,
+    "prophet": 132166,
+    "xgboost": 104370,
+    "lightgbm": 132123,
+    "arlrx__linear": 763977,
+    "arlrx__structural": 602844,
+    "arlrx__struct_linear": 758437,
+    "arlrx__linear_aug": 765288,
+    "arlrx__structural_aug": 619036,
+    "arlrx__struct_linear_aug": 765400,
+    "lstm": 131714,
+    "cnn_lstm": 131775,
+    "kang__xgboost+lstm": 264154
+   }
+  }
+ },
+ "maximal_plan": {
+  "description": "every model and AR-LRX variant; trees and AR-LRX x 5 seeds; neural and Kang x 3 seeds; 3 horizons; main + 4 origins; Beijing and three UCI 394 cities",
+  "hours_by_model": {
+   "cnn_lstm": 60.5,
+   "lstm": 38.0,
+   "arlrx__struct_linear_aug": 20.4,
+   "arlrx__linear_aug": 19.7,
+   "arlrx__struct_linear": 19.4,
+   "arlrx__structural_aug": 18.0,
+   "arlrx__linear": 17.5,
+   "arlrx__structural": 17.1,
+   "xgboost": 14.7,
+   "lightgbm": 9.9,
+   "prophet": 6.1,
+   "arima": 3.5,
+   "elastic_net": 2.1,
+   "ridge": 0.2,
+   "linear_regression": 0.1,
+   "seasonal_naive_24": 0.0,
+   "kang__xgboost+lstm": 0.0,
+   "persistence": 0.0
+  },
+  "hours_by_dataset": {
+   "bj12": 169.1,
+   "five-Chengdu": 29.2,
+   "five-Guangzhou": 19.5,
+   "five-Shanghai": 29.2
+  },
+  "total_hours": 247.1,
+  "disk_gb": 3.05
+ }
+}

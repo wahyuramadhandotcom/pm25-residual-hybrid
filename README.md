@@ -5,10 +5,11 @@ first-stage model plus gated XGBoost correction of its cross-fitted residuals) f
 PM2.5, with a residual-condition analysis by station, season, horizon and heavy-pollution
 episode. Primary data: 12 Beijing stations. Confirmation: Shanghai and Guangzhou.
 
-Status: Stage 1 (data, audit, scope) and Stage 2 (model code, comparators) complete;
-Stage 2b (physical inputs, target scale, on the pseudo split only) in progress.
-See `docs/decision_log.md` (D1 onwards), `reports/audit/audit_report.md`,
-`reports/stage2/check.json` and `reports/stage2b/stage2b_report.md`.
+Status: Stage 1 (data, audit, scope), Stage 2 (model code, comparators) and Stage 2b
+(development on the pseudo split) complete; Stage 3 (runner, timing pilot,
+pre-registration) in progress. See `docs/decision_log.md` (D1 onwards),
+`reports/audit/audit_report.md`, `reports/stage2/check.json`,
+`reports/stage2b/stage2b_report.md` and `reports/stage3/`.
 
 ## Data
 
@@ -36,7 +37,14 @@ python tools\stage2b_dev.py --step A      # then B, then C (D33); about 25 min e
 python tools\stage2b_conformal.py             # 2b-3 (D39); needs the cache of steps A, B
 python tools\stage2b_warning.py               # 2b-4 (D41); same cache
 python tools\stage2b_report.py
+python tools\stage3_run.py run --plan pilot_core      # timing pilot, part core (D47); resumable
+python tools\stage3_run.py run --plan pilot_neural    # part neural (early stopping)
+python tools\stage3_run.py verify                     # SHA-256 of every stored file (D46)
+python tools\stage3_timing.py                         # reports/stage3/timing.json, budget
 ```
+
+The runner refuses the real splits and the UCI 394 designs until the pre-registration tag
+`stage3-prereg` is on the checked-out commit's history and the tracked files are clean (D46).
 
 `external/sag` is the code of an earlier pre-registered gating study (tag results-v1); it
 pins the published AR-LRX code (v1.0-dissertation-code) as its own submodule. Both are
@@ -73,6 +81,10 @@ tools/stage2b_dev.py     Stage 2b steps A-C on the Beijing pseudo split, rule of
 tools/stage2b_conformal.py  2b-3 interval evaluation from the cached pseudo-split fits (D39)
 tools/stage2b_warning.py  2b-4 warning evaluation from the cached pseudo-split fits (D41)
 tools/stage2b_report.py  reports/stage2b/stage2b_report.md from the step files
+configs/runs.yaml        Stage 3 plans, timing split, seeds, pre-registration guard (D46, D47)
+src/pm25l1/runner.py     Stage 3 runner: prediction store, SHA-256 manifest, resume, guard
+tools/stage3_run.py      run / status / verify a plan (results/<run>/, not committed)
+tools/stage3_timing.py   timing pilot summary and budget extrapolation (D47)
 tests/                   leakage, integrity and model tests
 docs/decision_log.md     decisions D1 onwards
 ```

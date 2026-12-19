@@ -7,3 +7,5 @@ data/raw/
 data/interim/
 data/processed/*.parquet
 reports/stage2b/cache/
+# Stage 3 prediction store (D46); archived separately, manifests copied to reports/
+results/
