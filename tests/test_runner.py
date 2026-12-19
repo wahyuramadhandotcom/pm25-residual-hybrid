@@ -183,3 +183,34 @@ def test_guard_runs_before_any_fit(tmp_path):
     with pytest.raises(R.GuardError):
         R.run_jobs(jobs, tmp_path / "run", runs, repo=tmp_path, log=lambda *a, **k: None)
     assert not (tmp_path / "run").exists()
+
+
+# ------------------------------------------------------------------ neural schedule (D49)
+@pytest.mark.skipif(not PANEL.exists(), reason="processed panel not built")
+def test_site_epoch_schedule_equals_published_for_one_site():
+    """With one site, a check every ceil(n / batch) batches is one epoch, so schedule S must
+    reproduce the published schedule P bit for bit (same shuffles, checks and refit)."""
+    import copy
+    from pm25l1.design import build_design, load_models_config, load_panel
+    from pm25l1.models.neural import checks_per_site_epoch, run_neural
+    mcfg = load_models_config()
+    p = load_panel("bj12")
+    p = p[p["site"] == "Dongsi"].reset_index(drop=True)
+    d = build_design("bj12", 1, "pseudo", panel=p, mcfg=mcfg)
+    out = {}
+    for sched in ("epoch", "site_epoch"):
+        m = copy.deepcopy(mcfg)
+        m["models"]["lstm"].update({"max_epochs": 2, "schedule": sched, "hidden": 16})
+        out[sched] = run_neural(d, p, m, "lstm", seeds=[42])
+    a, b = out["epoch"], out["site_epoch"]
+    assert np.array_equal(a.val_pred, b.val_pred) and np.array_equal(a.test_pred, b.test_pred)
+    ps = b.extra["per_seed"][42]
+    n_tr = int((d.frame["block"] == "train").sum())
+    assert ps["batches_per_check"] == checks_per_site_epoch(n_tr, 1, 64) == int(np.ceil(n_tr / 64))
+    assert ps["best_epoch"] == a.extra["per_seed"][42]["best_epoch"]
+
+
+def test_site_epoch_batches():
+    from pm25l1.models.neural import checks_per_site_epoch
+    assert checks_per_site_epoch(240_000, 12, 64) == 313
+    assert checks_per_site_epoch(10, 12, 64) == 1

@@ -9,7 +9,10 @@ is joined to the last recurrent state, so one pooled model serves all sites and 
 calendar of the horizon (D24). Target standardised with training statistics.
 
 Protocol: early stopping on validation MSE (patience, max epochs); then one refit on
-training + validation for the selected number of epochs; test predicted once. Seeds are
+training + validation for the selected number of epochs; test predicted once.
+Schedule (D49): `schedule: epoch` (published, default) checks after every epoch;
+`schedule: site_epoch` checks every ceil(n_fit / (n_sites x batch)) batches, with patience and
+maximum counted in checks. The published path is unchanged. Seeds are
 set for Python, NumPy and PyTorch, and deterministic algorithms are enforced.
 """
 from __future__ import annotations
@@ -168,6 +171,62 @@ def _fit(kind, cfg, arr, pos, first, static, y, mask_fit, mask_val, window, epoc
     return net, best_ep, hist
 
 
+def checks_per_site_epoch(n_rows: int, n_sites: int, batch_size: int) -> int:
+    """Batches per validation check under the site-epoch schedule (D49)."""
+    return max(1, int(np.ceil(n_rows / (n_sites * batch_size))))
+
+
+def _fit_site_epochs(kind, cfg, arr, pos, first, static, y, mask_fit, mask_val, window,
+                     checks_fixed, seed, threads, n_sites):
+    """Candidate schedule S of D49: a validation check every k batches, k = one pass over one
+    site's worth of rows; patience and maximum counted in checks. Everything else as `_fit`."""
+    import torch
+    _set_seed(seed, threads)
+    net = _make_net(kind, arr.shape[1], static.shape[1], cfg)
+    opt = torch.optim.Adam(net.parameters(), lr=cfg["learning_rate"])
+    lossf = torch.nn.MSELoss()
+    rng = np.random.default_rng(seed)
+    fit_idx = np.nonzero(mask_fit)[0]
+    val_idx = np.nonzero(mask_val)[0] if mask_val is not None else None
+    bs = cfg["batch_size"]
+    k = checks_per_site_epoch(len(fit_idx), n_sites, bs)
+
+    def stream():
+        while True:                                  # reshuffle at every pass over the rows
+            for b in _batches(len(fit_idx), bs, rng):
+                yield fit_idx[b]
+
+    batches = stream()
+    best, best_c, best_state, wait, hist = np.inf, 0, None, 0, []
+    n_checks = checks_fixed or cfg["max_epochs"]
+    for c in range(1, n_checks + 1):
+        net.train()
+        for _ in range(k):
+            ii = next(batches)
+            xb = torch.from_numpy(_gather(arr, pos[ii], first[ii], window))
+            sb = torch.from_numpy(static[ii])
+            yb = torch.from_numpy(y[ii])
+            opt.zero_grad()
+            loss = lossf(net(xb, sb), yb)
+            loss.backward()
+            opt.step()
+        if val_idx is None:
+            continue
+        pv = _predict(net, arr, pos[val_idx], first[val_idx], static[val_idx], window)
+        mse = float(np.mean((pv - y[val_idx]) ** 2))
+        hist.append(mse)
+        if mse < best:
+            best, best_c, wait = mse, c, 0
+            best_state = {kk: v.detach().clone() for kk, v in net.state_dict().items()}
+        else:
+            wait += 1
+            if wait >= cfg["patience"]:
+                break
+    if best_state is not None:
+        net.load_state_dict(best_state)
+    return net, best_c, hist, k
+
+
 def _predict(net, arr, pos, first, static, window, bs=4096):
     import torch
     net.eval()
@@ -195,13 +254,26 @@ def run_neural(design, panel, mcfg, kind: str, seeds=None, threads: int | None =
         y = ((y_raw - mu) / sd).astype(np.float32)
         va, te, tv = blk == "validation", blk == "test", blk != "test"
         per_seed = {}
+        schedule = cfg.get("schedule", "epoch")              # D49: "epoch" (published) or "site_epoch"
+        n_sites = int(fr["site_code"].nunique())
         for sd_ in seeds:
-            net, ep, hist = _fit(kind, cfg, arr, pos, first, static, y, tr, va, window, None, sd_, threads)
-            pv = _predict(net, arr, pos[va], first[va], static[va], window) * sd + mu
-            net2, _, _ = _fit(kind, cfg, arr, pos, first, static, y, tv, None, window, max(ep, 1), sd_, threads)
+            if schedule == "epoch":
+                net, ep, hist = _fit(kind, cfg, arr, pos, first, static, y, tr, va, window, None, sd_, threads)
+                pv = _predict(net, arr, pos[va], first[va], static[va], window) * sd + mu
+                net2, _, _ = _fit(kind, cfg, arr, pos, first, static, y, tv, None, window, max(ep, 1), sd_, threads)
+                extra_s = {}
+            elif schedule == "site_epoch":
+                net, ep, hist, k = _fit_site_epochs(kind, cfg, arr, pos, first, static, y, tr, va, window,
+                                                    None, sd_, threads, n_sites)
+                pv = _predict(net, arr, pos[va], first[va], static[va], window) * sd + mu
+                net2, _, _, k2 = _fit_site_epochs(kind, cfg, arr, pos, first, static, y, tv, None, window,
+                                                  max(ep, 1), sd_, threads, n_sites)
+                extra_s = {"batches_per_check": k, "batches_per_check_refit": k2}
+            else:
+                raise ValueError(f"unknown neural schedule {schedule!r}")
             pt = _predict(net2, arr, pos[te], first[te], static[te], window) * sd + mu
             per_seed[sd_] = {"val": np.maximum(pv, 0.0), "test": np.maximum(pt, 0.0),
-                             "best_epoch": ep, "val_curve": hist}
+                             "best_epoch": ep, "val_curve": hist, "schedule": schedule, **extra_s}
     s0 = seeds[0]
     return Result(kind, per_seed[s0]["val"], per_seed[s0]["test"],
                   params={k: cfg[k] for k in cfg if k != "source"}, runtime_s=t.s,

@@ -986,3 +986,42 @@ the timing pilot reads run times, row counts and file sizes only.
   (Beijing 169 h, Shanghai 29 h, Guangzhou 20 h, Chengdu 29 h). The six AR-LRX variants take
   112 h, the neural models 99 h (on one-epoch refits; more epochs would raise this),
   XGBoost and LightGBM 25 h. Predictions on disk about 3.1 GB.
+
+### D49. Neural training schedule: check on the pseudo split (written before it is run)
+- **Reason.** In all four neural fits of the timing pilot the validation loss was lowest
+  after the first epoch, and the refit ran one epoch (D48). L1 fits one pooled model on all
+  sites of a dataset (D24), so one epoch holds about as many rows as one pass over every
+  site's series; the published early-stopping check after every epoch is therefore coarser,
+  by about the number of sites, than a check after every pass over one site's worth of rows.
+  A comparator whose selection can only say "one epoch" may be challenged as under-trained.
+  This check decides between two schedules by a rule fixed here; nothing else of the neural
+  models is examined (no learning-rate schedule, architecture, batch or window change).
+- **Reference P (published, D24, unchanged):** validation check after every epoch; at most
+  50 epochs; patience 7; refit on training + validation for the selected number of epochs.
+- **Candidate S (site-epoch schedule):** a validation check every k batches, with
+  k = ceil(n_fit / (n_sites x batch size)), n_fit the fitted rows and n_sites the sites of the
+  design: about the updates of one pass over one site's rows. At most 50 checks, patience 7
+  checks; the rows are reshuffled at the start of every pass over the pooled rows, and the
+  stream of batches continues across checks. Refit on training + validation for the selected
+  number of checks, with k recomputed on the training + validation rows (P likewise refits
+  the selected epochs on the larger set). Architecture, optimiser, learning rate, batch size,
+  window, inputs (D34 channels) and the seed handling are those of P. Under S the longest
+  training is 50 checks, about 50 / n_sites epochs (4.2 epochs for Beijing).
+- **Data and fits.** Beijing pseudo split (D19), 12 sites, h = 1, 6, 24; LSTM and CNN-LSTM;
+  seeds 42 and 123 (the first two neural seeds of D24); 24 fits. P is run by the unchanged
+  code path, which must reproduce its earlier predictions bit for bit (test).
+- **Statistic.** For model m, horizon h and block b (pseudo-validation, pseudo-test):
+  RMSE(m, h, b) = mean over the two seeds of the per-seed RMSE in ug/m3;
+  d(m, h, b) = RMSE_S / RMSE_P - 1; D(h, b) = mean of d over the two models.
+- **Rule.** S is adopted for both neural models in every confirmatory run when D(h, b) < 0
+  for at least two of the three horizons on the pseudo-validation block AND on the
+  pseudo-test block (as D33, D37). The pseudo-validation block also chooses the stopping
+  point under both schedules, so the pseudo-test block is required as well. Otherwise P is
+  kept, and the one-epoch selection is reported as a property of the published protocol on
+  pooled data.
+- **Descriptive only:** validation curves of both schedules, selected epochs or checks,
+  run times, d and D per seed. The Kang combinations take the neural member of the adopted
+  schedule (D27).
+- **Platform.** Code checked on the cloud test machine (three sites, capped checks; numbers
+  not used); the decision rests on the Windows record (reference machine, decided on
+  20 December 2026 to stay the machine of every confirmatory run).
