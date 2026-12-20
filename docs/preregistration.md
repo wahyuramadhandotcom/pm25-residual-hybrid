@@ -12,8 +12,9 @@ edited; any change to the study is a deviation and is reported as section 12 pre
 pre-registered multi-horizon benchmark of an adaptive residual hybrid model for hourly
 PM2.5 across stations, seasons and cities.
 
-**Authors.** To be confirmed by the first author before registration (section 14).
-Corresponding author: Wahyu Ramadhan, wahyu@uinmataram.ac.id.
+**Authors.** Wahyu Ramadhan (Universitas Islam Negeri Mataram), Idham (Universitas
+Muhammadiyah Mataram), Haeruddin (Universitas Internasional Batam), Sayidina Ahmadal
+Qososyi (Bimajaya, Mataram). Corresponding author: Wahyu Ramadhan, wahyu@uinmataram.ac.id.
 
 **Code.** Repository `pm25-residual-hybrid` (this repository). Published AR-LRX code
 (v1.0-dissertation-code, 627d4f1) and the gate code of an earlier pre-registered study

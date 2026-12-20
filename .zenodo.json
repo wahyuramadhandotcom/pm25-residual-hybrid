@@ -1,0 +1,78 @@
+{
+  "upload_type": "software",
+  "title": "When does residual correction help air-quality forecasting? Pre-registration, code and run records of a multi-horizon benchmark for hourly PM2.5",
+  "description": "<p>Pre-registration (docs/preregistration.md), analysis code and run records of a pre-registered multi-horizon (1, 6, 24 h) benchmark of an adaptive residual hybrid forecaster (AR-LRX) against retrained published comparators for hourly PM2.5, with a residual-condition analysis by station, season, horizon and heavy-pollution episode. Primary data: 12 Beijing stations (UCI 501); confirmation: Shanghai and Guangzhou (UCI 394). The plan was frozen at the git tag stage3-prereg before any confirmatory run. Datasets are not redistributed; they are rebuilt from the verified UCI archives.</p>",
+  "creators": [
+    {
+      "name": "Ramadhan, Wahyu",
+      "affiliation": "Department of Information Technology, Universitas Islam Negeri Mataram, Mataram, Indonesia",
+      "orcid": "0000-0002-9764-6128"
+    },
+    {
+      "name": "Idham",
+      "affiliation": "Department of Information Systems and Technology, Universitas Muhammadiyah Mataram, Mataram 83113, Indonesia",
+      "orcid": "0009-0007-4751-2045"
+    },
+    {
+      "name": "Haeruddin",
+      "affiliation": "Department of Information Technology, Faculty of Computer Science, Universitas Internasional Batam, Batam, Indonesia",
+      "orcid": "0000-0003-0377-2244"
+    },
+    {
+      "name": "Qososyi, Sayidina Ahmadal",
+      "affiliation": "Data and Research Division, Bimajaya, Mataram, Indonesia",
+      "orcid": "0009-0009-4276-3034"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "version": "stage3-prereg",
+  "keywords": [
+    "PM2.5",
+    "air quality forecasting",
+    "multi-horizon forecasting",
+    "residual hybrid",
+    "XGBoost",
+    "pre-registration",
+    "conformal prediction",
+    "Beijing"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.24432/C5RK5G",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.24432/C52K58",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25109070",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.22266/ijies2026.1130.54",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.18280/isi.310117",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/wahyuramadhandotcom/signal-aware-gating/tree/results-v1",
+      "relation": "requires",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/wahyuramadhandotcom/arlrx-code/tree/v1.0-dissertation-code",
+      "relation": "requires",
+      "scheme": "url"
+    }
+  ]
+}
