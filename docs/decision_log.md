@@ -1073,3 +1073,28 @@ the timing pilot reads run times, row counts and file sizes only.
   carry every confirmatory hypothesis (Beijing, Shanghai, Guangzhou) about 125 h.
 - The tag is not created before the readiness items of section 14 of the draft are closed
   (analysis code tested on a dry run with masked estimates; archive metadata; approval).
+
+### D52. Registration: tag stage3-prereg and Zenodo record (written after the tag)
+- **Record.** Annotated tag `stage3-prereg` on commit cc8f008 (20 December 2026, 21:39
+  +08:00), pushed to github.com/wahyuramadhandotcom/pm25-residual-hybrid (made public for the
+  archive); GitHub release of the tag archived by Zenodo: **doi:10.5281/zenodo.25453130**
+  (version stage3-prereg, MIT, four authors as in `.zenodo.json`). No confirmatory job had
+  run: the runner refused every real split and UCI 394 design until this tag existed (D46).
+- **Deviation from section 14 of the pre-registration, recorded.** The tag was created
+  while `docs/preregistration.md` still carried the header "DRAFT, not registered" and
+  before readiness item 1 (analysis code tested on a dry run) was closed. Items 2 (licence,
+  archive metadata, authors) and 3 (approval by the first author, who created the release)
+  were closed. The file at the tag is the registered plan: its sections 1 to 13 bind as
+  written, and the header wording changes none of them. The file is not edited after the
+  tag; this entry and `README.md` state its status.
+- **Analysis code (item 1), closed after the tag under these conditions, fixed now:**
+  (1) it implements sections 9 to 11 as registered; where the text must be interpreted to be
+  coded, the reading is recorded in this log before any confirmatory prediction is scored;
+  any change of a registered element is a deviation, recorded with its reason;
+  (2) it is written and tested only on stores built from training-block data (pseudo split,
+  timing split, development origins) with every estimate masked in the tracked tables;
+  (3) it is frozen at a second tag, `stage3-analysis`, and archived as a new version of the
+  Zenodo record, before any confirmatory prediction is read for scoring.
+- **Confirmatory runs may start from this tag** (or a later commit with a clean tree, as the
+  guard requires). They store predictions and compute no error measure (D46); nothing in
+  `results/confirm/` is scored before `stage3-analysis` exists.

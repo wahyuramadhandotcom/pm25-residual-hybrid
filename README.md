@@ -9,8 +9,13 @@ Status: Stage 1 (data, audit, scope), Stage 2 (model code, comparators) and Stag
 (development on the pseudo split) complete; Stage 3 (runner, timing pilot,
 pre-registration) in progress. See `docs/decision_log.md` (D1 onwards),
 `reports/audit/audit_report.md`, `reports/stage2/check.json`,
-`reports/stage2b/stage2b_report.md`, `reports/stage3/` and the draft pre-registration
-`docs/preregistration.md`.
+`reports/stage2b/stage2b_report.md` and `reports/stage3/`.
+
+**Pre-registration.** `docs/preregistration.md`, frozen at the tag `stage3-prereg`
+(commit cc8f008, 20 December 2026) and archived on Zenodo: doi:10.5281/zenodo.25453130.
+The file's header still reads "DRAFT"; it is the registered version, and the analysis code
+is frozen afterwards at the tag `stage3-analysis` before any confirmatory result is scored
+(decision D52).
 
 ## Data
 
