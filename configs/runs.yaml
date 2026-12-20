@@ -55,3 +55,85 @@ plans:
       - {model: lstm, seeds: [42]}
       - {model: cnn_lstm, seeds: [42]}
       - {model: kang, seeds: [42], members: [xgboost, lstm]}
+
+  # ------------------------------------------------------------------------------------
+  # Confirmatory plans (pre-registration, docs/preregistration.md section 12). All write to
+  # results/confirm/ and are refused before the tag `stage3-prereg` (D46).
+  confirm_bj12:                 # primary: Beijing, four seasonal origins
+    run: confirm
+    dataset: bj12
+    splits: [o1, o2, o3, o4]
+    horizons: [1, 6, 24]
+    jobs: &all_models
+      - {model: persistence}
+      - {model: seasonal_naive_24}
+      - {model: linear_regression}
+      - {model: ridge}
+      - {model: elastic_net}
+      - {model: xgboost}
+      - {model: lightgbm}
+      - {model: arima}
+      - {model: prophet}
+      - {model: arlrx, stage1: linear, augmented: false}
+      - {model: arlrx, stage1: structural, augmented: false}
+      - {model: arlrx, stage1: struct_linear, augmented: false}
+      - {model: arlrx, stage1: linear, augmented: true}
+      - {model: arlrx, stage1: structural, augmented: true}
+      - {model: arlrx, stage1: struct_linear, augmented: true}
+      - {model: lstm}
+      - {model: cnn_lstm}
+      - {model: kang, members: [xgboost, lstm], pairs: [[42, 42], [1, 123], [2, 777]]}
+  confirm_shanghai: &city      # H5 confirmation
+    run: confirm
+    dataset: five
+    cities: [Shanghai]
+    splits: [o1, o2, o3, o4]
+    horizons: [1, 6, 24]
+    jobs: &city_models
+      - {model: persistence}
+      - {model: seasonal_naive_24}
+      - {model: linear_regression}
+      - {model: ridge}
+      - {model: elastic_net}
+      - {model: xgboost}
+      - {model: lightgbm}
+      - {model: arima}
+      - {model: prophet}
+      - {model: arlrx, stage1: linear, augmented: false}
+      - {model: arlrx, stage1: structural, augmented: false}
+      - {model: arlrx, stage1: struct_linear, augmented: false}
+      - {model: lstm}
+      - {model: cnn_lstm}
+      - {model: kang, members: [xgboost, lstm], pairs: [[42, 42], [1, 123], [2, 777]]}
+  confirm_guangzhou:
+    <<: *city
+    cities: [Guangzhou]
+  supp_chengdu:                 # supplementary city, reported separately (D5)
+    <<: *city
+    cities: [Chengdu]
+  # 70/15/15 split for continuity with the dissertation protocol (secondary)
+  main_bj12:
+    run: confirm
+    dataset: bj12
+    splits: [main]
+    horizons: [1, 6, 24]
+    jobs: *city_models
+  main_shanghai:
+    <<: *city
+    splits: [main]
+  main_guangzhou:
+    <<: *city
+    cities: [Guangzhou]
+    splits: [main]
+  # D44 sensitivity: day-of-year terms removed (tabular models and primary AR-LRX)
+  sens_nodoy_bj12:
+    run: confirm
+    dataset: bj12
+    splits: [o1, o2, o3, o4]
+    horizons: [1, 6, 24]
+    jobs:
+      - {model: linear_regression, drop_doy: 1}
+      - {model: ridge, drop_doy: 1}
+      - {model: xgboost, drop_doy: 1}
+      - {model: lightgbm, drop_doy: 1}
+      - {model: arlrx, stage1: linear, augmented: false, drop_doy: 1}

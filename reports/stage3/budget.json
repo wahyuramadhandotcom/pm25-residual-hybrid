@@ -1,0 +1,164 @@
+{
+ "rule": "D47 (cost x fit units / pilot fit units x 1.25); neural basis D50",
+ "neural_basis_s_per_fit_at_pilot_scale": {
+  "lstm": 832.0944537653994,
+  "cnn_lstm": 547.6902161928957
+ },
+ "plans": {
+  "confirm_bj12": {
+   "jobs": 672,
+   "hours": 104.5,
+   "pred_gb": 1.19,
+   "hours_by_model": {
+    "arlrx": 61.2,
+    "lstm": 14.0,
+    "cnn_lstm": 9.2,
+    "xgboost": 8.0,
+    "lightgbm": 5.4,
+    "prophet": 3.3,
+    "arima": 1.9,
+    "elastic_net": 1.1,
+    "ridge": 0.1,
+    "linear_regression": 0.1,
+    "kang": 0.0,
+    "seasonal_naive_24": 0.0,
+    "persistence": 0.0
+   }
+  },
+  "confirm_shanghai": {
+   "jobs": 492,
+   "hours": 12.3,
+   "pred_gb": 0.17,
+   "hours_by_model": {
+    "arlrx": 5.0,
+    "lstm": 2.4,
+    "cnn_lstm": 1.6,
+    "xgboost": 1.4,
+    "lightgbm": 0.9,
+    "prophet": 0.6,
+    "arima": 0.3,
+    "elastic_net": 0.2,
+    "ridge": 0.0,
+    "linear_regression": 0.0,
+    "kang": 0.0,
+    "seasonal_naive_24": 0.0,
+    "persistence": 0.0
+   }
+  },
+  "confirm_guangzhou": {
+   "jobs": 492,
+   "hours": 8.2,
+   "pred_gb": 0.11,
+   "hours_by_model": {
+    "arlrx": 3.3,
+    "lstm": 1.6,
+    "cnn_lstm": 1.0,
+    "xgboost": 0.9,
+    "lightgbm": 0.6,
+    "prophet": 0.4,
+    "arima": 0.2,
+    "elastic_net": 0.1,
+    "ridge": 0.0,
+    "linear_regression": 0.0,
+    "kang": 0.0,
+    "seasonal_naive_24": 0.0,
+    "persistence": 0.0
+   }
+  },
+  "supp_chengdu": {
+   "jobs": 492,
+   "hours": 12.3,
+   "pred_gb": 0.17,
+   "hours_by_model": {
+    "arlrx": 5.0,
+    "lstm": 2.4,
+    "cnn_lstm": 1.6,
+    "xgboost": 1.4,
+    "lightgbm": 0.9,
+    "prophet": 0.6,
+    "arima": 0.3,
+    "elastic_net": 0.2,
+    "ridge": 0.0,
+    "linear_regression": 0.0,
+    "kang": 0.0,
+    "seasonal_naive_24": 0.0,
+    "persistence": 0.0
+   }
+  },
+  "main_bj12": {
+   "jobs": 123,
+   "hours": 18.3,
+   "pred_gb": 0.4,
+   "hours_by_model": {
+    "arlrx": 7.4,
+    "lstm": 3.5,
+    "cnn_lstm": 2.3,
+    "xgboost": 2.0,
+    "lightgbm": 1.4,
+    "prophet": 0.8,
+    "arima": 0.5,
+    "elastic_net": 0.3,
+    "ridge": 0.0,
+    "linear_regression": 0.0,
+    "kang": 0.0,
+    "seasonal_naive_24": 0.0,
+    "persistence": 0.0
+   }
+  },
+  "main_shanghai": {
+   "jobs": 123,
+   "hours": 3.4,
+   "pred_gb": 0.08,
+   "hours_by_model": {
+    "arlrx": 1.4,
+    "lstm": 0.7,
+    "cnn_lstm": 0.4,
+    "xgboost": 0.4,
+    "lightgbm": 0.3,
+    "prophet": 0.2,
+    "arima": 0.1,
+    "elastic_net": 0.1,
+    "ridge": 0.0,
+    "linear_regression": 0.0,
+    "kang": 0.0,
+    "seasonal_naive_24": 0.0,
+    "persistence": 0.0
+   }
+  },
+  "main_guangzhou": {
+   "jobs": 123,
+   "hours": 2.3,
+   "pred_gb": 0.05,
+   "hours_by_model": {
+    "arlrx": 0.9,
+    "lstm": 0.4,
+    "cnn_lstm": 0.3,
+    "xgboost": 0.3,
+    "lightgbm": 0.2,
+    "prophet": 0.1,
+    "arima": 0.1,
+    "elastic_net": 0.0,
+    "ridge": 0.0,
+    "linear_regression": 0.0,
+    "kang": 0.0,
+    "seasonal_naive_24": 0.0,
+    "persistence": 0.0
+   }
+  },
+  "sens_nodoy_bj12": {
+   "jobs": 204,
+   "hours": 23.2,
+   "pred_gb": 0.25,
+   "hours_by_model": {
+    "arlrx": 9.5,
+    "xgboost": 8.0,
+    "lightgbm": 5.4,
+    "ridge": 0.1,
+    "linear_regression": 0.1
+   }
+  }
+ },
+ "total_hours": 184.6,
+ "total_pred_gb": 2.42,
+ "markdown": "| plan | jobs | hours | predictions (GB) |\n|---|---|---|---|\n| confirm_bj12 | 672 | 104.5 | 1.19 |\n| confirm_shanghai | 492 | 12.3 | 0.17 |\n| confirm_guangzhou | 492 | 8.2 | 0.11 |\n| supp_chengdu | 492 | 12.3 | 0.17 |\n| main_bj12 | 123 | 18.3 | 0.40 |\n| main_shanghai | 123 | 3.4 | 0.08 |\n| main_guangzhou | 123 | 2.3 | 0.05 |\n| sens_nodoy_bj12 | 204 | 23.2 | 0.25 |\n| total | 2721 | 184.6 | 2.42 |"
+}

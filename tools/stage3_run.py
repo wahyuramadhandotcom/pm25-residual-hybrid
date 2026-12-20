@@ -44,7 +44,8 @@ def main() -> int:
     ap.add_argument("--redo-broken", action="store_true")
     a = ap.parse_args()
     runs = load_runs_config()
-    name = a.run or ("stage3_pilot" if (a.plan or "pilot").startswith("pilot") else a.plan)
+    plan_run = ((runs.get("plans") or {}).get(a.plan) or {}).get("run") if a.plan else None
+    name = a.run or plan_run or ("stage3_pilot" if (a.plan or "pilot").startswith("pilot") else a.plan)
     run_dir = RESULTS / name
     if a.command == "verify":
         rep = verify(run_dir)

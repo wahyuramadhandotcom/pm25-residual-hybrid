@@ -40,7 +40,8 @@ NEURAL = ("lstm", "cnn_lstm")
 DETERMINISTIC = ("persistence", "seasonal_naive_24", "linear_regression", "ridge", "elastic_net",
                  "arima", "prophet")
 ALL_MODELS = DETERMINISTIC + SEED_DEPENDENT + NEURAL + ("kang",)
-OPTION_KEYS = ("max_epochs", "patience")
+OPTION_KEYS = ("max_epochs", "patience", "drop_doy")
+DESIGN_OPTIONS = {"drop_doy": ("target_doy_sin", "target_doy_cos")}   # D44 sensitivity: columns removed
 ROW_COLUMNS = ("site", "site_code", "origin", "target_ts", "part", "y", "y_origin")
 
 
@@ -66,6 +67,7 @@ class Job:
     sites: tuple | None = None
     options: tuple = ()                 # sorted (key, value) pairs, e.g. (("max_epochs", 3),)
     members: tuple | None = None        # Kang members
+    member_seeds: tuple | None = None   # Kang: seed of each member (pairs of the plan); else `seed`
 
     @property
     def scope(self) -> str:
@@ -77,14 +79,23 @@ class Job:
         return s
 
     @property
+    def design_options(self) -> tuple:
+        return tuple(k for k, v in self.options if k in DESIGN_OPTIONS and v)
+
+    @property
     def design_key(self) -> str:
-        return f"{self.scope}__{self.split}__h{self.horizon}"
+        k = f"{self.scope}__{self.split}__h{self.horizon}"
+        for o in self.design_options:
+            k += f"__{o}"
+        return k
 
     @property
     def variant(self) -> str:
         if self.model == "arlrx":
             return f"{self.stage1}{'_aug' if self.augmented else ''}"
         if self.model == "kang":
+            if self.member_seeds:
+                return "+".join(f"{m}{s}" for m, s in zip(self.members, self.member_seeds))
             return "+".join(self.members or ())
         return ""
 
@@ -101,9 +112,10 @@ class Job:
     def member_job(self, model: str) -> "Job":
         """Kang member: same design and seed; a neural member carries the Kang job's epoch
         options (set when a plan is restricted for a code check)."""
-        return Job(self.dataset, self.split, self.horizon, model, self.seed,
+        seed = self.member_seeds[self.members.index(model)] if self.member_seeds else self.seed
+        return Job(self.dataset, self.split, self.horizon, model, seed,
                    cities=self.cities, sites=self.sites,
-                   options=self.options if model in NEURAL else ())
+                   options=tuple((k, v) for k, v in self.options if k != "drop_doy") if model in NEURAL else ())
 
 
 def load_runs_config(path: Path | str = RUNS_CONFIG) -> dict:
@@ -132,16 +144,26 @@ def expand_plan(plan: dict, runs_cfg: dict, *, sites: tuple | None = None,
         else:
             seeds = [None]
         opts = {k: spec[k] for k in OPTION_KEYS if k in spec}
+        if opts.get("drop_doy") and model in NEURAL + ("kang",):
+            raise ValueError("drop_doy is defined for tabular models and AR-LRX only (D44)")
         if max_epochs is not None and (model in NEURAL or model == "kang"):
             opts["max_epochs"] = min(int(opts.get("max_epochs", max_epochs)), int(max_epochs))
         options = tuple(sorted((k, int(v)) for k, v in opts.items()))
-        for h in hs:
-            for s in seeds:
-                out.append(Job(plan["dataset"], plan["split"], int(h), model,
-                               None if s is None else int(s),
-                               stage1=spec.get("stage1"), augmented=bool(spec.get("augmented", False)),
-                               cities=cities, sites=tuple(sites) if sites else None, options=options,
-                               members=tuple(spec["members"]) if spec.get("members") else None))
+        pairs = [None]
+        if model == "kang" and spec.get("pairs"):
+            pairs = [tuple(int(x) for x in p) for p in spec["pairs"]]
+            seeds = [None]
+        splits = plan.get("splits") or [plan["split"]]
+        for sp in splits:
+            for h in hs:
+                for s in seeds:
+                    for pr in pairs:
+                        out.append(Job(plan["dataset"], sp, int(h), model,
+                                       None if s is None else int(s),
+                                       stage1=spec.get("stage1"), augmented=bool(spec.get("augmented", False)),
+                                       cities=cities, sites=tuple(sites) if sites else None, options=options,
+                                       members=tuple(spec["members"]) if spec.get("members") else None,
+                                       member_seeds=pr))
     # one design per group; Kang after its members
     order = {m: i for i, m in enumerate(ALL_MODELS)}
     out.sort(key=lambda j: (j.design_key, order[j.model]))
@@ -526,7 +548,11 @@ def run_jobs(jobs: list[Job], run_dir: Path, runs_cfg: dict, *, plan_name: str =
         j0 = group[0]
         t0 = time.perf_counter()
         panel = _panel_for(j0, panels)
-        design = build_design(j0.dataset, j0.horizon, j0.split, panel=panel, mcfg=mcfg,
+        mc = mcfg
+        if j0.design_options:
+            mc = copy.deepcopy(mcfg)
+            mc["features"]["exclude"] = [c for o in j0.design_options for c in DESIGN_OPTIONS[o]]
+        design = build_design(j0.dataset, j0.horizon, j0.split, panel=panel, mcfg=mc,
                               cities=j0.cities)
         rows = rows_table(design)
         rinfo = store.ensure_rows(key, rows)
@@ -536,7 +562,7 @@ def run_jobs(jobs: list[Job], run_dir: Path, runs_cfg: dict, *, plan_name: str =
             log(f"  {j.id} ...")
             started = time.strftime("%Y-%m-%dT%H:%M:%S")
             w0, c0 = time.perf_counter(), time.process_time()
-            res = execute(j, design, panel, mcfg, store)
+            res = execute(j, design, panel, mc, store)
             wall, cpu = time.perf_counter() - w0, time.process_time() - c0
             n = rinfo["n_val"] + rinfo["n_test"]
             df = {"part": rows["part"].to_numpy(np.int8)}

@@ -9,7 +9,8 @@ Status: Stage 1 (data, audit, scope), Stage 2 (model code, comparators) and Stag
 (development on the pseudo split) complete; Stage 3 (runner, timing pilot,
 pre-registration) in progress. See `docs/decision_log.md` (D1 onwards),
 `reports/audit/audit_report.md`, `reports/stage2/check.json`,
-`reports/stage2b/stage2b_report.md` and `reports/stage3/`.
+`reports/stage2b/stage2b_report.md`, `reports/stage3/` and the draft pre-registration
+`docs/preregistration.md`.
 
 ## Data
 

@@ -174,7 +174,11 @@ def feature_frame(panel: pd.DataFrame, name: str, h: int, mcfg: dict, cfg: dict)
         md = fr["target_ts"].dt.month * 100 + fr["target_ts"].dt.day
         (sm, sd), (em, ed) = hs["start_month_day"], hs["end_month_day"]
         fr["target_heating"] = ((md >= sm * 100 + sd) | (md <= em * 100 + ed)).astype(float)
-    return fr
+    excl = list(f.get("exclude") or [])        # sensitivity analyses only (D44 via configs/runs.yaml)
+    missing = [c for c in excl if c not in fr.columns]
+    if missing:
+        raise KeyError(f"cannot exclude unknown feature columns {missing}")
+    return fr.drop(columns=excl)
 
 
 META = ["dataset", "city", "site", "site_code", "origin", "target_ts", "block", "y", "pm25_raw_t"]

@@ -214,3 +214,55 @@ def test_site_epoch_batches():
     from pm25l1.models.neural import checks_per_site_epoch
     assert checks_per_site_epoch(240_000, 12, 64) == 313
     assert checks_per_site_epoch(10, 12, 64) == 1
+
+
+# ------------------------------------------------------------------ confirmatory plans
+def test_confirmatory_plans_expand():
+    runs = _runs()
+    bj = R.expand_plan(runs["plans"]["confirm_bj12"], runs)
+    assert {j.split for j in bj} == {"o1", "o2", "o3", "o4"}
+    assert all(j.dataset == "bj12" for j in bj)
+    for j in bj:
+        if j.model in ("xgboost", "lightgbm", "arlrx"):
+            assert j.seed in (42, 1, 2, 3, 4)
+        if j.model in ("lstm", "cnn_lstm"):
+            assert j.seed in (42, 123, 777)
+    kang = [j for j in bj if j.model == "kang"]
+    assert len(kang) == 4 * 3 * 3
+    k = [j for j in kang if j.member_seeds == (1, 123)][0]
+    assert k.member_job("xgboost").seed == 1 and k.member_job("lstm").seed == 123
+    ids = {j.id for j in bj}
+    assert k.member_job("xgboost").id in ids and k.member_job("lstm").id in ids
+    for name in ("confirm_shanghai", "confirm_guangzhou", "supp_chengdu"):
+        js = R.expand_plan(runs["plans"][name], runs)
+        assert all(j.dataset == "five" and len(j.cities) == 1 for j in js)
+    for name, plan in runs["plans"].items():                       # every confirmatory plan is guarded
+        if not name.startswith("pilot"):
+            assert plan["run"] == "confirm"
+            for j in R.expand_plan(plan, runs)[:1]:
+                with pytest.raises(R.GuardError):
+                    R.check_guard(j.dataset, j.split, runs, ROOT / "nonexistent")
+
+
+def test_drop_doy_option():
+    runs = _runs()
+    js = R.expand_plan(runs["plans"]["sens_nodoy_bj12"], runs)
+    assert all(j.design_key.endswith("__drop_doy") for j in js)
+    with pytest.raises(ValueError, match="drop_doy"):
+        R.expand_plan({"dataset": "bj12", "split": "o1", "horizons": [1],
+                       "jobs": [{"model": "lstm", "drop_doy": 1}]}, runs)
+
+
+@pytest.mark.skipif(not PANEL.exists(), reason="processed panel not built")
+def test_drop_doy_design_keeps_rows():
+    import copy
+    from pm25l1.design import build_design, load_models_config, load_panel
+    mcfg = load_models_config()
+    p = load_panel("bj12")
+    p = p[p["site"] == "Dongsi"].reset_index(drop=True)
+    a = build_design("bj12", 24, "tpilot", panel=p, mcfg=mcfg)
+    m = copy.deepcopy(mcfg)
+    m["features"]["exclude"] = list(R.DESIGN_OPTIONS["drop_doy"])
+    b = build_design("bj12", 24, "tpilot", panel=p, mcfg=m)
+    assert set(a.features) - set(b.features) == {"target_doy_sin", "target_doy_cos"}
+    assert R.rows_digest(R.rows_table(a)) == R.rows_digest(R.rows_table(b))

@@ -1053,3 +1053,23 @@ the timing pilot reads run times, row counts and file sizes only.
   falls from about 99 h to about 43 h, and the maximal plan from about 247 h to about 191 h.
 - **Runner.** The neural schedule and batches per check are now written to the manifest
   parameters, so jobs of the two schedules cannot be confused; the pilot jobs of D47 used P.
+
+### D51. Pre-registration draft and confirmatory plans
+- `docs/preregistration.md` (draft, 20 December 2026) fixes the confirmatory design for the
+  first author's review: four seasonal origins as the primary split, the 70/15/15 split as
+  secondary; primary AR-LRX = linear first stage, plain, scalar gate per site (the variant of
+  D33 to D44); seeds of D37 for trees and every AR-LRX variant, three neural seeds, Kang
+  seed pairs; hypotheses H1 to H5 with their tests; secondary and sensitivity analyses that
+  resolve the open items of D40, D42, D43 and D44; run order and budget.
+- **H2 is registered in the direction of the development evidence** (gate weights smaller at
+  h = 24 than at h = 1; D44), not as in the working plan of 17 December 2026; the change is
+  disclosed in the pre-registration. H1, H3 and H4 are as drafted.
+- Runner (D46) extended for the plans: several splits per plan; Kang member seed pairs;
+  the design option `drop_doy` (D44 sensitivity; its own design key, rows identical, tested);
+  plans `confirm_bj12`, `confirm_shanghai`, `confirm_guangzhou`, `supp_chengdu`, `main_*` and
+  `sens_nodoy_bj12` in `configs/runs.yaml`, all written to `results/confirm/` and guarded.
+- Budget (`tools/stage3_timing.py --plans`, rule of D47 with the neural basis of D50):
+  2,721 jobs, about 185 h on the reference machine, 2.4 GB of predictions; the plans that
+  carry every confirmatory hypothesis (Beijing, Shanghai, Guangzhou) about 125 h.
+- The tag is not created before the readiness items of section 14 of the draft are closed
+  (analysis code tested on a dry run with masked estimates; archive metadata; approval).

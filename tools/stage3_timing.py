@@ -57,6 +57,61 @@ def target_designs() -> dict:
     return out
 
 
+def neural_basis_d50(pilot_unit: dict) -> dict:
+    """D50: neural cost per fit = mean run time of the site-epoch schedule over the D49 fits,
+    scaled from the pseudo design to the pilot design (rule of D47)."""
+    p = ROOT / "reports" / "stage3" / "neural_dev.json"
+    if not p.exists():
+        return {}
+    j = json.loads(p.read_text(encoding="utf-8"))
+    ps = unit("bj12", "pseudo", 12)
+    f = pilot_unit["fit_units"] / ps["fit_units"]
+    out = {}
+    for m in ("lstm", "cnn_lstm"):
+        t = [v["runtime_s"] for per_h in j["fits"].values() for k, v in per_h.items()
+             if v["model"] == m and v["schedule"] == "S"]
+        out[m] = float(np.mean(t)) * f
+    return out
+
+
+def plan_budget(plans, runs, cost, pilot_unit, bytes_per_row, out_dir) -> dict:
+    """Hours of every plan on the reference machine (rule of D47, safety factor 1.25)."""
+    from pm25l1.runner import expand_plan
+    five = pd.read_parquet(PROCESSED / "five_panel.parquet", columns=["city", "site"]).drop_duplicates()
+    n_sites = {c: int(g["site"].nunique()) for c, g in five.groupby("city")}
+    nb = neural_basis_d50(pilot_unit)
+    rows, L = {}, ["| plan | jobs | hours | predictions (GB) |", "|---|---|---|---|"]
+    tot_h = tot_b = 0.0
+    for name in plans:
+        jobs = expand_plan(runs["plans"][name], runs)
+        hrs = by = 0.0
+        per_model = defaultdict(float)
+        for j in jobs:
+            ns = n_sites[j.cities[0]] if j.cities else 12
+            u = unit(j.dataset, j.split, ns)
+            k = j.model + (f"__{j.variant}" if j.model == "arlrx" else "")
+            if j.model in nb:
+                c = nb[j.model]
+            elif j.model == "kang":
+                c = cost.get("kang__xgboost+lstm", {}).get(j.horizon, 1.0)
+            else:
+                c = cost[k][j.horizon]
+            hh = SAFETY * c * u["fit_units"] / pilot_unit["fit_units"] / 3600
+            hrs += hh
+            per_model[j.model] += hh
+            bk = "kang__xgboost+lstm" if j.model == "kang" else k
+            by += float(np.mean(bytes_per_row.get(bk, bytes_per_row["xgboost"]))) * u["pred_rows_upper"]
+        rows[name] = {"jobs": len(jobs), "hours": round(hrs, 1), "pred_gb": round(by / 1e9, 2),
+                      "hours_by_model": {m: round(v, 1) for m, v in sorted(per_model.items(), key=lambda x: -x[1])}}
+        L.append(f"| {name} | {len(jobs)} | {hrs:.1f} | {by / 1e9:.2f} |")
+        tot_h += hrs
+        tot_b += by
+    L.append(f"| total | {sum(r['jobs'] for r in rows.values())} | {tot_h:.1f} | {tot_b / 1e9:.2f} |")
+    return {"rule": "D47 (cost x fit units / pilot fit units x 1.25); neural basis D50",
+            "neural_basis_s_per_fit_at_pilot_scale": nb, "plans": rows,
+            "total_hours": round(tot_h, 1), "total_pred_gb": round(tot_b / 1e9, 2), "markdown": "\n".join(L)}
+
+
 def model_key(e: dict) -> str:
     return e["model"] + (f"__{e['variant']}" if e.get("variant") else "")
 
@@ -65,6 +120,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="stage3_pilot")
     ap.add_argument("--out", default=str(ROOT / "reports" / "stage3"))
+    ap.add_argument("--plans", default=None, help="comma-separated plans of configs/runs.yaml to budget")
     a = ap.parse_args()
     runs = load_runs_config()
     entries = list(Manifest(RESULTS / a.run / "manifest.jsonl").latest().values())
@@ -169,6 +225,12 @@ def main() -> int:
                             "disk_gb": round(disk / 1e9, 2)}}
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    if a.plans:
+        budget = plan_budget(a.plans.split(","), runs, cost, pilot_unit, bytes_per_row, out)
+        (out / "budget.json").write_text(json.dumps(budget, indent=1, default=str), encoding="utf-8",
+                                         newline="\n")
+        print(budget["markdown"])
+        return 0
     (out / "timing.json").write_text(json.dumps(rep, indent=1, default=str), encoding="utf-8", newline="\n")
     # ---- short markdown table
     L = [f"# Timing pilot ({a.run})", "",
