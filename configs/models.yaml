@@ -86,6 +86,7 @@ models:
     batch_size: 64
     max_epochs: 50
     patience: 7
+    schedule: site_epoch                 # D49, D50: check every ceil(n_fit / (n_sites x batch)) batches; max_epochs and patience count checks (published: epoch)
   cnn_lstm:
     source: Badouch and Belhoucine (2026) (published architecture)
     conv_filters: 64
@@ -98,6 +99,7 @@ models:
     batch_size: 64
     max_epochs: 50
     patience: 7
+    schedule: site_epoch                 # D49, D50: check every ceil(n_fit / (n_sites x batch)) batches; max_epochs and patience count checks (published: epoch)
   kang_combination:
     source: Kang et al. (2021), China Environmental Science 41(9):4016-4025
     members: [xgboost, lstm]

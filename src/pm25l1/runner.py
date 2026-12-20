@@ -388,7 +388,8 @@ def execute(job: Job, design, panel: pd.DataFrame, mcfg: dict, store: "Store") -
         r = run_neural(design, panel, mc, m, seeds=[job.seed])
         ps = r.extra["per_seed"][job.seed]
         cols["pred"] = _split(r)
-        params = {"best_epoch": int(ps["best_epoch"]), "epochs_run": int(len(ps["val_curve"])),
+        params = {"schedule": ps.get("schedule", "epoch"), "batches_per_check": ps.get("batches_per_check"),
+                  "best_epoch": int(ps["best_epoch"]), "epochs_run": int(len(ps["val_curve"])),
                   "max_epochs": int(mc["models"][m]["max_epochs"]),
                   "patience": int(mc["models"][m].get("patience", mc["models"]["lstm"]["patience"]))}
     elif m == "arlrx":

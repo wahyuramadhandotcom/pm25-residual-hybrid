@@ -1025,3 +1025,31 @@ the timing pilot reads run times, row counts and file sizes only.
 - **Platform.** Code checked on the cloud test machine (three sites, capped checks; numbers
   not used); the decision rests on the Windows record (reference machine, decided on
   20 December 2026 to stay the machine of every confirmatory run).
+
+### D50. Result of the neural schedule check: site-epoch schedule adopted (D49 rule)
+- **Record.** Windows reference machine, Python 3.10.11; run after commit f778abb (the rule
+  of D49 committed first); 24 fits, 9.7 h. File `reports/stage3/neural_dev.json`.
+- **Rule of D49.** Mean relative RMSE change S / P - 1 over LSTM and CNN-LSTM (RMSE as the
+  mean of seeds 42 and 123): pseudo-validation +0.32%, -1.59%, -9.27% and pseudo-test
+  -0.31%, -7.20%, -10.48% at h = 1, 6, 24; 2 of 3 and 3 of 3 horizons below zero.
+  **S adopted** for both neural models in every confirmatory run:
+  `schedule: site_epoch` in `configs/models.yaml` (max_epochs and patience now count checks).
+- **Descriptive.** At h = 6 and 24 the change is consistent across both models and both
+  seeds (pseudo-test: LSTM -7.6% and -13.1%, CNN-LSTM -6.8% and -7.9%; per seed -6.8% to
+  -11.2%). At h = 1 the two schedules do not differ (within +-0.5% per model, sign changes
+  with the seed), and P already selected 3 to 8 epochs there; the one-epoch selection of
+  D48 occurs at h = 6 and 24 only. Under S the selected check was 8 or 9 (two thirds to three
+  quarters of an epoch) at h = 6 and 1 to 5 (at most about 0.4 of an epoch) at h = 24; at h = 1, 10 to 12 checks
+  for three fits and 35 for one. The longer horizons thus reach their best validation loss
+  within the first epoch, which the published per-epoch check could not resolve. CNN-LSTM
+  at h = 24 with seed 123 still selected the first check; this is reported, not acted on.
+- **Not concluded.** Nothing here compares the neural models with any other model; the
+  check decides the schedule only.
+- **Run time and budget.** S took 29% of the time of P over the 24 fits (7,873 s against
+  27,022 s). Basis for the neural budget from now on (D47 rule, deviation stated): the mean
+  S run time over the three horizons and two seeds, scaled from the pseudo design to the
+  pilot design (x 1.053): 833 s (LSTM) and 548 s (CNN-LSTM) per fit, replacing the part
+  `neural` times of the published schedule. The neural share of the maximal plan of D48
+  falls from about 99 h to about 43 h, and the maximal plan from about 247 h to about 191 h.
+- **Runner.** The neural schedule and batches per check are now written to the manifest
+  parameters, so jobs of the two schedules cannot be confused; the pilot jobs of D47 used P.
