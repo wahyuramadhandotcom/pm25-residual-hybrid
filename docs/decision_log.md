@@ -1098,3 +1098,18 @@ the timing pilot reads run times, row counts and file sizes only.
 - **Confirmatory runs may start from this tag** (or a later commit with a clean tree, as the
   guard requires). They store predictions and compute no error measure (D46); nothing in
   `results/confirm/` is scored before `stage3-analysis` exists.
+
+### D53. Confirmatory run, Beijing (plan confirm_bj12): record
+- **Run.** 672 of 672 jobs, 2026-12-20 21:46 to 2026-12-23 04:29 (+08:00), reference machine
+  (Windows, Python 3.10.11, system `msvcp140.dll`); every job from commit 20bce92 with a clean
+  tree, guard passed on the tag `stage3-prereg` (D46, D52). Sum of job wall times 54.7 h
+  (budget 104.5 h with the safety factor of D47; ratio 0.52). Peak working set 5.7 GB.
+- **Integrity.** SHA-256 of all 672 predictions files, of every AR-LRX and ARIMA sidecar and of
+  the 12 rows files re-computed against the manifest: no difference. Predictions 1.16 GB.
+  All 72 neural jobs record the site-epoch schedule (D50).
+- **What was read.** Only job counts, hashes, times, environment, commit, guard and the neural
+  schedule field. No prediction was scored, and the selected parameters in the manifest (grid
+  points, gate weights per site) were not inspected: the gate weights are the inputs of H2.
+  They are read first by the analysis code frozen at `stage3-analysis` (D52).
+- **Next runs (pre-registered order, section 13):** confirm_shanghai, confirm_guangzhou,
+  supp_chengdu, main_bj12, main_shanghai, main_guangzhou, sens_nodoy_bj12.
